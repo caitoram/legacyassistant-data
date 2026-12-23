@@ -1,5 +1,5 @@
 {
-  "versionDate": "2026-10-02",
+  "versionDate": "2026-12-23",
   "commands": [
     {
 "id": "CMD-TSO-0001",
@@ -2091,6 +2091,294 @@
     "examples": "$PJES2",
     "category": "JES2",
     "deleted": false
-  }
+  },
+    {
+      "id": "CMD-SQL-0001",
+      "name": "SELECT",
+      "shortDescription": "Queries rows from a table",
+      "longDescription": "SELECT retrieves data from one or more tables or views. It lets you choose columns, filter rows with WHERE, and group and sort them. It is advisable to list only the columns you need instead of using *.",
+      "examples": "SELECT CUST_ID, NAME FROM CUSTOMERS WHERE STATE = 'TEXAS'",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0002",
+      "name": "SELECT INTO",
+      "shortDescription": "Reads a single row into variables",
+      "longDescription": "SELECT INTO stores the result of a query in program variables. It accepts only one row: if none is found it returns SQLCODE +100 and, if there is more than one, SQLCODE -811. To read several rows, use a cursor.",
+      "examples": "EXEC SQL SELECT NAME INTO :WS-NAME FROM CUSTOMERS WHERE CUST_ID = :WS-ID END-EXEC",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0003",
+      "name": "INSERT",
+      "shortDescription": "Adds rows to a table",
+      "longDescription": "INSERT adds one row with the given values or several rows from a SELECT. It is advisable to always code the column list. If the unique key already exists, it returns SQLCODE -803.",
+      "examples": "INSERT INTO CUSTOMERS (CUST_ID, NAME) VALUES (100, 'ANN SMITH')",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0004",
+      "name": "UPDATE",
+      "shortDescription": "Modifies existing rows",
+      "longDescription": "UPDATE changes the value of one or more columns in the rows that meet the WHERE condition. If WHERE is omitted, it modifies every row in the table. If no row meets the condition, it returns SQLCODE +100.",
+      "examples": "UPDATE CUSTOMERS SET PHONE = '5550100' WHERE CUST_ID = 100",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0005",
+      "name": "DELETE",
+      "shortDescription": "Deletes rows from a table",
+      "longDescription": "DELETE removes the rows that meet the WHERE condition. If WHERE is omitted, it deletes every row. The changes can be undone with ROLLBACK as long as no COMMIT has been issued.",
+      "examples": "DELETE FROM ORDERS WHERE ORDER_DATE < '2020-01-01'",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0006",
+      "name": "MERGE",
+      "shortDescription": "Updates or inserts as needed",
+      "longDescription": "MERGE compares source data with a table. If the row exists it is updated and, if it does not, it is inserted. It avoids coding the query, the UPDATE, and the INSERT separately.",
+      "examples": "MERGE INTO STOCK S USING (VALUES (10, 5)) AS N(ID, QTY) ON S.ID = N.ID WHEN MATCHED THEN UPDATE SET QTY = S.QTY + N.QTY WHEN NOT MATCHED THEN INSERT (ID, QTY) VALUES (N.ID, N.QTY)",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0007",
+      "name": "TRUNCATE",
+      "shortDescription": "Empties an entire table",
+      "longDescription": "TRUNCATE deletes all rows from a table without removing its definition. It is usually faster than a DELETE without WHERE. With the IMMEDIATE option the deletion is permanent and cannot be undone with ROLLBACK.",
+      "examples": "TRUNCATE TABLE WORK_TMP",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0008",
+      "name": "INNER JOIN",
+      "shortDescription": "Joins matching rows",
+      "longDescription": "INNER JOIN combines two tables and returns only the rows that have a match in both according to the ON condition. Rows without a match do not appear in the result.",
+      "examples": "SELECT C.NAME, O.AMOUNT FROM CUSTOMERS C INNER JOIN ORDERS O ON C.CUST_ID = O.CUST_ID",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0009",
+      "name": "LEFT JOIN",
+      "shortDescription": "Joins keeping the left table",
+      "longDescription": "LEFT JOIN returns all rows from the first table and the matching ones from the second. When there is no match, the columns of the second table are returned as NULL.",
+      "examples": "SELECT C.NAME, O.AMOUNT FROM CUSTOMERS C LEFT JOIN ORDERS O ON C.CUST_ID = O.CUST_ID",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0010",
+      "name": "UNION",
+      "shortDescription": "Combines several queries",
+      "longDescription": "UNION merges into a single result the rows of several SELECT statements with the same number of columns and compatible types. It removes repeated rows. UNION ALL keeps them and is faster.",
+      "examples": "SELECT ID FROM ACTIVE UNION ALL SELECT ID FROM INACTIVE",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0011",
+      "name": "GROUP BY",
+      "shortDescription": "Groups rows to calculate totals",
+      "longDescription": "GROUP BY groups rows with the same values so that functions such as COUNT, SUM, AVG, MIN, or MAX can be applied. SELECT columns that do not use a function must appear in the GROUP BY.",
+      "examples": "SELECT STATE, COUNT(*) FROM CUSTOMERS GROUP BY STATE",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0012",
+      "name": "HAVING",
+      "shortDescription": "Filters groups of rows",
+      "longDescription": "HAVING selects the groups created with GROUP BY according to the result of a function. WHERE filters rows before grouping and HAVING filters groups afterward. It is very useful for finding duplicates.",
+      "examples": "SELECT TAX_ID, COUNT(*) FROM CUSTOMERS GROUP BY TAX_ID HAVING COUNT(*) > 1",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0013",
+      "name": "ORDER BY",
+      "shortDescription": "Sorts the result",
+      "longDescription": "ORDER BY sorts the rows by one or more columns, in ascending (ASC, the default) or descending (DESC) order. Without ORDER BY, DB2 does not guarantee any order in the result.",
+      "examples": "SELECT NAME, BALANCE FROM ACCOUNTS ORDER BY BALANCE DESC",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0014",
+      "name": "DISTINCT",
+      "shortDescription": "Removes repeated rows",
+      "longDescription": "DISTINCT returns only different values in the result of a SELECT. It applies to the combination of all selected columns, not just the first one. It may require a sort and increase resource usage.",
+      "examples": "SELECT DISTINCT STATE FROM CUSTOMERS",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0015",
+      "name": "FETCH FIRST",
+      "shortDescription": "Limits the number of rows",
+      "longDescription": "FETCH FIRST n ROWS ONLY limits the rows returned by the query. It is useful for checking a sample or for getting the highest values together with ORDER BY.",
+      "examples": "SELECT * FROM ORDERS ORDER BY ORDER_DATE DESC FETCH FIRST 10 ROWS ONLY",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0016",
+      "name": "WITH",
+      "shortDescription": "Defines a named temporary query",
+      "longDescription": "WITH creates a common table expression (CTE): a named temporary result used in the same statement. It helps split complex queries into parts that are easier to read.",
+      "examples": "WITH TOTALS AS (SELECT CUST_ID, SUM(AMOUNT) AS TOTAL FROM ORDERS GROUP BY CUST_ID) SELECT * FROM TOTALS WHERE TOTAL > 1000",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0017",
+      "name": "CASE",
+      "shortDescription": "Returns values based on conditions",
+      "longDescription": "CASE evaluates conditions in order and returns the value of the first one that is met. If none is met, it returns the ELSE value or NULL. It can be used in SELECT, UPDATE, and ORDER BY.",
+      "examples": "SELECT NAME, CASE WHEN BALANCE < 0 THEN 'OVERDRAWN' ELSE 'OK' END FROM ACCOUNTS",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0018",
+      "name": "EXISTS",
+      "shortDescription": "Checks for related rows",
+      "longDescription": "EXISTS is true when the subquery returns at least one row. NOT EXISTS lets you find rows with no match in another table and avoids the problems of NOT IN with NULL values.",
+      "examples": "SELECT NAME FROM CUSTOMERS C WHERE NOT EXISTS (SELECT 1 FROM ORDERS O WHERE O.CUST_ID = C.CUST_ID)",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0019",
+      "name": "COALESCE",
+      "shortDescription": "Replaces NULL values",
+      "longDescription": "COALESCE returns the first non-null value in the list. It is used to give a default value to columns that can be NULL and to avoid SQLCODE -305 when the program does not define a null indicator.",
+      "examples": "SELECT NAME, COALESCE(PHONE, 'NO PHONE') FROM CUSTOMERS",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0020",
+      "name": "WITH UR",
+      "shortDescription": "Reads without waiting for locks",
+      "longDescription": "WITH UR runs the query with uncommitted read. It reduces lock waits, but it may return data that another process has not committed yet. It should not be used when exact data is required.",
+      "examples": "SELECT COUNT(*) FROM ORDERS WITH UR",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0021",
+      "name": "DECLARE CURSOR",
+      "shortDescription": "Defines a cursor",
+      "longDescription": "DECLARE CURSOR associates a name with a query so that its rows can be read one by one. It does not run the query: that happens with OPEN. With WITH HOLD the cursor stays open after a COMMIT.",
+      "examples": "EXEC SQL DECLARE C1 CURSOR WITH HOLD FOR SELECT CUST_ID, NAME FROM CUSTOMERS END-EXEC",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0022",
+      "name": "OPEN",
+      "shortDescription": "Opens a cursor",
+      "longDescription": "OPEN prepares the cursor for reading its rows, using the values the program variables have at that moment. If the cursor was already open, it returns SQLCODE -502.",
+      "examples": "EXEC SQL OPEN C1 END-EXEC",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0023",
+      "name": "FETCH",
+      "shortDescription": "Reads the next row of the cursor",
+      "longDescription": "FETCH gets the next row of an open cursor and stores its columns in variables. When there are no rows left it returns SQLCODE +100. If the cursor is not open, it returns SQLCODE -501.",
+      "examples": "EXEC SQL FETCH C1 INTO :WS-ID, :WS-NAME END-EXEC",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0024",
+      "name": "CLOSE",
+      "shortDescription": "Closes a cursor",
+      "longDescription": "CLOSE closes an open cursor and releases its resources. It can then be opened again with OPEN, for example with other values in the variables. If it was not open, it returns SQLCODE -501.",
+      "examples": "EXEC SQL CLOSE C1 END-EXEC",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0025",
+      "name": "COMMIT",
+      "shortDescription": "Confirms the changes",
+      "longDescription": "COMMIT makes the changes of the unit of work permanent and releases most locks. In batch it is advisable to issue it every certain number of records. In CICS, SYNCPOINT is used instead.",
+      "examples": "EXEC SQL COMMIT END-EXEC",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0026",
+      "name": "ROLLBACK",
+      "shortDescription": "Undoes the changes",
+      "longDescription": "ROLLBACK cancels the changes made since the last COMMIT and leaves the data as it was at that point. DB2 does it automatically if the program ends with an ABEND.",
+      "examples": "EXEC SQL ROLLBACK END-EXEC",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0027",
+      "name": "CREATE TABLE",
+      "shortDescription": "Creates a table",
+      "longDescription": "CREATE TABLE defines a new table with its columns, data types, mandatory values, and primary key. In DB2 for z/OS, the database and tablespace are usually specified as well with IN.",
+      "examples": "CREATE TABLE CUSTOMERS (CUST_ID INTEGER NOT NULL, NAME VARCHAR(50) NOT NULL, PRIMARY KEY (CUST_ID))",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0028",
+      "name": "ALTER TABLE",
+      "shortDescription": "Modifies a table",
+      "longDescription": "ALTER TABLE changes the definition of an existing table: it lets you add columns, increase their length, or create constraints. Some changes leave the tablespace pending a REORG.",
+      "examples": "ALTER TABLE CUSTOMERS ADD COLUMN EMAIL VARCHAR(100)",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0029",
+      "name": "CREATE INDEX",
+      "shortDescription": "Creates an index",
+      "longDescription": "CREATE INDEX creates an index on one or more columns to speed up searches. With UNIQUE it prevents repeated values. Too many indexes slow down INSERT, UPDATE, and DELETE.",
+      "examples": "CREATE INDEX IX_CUST_NAME ON CUSTOMERS (NAME)",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0030",
+      "name": "DROP TABLE",
+      "shortDescription": "Removes a table",
+      "longDescription": "DROP TABLE removes the table with all its data, indexes, and permissions, and the views that depend on it. Packages that use it are invalidated. It must be used with great caution.",
+      "examples": "DROP TABLE WORK_TMP",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0031",
+      "name": "GRANT",
+      "shortDescription": "Grants permissions",
+      "longDescription": "GRANT authorizes a user or group to perform operations on an object, such as querying or modifying a table or running a plan. Permissions are removed with REVOKE.",
+      "examples": "GRANT SELECT, UPDATE ON TABLE CUSTOMERS TO USER1",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0032",
+      "name": "EXPLAIN",
+      "shortDescription": "Shows the access path",
+      "longDescription": "EXPLAIN stores in PLAN_TABLE how DB2 will access the data of a query: indexes, join order, and sorts. It does not run the query and is used to detect slow accesses.",
+      "examples": "EXPLAIN PLAN SET QUERYNO = 1 FOR SELECT NAME FROM CUSTOMERS WHERE CUST_ID = 100",
+      "category": "SQL",
+      "deleted": false
+    }
   ]
 }
