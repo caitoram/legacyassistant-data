@@ -1,5 +1,5 @@
 {
-  "versionDate": "2026-10-03",
+  "versionDate": "2026-12-23",
   "commands": [
     {
       "id": "CMD-TSO-0001",
@@ -2093,6 +2093,294 @@
       "longDescription": "El comando JES2 P permite iniciar procedimientos de parada de JES2 según la política del sistema.",
       "examples": "$PJES2",
       "category": "JES2",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0001",
+      "name": "SELECT",
+      "shortDescription": "Consulta filas de una tabla",
+      "longDescription": "SELECT obtiene datos de una o varias tablas o vistas. Permite elegir columnas, filtrar filas con WHERE, agruparlas y ordenarlas. Es recomendable indicar solo las columnas necesarias en lugar de usar *.",
+      "examples": "SELECT COD_CLIENTE, NOMBRE FROM CLIENTES WHERE PROVINCIA = 'MADRID'",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0002",
+      "name": "SELECT INTO",
+      "shortDescription": "Lee una sola fila en variables",
+      "longDescription": "SELECT INTO guarda el resultado de una consulta en variables del programa. Solo admite una fila: si no encuentra ninguna devuelve SQLCODE +100 y, si hay más de una, SQLCODE -811. Para leer varias filas se usa un cursor.",
+      "examples": "EXEC SQL SELECT NOMBRE INTO :WS-NOMBRE FROM CLIENTES WHERE COD_CLIENTE = :WS-COD END-EXEC",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0003",
+      "name": "INSERT",
+      "shortDescription": "Añade filas a una tabla",
+      "longDescription": "INSERT añade una fila con los valores indicados o varias filas a partir de un SELECT. Conviene escribir siempre la lista de columnas. Si la clave única ya existe, devuelve SQLCODE -803.",
+      "examples": "INSERT INTO CLIENTES (COD_CLIENTE, NOMBRE) VALUES (100, 'ANA LOPEZ')",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0004",
+      "name": "UPDATE",
+      "shortDescription": "Modifica filas existentes",
+      "longDescription": "UPDATE cambia el valor de una o varias columnas en las filas que cumplen la condición WHERE. Si se omite WHERE, modifica todas las filas de la tabla. Si ninguna fila cumple la condición, devuelve SQLCODE +100.",
+      "examples": "UPDATE CLIENTES SET TELEFONO = '600000000' WHERE COD_CLIENTE = 100",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0005",
+      "name": "DELETE",
+      "shortDescription": "Borra filas de una tabla",
+      "longDescription": "DELETE elimina las filas que cumplen la condición WHERE. Si se omite WHERE, borra todas las filas. Los cambios se pueden deshacer con ROLLBACK mientras no se haya hecho COMMIT.",
+      "examples": "DELETE FROM PEDIDOS WHERE FECHA < '2020-01-01'",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0006",
+      "name": "MERGE",
+      "shortDescription": "Actualiza o inserta según exista",
+      "longDescription": "MERGE compara los datos de origen con una tabla. Si la fila existe, la actualiza y, si no existe, la inserta. Evita programar por separado la consulta, el UPDATE y el INSERT.",
+      "examples": "MERGE INTO STOCK S USING (VALUES (10, 5)) AS N(COD, CANT) ON S.COD = N.COD WHEN MATCHED THEN UPDATE SET CANT = S.CANT + N.CANT WHEN NOT MATCHED THEN INSERT (COD, CANT) VALUES (N.COD, N.CANT)",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0007",
+      "name": "TRUNCATE",
+      "shortDescription": "Vacía una tabla completa",
+      "longDescription": "TRUNCATE borra todas las filas de una tabla sin eliminar su definición. Suele ser más rápido que un DELETE sin WHERE. Con la opción IMMEDIATE el borrado es definitivo y no se puede deshacer con ROLLBACK.",
+      "examples": "TRUNCATE TABLE TRABAJO_TMP",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0008",
+      "name": "INNER JOIN",
+      "shortDescription": "Une filas que coinciden",
+      "longDescription": "INNER JOIN combina dos tablas y devuelve solo las filas que tienen correspondencia en ambas según la condición ON. Las filas sin pareja no aparecen en el resultado.",
+      "examples": "SELECT C.NOMBRE, P.IMPORTE FROM CLIENTES C INNER JOIN PEDIDOS P ON C.COD_CLIENTE = P.COD_CLIENTE",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0009",
+      "name": "LEFT JOIN",
+      "shortDescription": "Une conservando la tabla izquierda",
+      "longDescription": "LEFT JOIN devuelve todas las filas de la primera tabla y las que coinciden de la segunda. Cuando no hay correspondencia, las columnas de la segunda tabla llegan con valor NULL.",
+      "examples": "SELECT C.NOMBRE, P.IMPORTE FROM CLIENTES C LEFT JOIN PEDIDOS P ON C.COD_CLIENTE = P.COD_CLIENTE",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0010",
+      "name": "UNION",
+      "shortDescription": "Combina varias consultas",
+      "longDescription": "UNION junta en un solo resultado las filas de varios SELECT con el mismo número de columnas y tipos compatibles. Elimina las filas repetidas. UNION ALL las conserva y es más rápido.",
+      "examples": "SELECT COD FROM ACTIVOS UNION ALL SELECT COD FROM BAJAS",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0011",
+      "name": "GROUP BY",
+      "shortDescription": "Agrupa filas para calcular totales",
+      "longDescription": "GROUP BY agrupa las filas con los mismos valores para aplicar funciones como COUNT, SUM, AVG, MIN o MAX. Las columnas del SELECT que no usan una función deben estar en el GROUP BY.",
+      "examples": "SELECT PROVINCIA, COUNT(*) FROM CLIENTES GROUP BY PROVINCIA",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0012",
+      "name": "HAVING",
+      "shortDescription": "Filtra grupos de filas",
+      "longDescription": "HAVING selecciona los grupos creados con GROUP BY según el resultado de una función. WHERE filtra las filas antes de agrupar y HAVING filtra los grupos después. Es muy útil para buscar duplicados.",
+      "examples": "SELECT DNI, COUNT(*) FROM CLIENTES GROUP BY DNI HAVING COUNT(*) > 1",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0013",
+      "name": "ORDER BY",
+      "shortDescription": "Ordena el resultado",
+      "longDescription": "ORDER BY ordena las filas por una o varias columnas, en ascendente (ASC, por defecto) o descendente (DESC). Sin ORDER BY, DB2 no garantiza ningún orden en el resultado.",
+      "examples": "SELECT NOMBRE, SALDO FROM CUENTAS ORDER BY SALDO DESC",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0014",
+      "name": "DISTINCT",
+      "shortDescription": "Elimina filas repetidas",
+      "longDescription": "DISTINCT devuelve solo valores diferentes en el resultado de un SELECT. Se aplica al conjunto de todas las columnas seleccionadas, no solo a la primera. Puede requerir una ordenación y aumentar el consumo.",
+      "examples": "SELECT DISTINCT PROVINCIA FROM CLIENTES",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0015",
+      "name": "FETCH FIRST",
+      "shortDescription": "Limita el número de filas",
+      "longDescription": "FETCH FIRST n ROWS ONLY limita las filas que devuelve la consulta. Es útil para revisar una muestra o para obtener los valores más altos junto con ORDER BY.",
+      "examples": "SELECT * FROM PEDIDOS ORDER BY FECHA DESC FETCH FIRST 10 ROWS ONLY",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0016",
+      "name": "WITH",
+      "shortDescription": "Define una consulta temporal con nombre",
+      "longDescription": "WITH crea una expresión de tabla común (CTE): un resultado temporal con nombre que se usa en la misma sentencia. Ayuda a dividir consultas complejas en partes más fáciles de leer.",
+      "examples": "WITH TOTALES AS (SELECT COD_CLIENTE, SUM(IMPORTE) AS TOTAL FROM PEDIDOS GROUP BY COD_CLIENTE) SELECT * FROM TOTALES WHERE TOTAL > 1000",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0017",
+      "name": "CASE",
+      "shortDescription": "Devuelve valores según condiciones",
+      "longDescription": "CASE evalúa condiciones en orden y devuelve el valor de la primera que se cumple. Si no se cumple ninguna, devuelve el valor de ELSE o NULL. Se puede usar en SELECT, UPDATE y ORDER BY.",
+      "examples": "SELECT NOMBRE, CASE WHEN SALDO < 0 THEN 'DEUDOR' ELSE 'AL DIA' END FROM CUENTAS",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0018",
+      "name": "EXISTS",
+      "shortDescription": "Comprueba si hay filas relacionadas",
+      "longDescription": "EXISTS se cumple cuando la subconsulta devuelve al menos una fila. NOT EXISTS permite encontrar filas sin correspondencia en otra tabla y evita los problemas de NOT IN con valores NULL.",
+      "examples": "SELECT NOMBRE FROM CLIENTES C WHERE NOT EXISTS (SELECT 1 FROM PEDIDOS P WHERE P.COD_CLIENTE = C.COD_CLIENTE)",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0019",
+      "name": "COALESCE",
+      "shortDescription": "Sustituye los valores NULL",
+      "longDescription": "COALESCE devuelve el primer valor no nulo de la lista. Se usa para dar un valor por defecto a columnas que pueden ser NULL y evitar el SQLCODE -305 cuando el programa no define un indicador de nulos.",
+      "examples": "SELECT NOMBRE, COALESCE(TELEFONO, 'SIN TELEFONO') FROM CLIENTES",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0020",
+      "name": "WITH UR",
+      "shortDescription": "Lee sin esperar bloqueos",
+      "longDescription": "WITH UR ejecuta la consulta con lectura no confirmada (uncommitted read). Reduce las esperas por bloqueos, pero puede devolver datos que otro proceso todavía no ha confirmado. No debe usarse si se necesita un dato exacto.",
+      "examples": "SELECT COUNT(*) FROM PEDIDOS WITH UR",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0021",
+      "name": "DECLARE CURSOR",
+      "shortDescription": "Define un cursor",
+      "longDescription": "DECLARE CURSOR asocia un nombre a una consulta para leer sus filas una a una. No ejecuta la consulta: eso ocurre con OPEN. Con WITH HOLD el cursor sigue abierto después de un COMMIT.",
+      "examples": "EXEC SQL DECLARE C1 CURSOR WITH HOLD FOR SELECT COD_CLIENTE, NOMBRE FROM CLIENTES END-EXEC",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0022",
+      "name": "OPEN",
+      "shortDescription": "Abre un cursor",
+      "longDescription": "OPEN prepara el cursor para leer sus filas usando los valores que tienen en ese momento las variables del programa. Si el cursor ya estaba abierto, devuelve SQLCODE -502.",
+      "examples": "EXEC SQL OPEN C1 END-EXEC",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0023",
+      "name": "FETCH",
+      "shortDescription": "Lee la siguiente fila del cursor",
+      "longDescription": "FETCH obtiene la siguiente fila de un cursor abierto y guarda sus columnas en variables. Cuando no quedan filas devuelve SQLCODE +100. Si el cursor no está abierto, devuelve SQLCODE -501.",
+      "examples": "EXEC SQL FETCH C1 INTO :WS-COD, :WS-NOMBRE END-EXEC",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0024",
+      "name": "CLOSE",
+      "shortDescription": "Cierra un cursor",
+      "longDescription": "CLOSE cierra un cursor abierto y libera sus recursos. Después se puede volver a abrir con OPEN, por ejemplo con otros valores en las variables. Si no estaba abierto, devuelve SQLCODE -501.",
+      "examples": "EXEC SQL CLOSE C1 END-EXEC",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0025",
+      "name": "COMMIT",
+      "shortDescription": "Confirma los cambios",
+      "longDescription": "COMMIT hace definitivos los cambios de la unidad de trabajo y libera la mayoría de los bloqueos. En batch conviene ejecutarlo cada cierto número de registros. En CICS se usa SYNCPOINT en su lugar.",
+      "examples": "EXEC SQL COMMIT END-EXEC",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0026",
+      "name": "ROLLBACK",
+      "shortDescription": "Deshace los cambios",
+      "longDescription": "ROLLBACK anula los cambios realizados desde el último COMMIT y deja los datos como estaban en ese punto. DB2 lo hace automáticamente si el programa termina con ABEND.",
+      "examples": "EXEC SQL ROLLBACK END-EXEC",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0027",
+      "name": "CREATE TABLE",
+      "shortDescription": "Crea una tabla",
+      "longDescription": "CREATE TABLE define una tabla nueva con sus columnas, tipos de datos, valores obligatorios y clave primaria. En DB2 para z/OS se suele indicar también la base de datos y el tablespace con IN.",
+      "examples": "CREATE TABLE CLIENTES (COD_CLIENTE INTEGER NOT NULL, NOMBRE VARCHAR(50) NOT NULL, PRIMARY KEY (COD_CLIENTE))",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0028",
+      "name": "ALTER TABLE",
+      "shortDescription": "Modifica una tabla",
+      "longDescription": "ALTER TABLE cambia la definición de una tabla existente: permite añadir columnas, ampliar su longitud o crear restricciones. Algunos cambios dejan el tablespace pendiente de una reorganización con REORG.",
+      "examples": "ALTER TABLE CLIENTES ADD COLUMN EMAIL VARCHAR(100)",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0029",
+      "name": "CREATE INDEX",
+      "shortDescription": "Crea un índice",
+      "longDescription": "CREATE INDEX crea un índice sobre una o varias columnas para acelerar las búsquedas. Con UNIQUE impide valores repetidos. Un exceso de índices hace más lentos los INSERT, UPDATE y DELETE.",
+      "examples": "CREATE INDEX IX_CLI_NOMBRE ON CLIENTES (NOMBRE)",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0030",
+      "name": "DROP TABLE",
+      "shortDescription": "Elimina una tabla",
+      "longDescription": "DROP TABLE elimina la tabla con todos sus datos, índices y permisos, y las vistas que dependen de ella. Los packages que la usan quedan invalidados. Debe usarse con mucha precaución.",
+      "examples": "DROP TABLE TRABAJO_TMP",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0031",
+      "name": "GRANT",
+      "shortDescription": "Concede permisos",
+      "longDescription": "GRANT autoriza a un usuario o grupo a realizar operaciones sobre un objeto, como consultar o modificar una tabla o ejecutar un plan. Los permisos se retiran con REVOKE.",
+      "examples": "GRANT SELECT, UPDATE ON TABLE CLIENTES TO USUARIO1",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0032",
+      "name": "EXPLAIN",
+      "shortDescription": "Muestra el camino de acceso",
+      "longDescription": "EXPLAIN guarda en la tabla PLAN_TABLE cómo accederá DB2 a los datos de una consulta: índices, orden de las uniones y ordenaciones. No ejecuta la consulta y sirve para detectar accesos lentos.",
+      "examples": "EXPLAIN PLAN SET QUERYNO = 1 FOR SELECT NOMBRE FROM CLIENTES WHERE COD_CLIENTE = 100",
+      "category": "SQL",
       "deleted": false
     }
   ]
