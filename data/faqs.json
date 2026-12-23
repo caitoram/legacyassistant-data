@@ -2,7 +2,7 @@
   {
     "id": 1,
     "title": "¿Qué es un ABEND?",
-    "text": "\nUn ABEND (Abnormal End) ws el término utilizado en entornos IBM Mainframe para referirse a la finalización anormal de un programa, proceso o trabajo. Se produce cuando una aplicación no puede continuar su ejecución debido a un error y el sistema interrumpe su funcionamiento antes de que finalice correctamente.\n\nUn ABEND puede estar provocado por diversas causas, como errores de programación, accesos incorrectos a memoria, problemas con archivos o bases de datos, falta de recursos del sistema o incidencias en la ejecución de instrucciones. Cuando ocurre, el sistema genera un código de error que ayuda a identificar el origen del problema y facilita su análisis y resolución."
+    "text": "\nUn ABEND (Abnormal End) es el término utilizado en entornos IBM Mainframe para referirse a la finalización anormal de un programa, proceso o trabajo. Se produce cuando una aplicación no puede continuar su ejecución debido a un error y el sistema interrumpe su funcionamiento antes de que finalice correctamente.\n\nUn ABEND puede estar provocado por diversas causas, como errores de programación, accesos incorrectos a memoria, problemas con archivos o bases de datos, falta de recursos del sistema o incidencias en la ejecución de instrucciones. Cuando ocurre, el sistema genera un código de error que ayuda a identificar el origen del problema y facilita su análisis y resolución."
   },
   {
     "id": 2,
@@ -12,22 +12,22 @@
   {
     "id": 3,
     "title": "¿Cómo interpretar un SQLCODE?",
-    "text": "\n SQLCODE un código de retorno generado por el gestor de bases de datos (habitualmente DB2 en entornos Mainframe) tras la ejecución de una sentencia SQL. Su función es indicar si la operación se ha realizado correctamente, si ha finalizado con alguna advertencia o si se ha producido un error.\nLa interpretación de un SQLCODE se basa principalmente en el signo y valor del código:\n\nSQLCODE = 0: La sentencia SQL se ha ejecutado correctamente y sin incidencias.\n\nSQLCODE positivo (> 0): La operación se ha completado, pero se ha producido una advertencia o condición especial que conviene revisar. Aunque la ejecución continúa, puede existir alguna situación que requiera atención.\n\nSQLCODE negativo (< 0): La sentencia ha fallado y la operación no se ha completado correctamente. En este caso es necesario analizar el código específico para identificar la causa del error y aplicar las acciones correctivas correspondientes."
+    "text": "\n SQLCODE es un código de retorno generado por el gestor de bases de datos (habitualmente DB2 en entornos Mainframe) tras la ejecución de una sentencia SQL. Su función es indicar si la operación se ha realizado correctamente, si ha finalizado con alguna advertencia o si se ha producido un error.\nLa interpretación de un SQLCODE se basa principalmente en el signo y valor del código:\n\nSQLCODE = 0: La sentencia SQL se ha ejecutado correctamente y sin incidencias.\n\nSQLCODE positivo (> 0): La operación se ha completado, pero se ha producido una advertencia o condición especial que conviene revisar. Aunque la ejecución continúa, puede existir alguna situación que requiera atención.\n\nSQLCODE negativo (< 0): La sentencia ha fallado y la operación no se ha completado correctamente. En este caso es necesario analizar el código específico para identificar la causa del error y aplicar las acciones correctivas correspondientes."
   },
   {
     "id": 4,
-    "title": "¿Que diferencia hay entre SQLSTATE y SQLCODE?",
+    "title": "¿Qué diferencia hay entre SQLSTATE y SQLCODE?",
     "text": "\n En DB2 (y en general en SQL estándar), SQLSTATE y SQLCODE son dos formas distintas de reportar el resultado de una operación SQL. Ambos aparecen en errores, pero no significan lo mismo ni se usan igual.\n\nSQLCODE es un código numérico propio de DB2 que indica el resultado de una sentencia SQL (0 = OK, >0 = warning, <0 = error).\n\nSQLSTATE es un código estándar ANSI de 5 caracteres que clasifica errores de forma portable entre bases de datos. SQLCODE sirve para diagnóstico técnico detallado; SQLSTATE para compatibilidad y manejo genérico de errores."
   },
   {
     "id": 5,
     "title": "¿Cómo funciona el COND en JCL?",
-    "text": "\n COND es una condición que permite saltar (no ejecutar) un step de JCL dependiendo del return code (RC) de steps anteriores.\nSu función es evitar ejecutar pasos innecesarios o peligrosos cuando un paso previo falla o devuelve un RC no deseado.\n\nRegla fundamental del COND:\n\nSi la condición se cumple → el step NO se ejecuta.\n\nSi la condición NO se cumple → el step SÍ se ejecuta.\n\nCOND controla si un step debe ejecutarse según el return code de steps anteriores. Si la condición se cumple, el step se omite. Por ejemplo, COND=(4,LT) significa 'si algún step previo devolvió RC menor que 4, no ejecutes este step'. Es útil para evitar ejecutar pasos cuando un proceso previo falló o devolvió un RC no esperado."
+    "text": "\n COND es una condición que permite saltar (no ejecutar) un step de JCL dependiendo del return code (RC) de steps anteriores.\nSu función es evitar ejecutar pasos innecesarios o peligrosos cuando un paso previo falla o devuelve un RC no deseado.\n\nRegla fundamental del COND:\n\nSi la condición se cumple → el step NO se ejecuta.\n\nSi la condición NO se cumple → el step SÍ se ejecuta.\n\nCOND controla si un step debe ejecutarse según el return code de steps anteriores. Si la condición se cumple, el step se omite. Por ejemplo, COND=(4,LT) significa 'si 4 es menor que el RC de algún step previo, no ejecutes este step'; es decir, el step se omite cuando algún step anterior devolvió un RC mayor que 4. Es útil para evitar ejecutar pasos cuando un proceso previo falló o devolvió un RC no esperado."
   },
   {
       "id": 6,
-      "title": "¿Que diferencia hay entre JOBLIB y STEPLIB en JCL?",
-      "text": "\n En JCL, tanto JOBLIB como STEPLIB sirven para indicar en qué librerías (PDS/PDSE) están los programas ejecutables (load modules) que se van a usar.La diferencia está en el alcance.\n\nJOBLIB define la librería de carga para todos los steps del job, mientras que STEPLIB define la librería solo para un step específico.\n\nSTEPLIB tiene prioridad sobre JOBLIB y es el único permitido dentro de PROCs. Se usa JOBLIB para librerías comunes y STEPLIB para librerías particulares de un step."
+      "title": "¿Qué diferencia hay entre JOBLIB y STEPLIB en JCL?",
+      "text": "\n En JCL, tanto JOBLIB como STEPLIB sirven para indicar en qué librerías (PDS/PDSE) están los programas ejecutables (load modules) que se van a usar. La diferencia está en el alcance.\n\nJOBLIB define la librería de carga para todos los steps del job, mientras que STEPLIB define la librería solo para un step específico.\n\nSTEPLIB tiene prioridad sobre JOBLIB y es el único permitido dentro de PROCs. Se usa JOBLIB para librerías comunes y STEPLIB para librerías particulares de un step."
   },
   {
     "id": 7,
@@ -42,7 +42,156 @@
   {
     "id": 9,
     "title": "¿Qué es JES2 en z/OS?",
-    "text": "\n JES2 (Job Entry Subsystem 2) es el componente de z/OS encargado de gestionar la entrada, ejecución y salida de los jobs batch.\n\nLa salida de los jobs (SYSOUT, mensajes, listados).\nEs, literalmente, el “orquestador” del trabajo batch: controla colas, spool, logs, prioridades y distribución de recursos.\n\nSin JES2, un sistema z/OS no podría ejecutar JCL, ni gestionar el spool, ni coordinar la ejecución de jobs.\n\n Controla colas, spool, iniciadores, logs y prioridades. Es el componente que organiza todo el ciclo de vida del job y permite que el batch funcione de forma eficiente y controlada."
+    "text": "\n JES2 (Job Entry Subsystem 2) es el componente de z/OS encargado de gestionar la entrada, ejecución y salida de los jobs batch.\n\nEs, literalmente, el “orquestador” del trabajo batch: controla colas, spool, logs, prioridades y distribución de recursos.\n\nSin JES2, un sistema z/OS no podría ejecutar JCL, ni gestionar el spool, ni coordinar la ejecución de jobs.\n\n Controla colas, spool, iniciadores, logs y prioridades. Es el componente que organiza todo el ciclo de vida del job y permite que el batch funcione de forma eficiente y controlada."
+  },
+  {
+    "id": 10,
+    "title": "¿Qué es un S0C7 y cómo se soluciona?",
+    "text": "\nEl S0C7 (data exception) se produce cuando el programa intenta operar con un campo numérico que contiene datos no válidos, normalmente un campo empaquetado (COMP-3) o numérico con espacios, letras o basura.\n\nCausas más habituales:\n\nCampos de trabajo sin inicializar.\n\nFichero de entrada con datos incorrectos o con una longitud distinta de la esperada.\n\nCOPYBOOK que no coincide con el formato real del registro.\n\nUn REDEFINES o un MOVE de grupo que deja datos alfanuméricos en un campo numérico.\n\nPara resolverlo, localiza el offset en el CEEDUMP, búscalo en el listado de compilación para saber qué sentencia falló y revisa el contenido hexadecimal del campo. Como prevención, inicializa los campos con INITIALIZE o VALUE y valida los datos de entrada con IF campo IS NUMERIC."
+  },
+  {
+    "id": 11,
+    "title": "¿Qué es un S0C4 y por qué se produce?",
+    "text": "\nEl S0C4 (protection exception) indica que el programa ha intentado acceder a una zona de memoria que no le pertenece o que no está disponible.\n\nCausas más habituales en COBOL:\n\nÍndice o subíndice de una tabla fuera de los límites del OCCURS.\n\nParámetros de la LINKAGE SECTION que no coinciden con los que envía el programa llamador, en número, orden o longitud.\n\nAcceso al registro de un fichero que no está abierto.\n\nPunteros o direcciones sin inicializar.\n\nPara analizarlo, localiza la sentencia con el offset del dump y revisa el valor de los índices y los parámetros recibidos. Compilar en pruebas con la opción SSRANGE ayuda mucho, porque detecta los accesos fuera de rango e indica la sentencia y la tabla afectadas."
+  },
+  {
+    "id": 12,
+    "title": "¿Qué significa el ABEND S806?",
+    "text": "\nEl S806 indica que el sistema no ha encontrado el programa que se quería ejecutar o llamar. El caso más común es el S806-04: el módulo no existe en ninguna de las librerías donde se ha buscado.\n\nEl sistema busca primero en STEPLIB (o en JOBLIB si no hay STEPLIB) y después en las librerías del sistema.\n\nQué revisar:\n\nQue el nombre del programa esté bien escrito en EXEC PGM= o en el CALL.\n\nQue la librería de carga correcta esté en STEPLIB o JOBLIB.\n\nQue el programa se haya compilado y enlazado bien en esa librería.\n\nEn llamadas dinámicas, que la variable del CALL contenga el nombre correcto.\n\nEl mensaje CSV003I del log del job muestra el nombre exacto del módulo que no se ha encontrado."
+  },
+  {
+    "id": 13,
+    "title": "¿Qué es un S322 y cómo se evita?",
+    "text": "\nEl S322 se produce cuando un job o un step supera el tiempo de CPU que tiene permitido. Ese límite lo fija el parámetro TIME del JCL o, si no se indica, el valor por defecto de la instalación o de la clase del job.\n\nCausas más habituales:\n\nUn bucle infinito en el programa, por ejemplo un PERFORM UNTIL cuya condición nunca se cumple.\n\nUn volumen de datos mucho mayor de lo normal.\n\nUn acceso ineficiente a DB2 o a ficheros.\n\nAntes de aumentar el tiempo, comprueba si hay un bucle: revisa los contadores, los DISPLAY y si el programa seguía leyendo registros. Si el consumo es legítimo, se puede ampliar con TIME=(minutos,segundos) en la tarjeta JOB o EXEC, siguiendo las normas de la instalación."
+  },
+  {
+    "id": 14,
+    "title": "¿Qué diferencia hay entre SB37, SD37 y SE37?",
+    "text": "\nLos tres ABENDs indican falta de espacio al escribir en un dataset, pero en situaciones distintas.\n\nSD37: se ha llenado el espacio primario y no se había definido espacio secundario.\n\nSB37: se ha agotado el espacio disponible, incluidas las extensiones secundarias, y no se puede obtener más en el volumen.\n\nSE37: se ha agotado el espacio y no se puede ampliar más. Es muy típico al grabar miembros en un PDS lleno.\n\nSoluciones habituales:\n\nAumentar la cantidad primaria y la secundaria en el parámetro SPACE.\n\nUsar RLSE para liberar el espacio que no se utiliza.\n\nPermitir más volúmenes, por ejemplo con UNIT=(SYSDA,3).\n\nEn un PDS, comprimirlo con IEBCOPY o crearlo de nuevo con más espacio.\n\nAntes de repetir el job, borra el dataset incompleto si ha quedado catalogado."
+  },
+  {
+    "id": 15,
+    "title": "¿Qué es el FILE STATUS en COBOL?",
+    "text": "\nEl FILE STATUS es un campo de dos caracteres que COBOL actualiza después de cada operación sobre un fichero (OPEN, READ, WRITE, REWRITE, DELETE, START o CLOSE). Permite que el programa controle los errores en lugar de terminar con un ABEND.\n\nSe declara en la cláusula SELECT con FILE STATUS IS nombre-campo.\n\nValores más frecuentes:\n\n00: operación correcta.\n\n10: fin de fichero.\n\n22: clave duplicada.\n\n23: registro no encontrado.\n\n35: el fichero no existe al abrirlo.\n\n39: los atributos del fichero no coinciden con los del programa.\n\nLos valores que empiezan por 9 son errores del sistema o de VSAM. Es buena práctica comprobarlo después de cada operación, y siempre después del OPEN."
+  },
+  {
+    "id": 16,
+    "title": "¿Qué diferencia hay entre DISPLAY, COMP y COMP-3?",
+    "text": "\nSon tres formas de almacenar números en COBOL. Se diferencian en el espacio que ocupan y en su uso.\n\nDISPLAY: un byte por dígito. Es legible directamente en el fichero, pero ocupa más y es menos eficiente para calcular.\n\nCOMP (binario): ocupa 2 bytes hasta 4 dígitos, 4 bytes hasta 9 y 8 bytes hasta 18. Es adecuado para índices, contadores y campos SMALLINT o INTEGER de DB2.\n\nCOMP-3 (empaquetado): guarda dos dígitos por byte y reserva el último medio byte para el signo. Es el más usado para importes y equivale al DECIMAL de DB2.\n\nEjemplo: un campo S9(7) ocupa 7 bytes en DISPLAY, 4 en COMP y 4 en COMP-3.\n\nPara calcular los bytes de un COMP-3, divide el número de dígitos entre 2, quédate con la parte entera y suma 1."
+  },
+  {
+    "id": 17,
+    "title": "¿Qué diferencia hay entre un CALL estático y uno dinámico?",
+    "text": "\nLa diferencia está en el momento en que se incorpora el subprograma.\n\nCALL estático: el subprograma se incluye dentro del ejecutable al enlazarlo. Es algo más rápido, pero si el subprograma cambia hay que volver a enlazar todos los programas que lo usan.\n\nCALL dinámico: el subprograma se carga en memoria durante la ejecución. Si cambia, basta con compilar ese módulo y todos usan la versión nueva.\n\nEn COBOL, CALL 'PROGRAMA' con la opción NODYNAM es estático. Es dinámico si se compila con DYNAM o si el nombre va en una variable, como CALL WS-PROGRAMA.\n\nEn las llamadas dinámicas, el módulo debe estar en STEPLIB, JOBLIB o las librerías del sistema. Si no se encuentra, se produce un S806."
+  },
+  {
+    "id": 18,
+    "title": "¿Para qué sirve REDEFINES en COBOL?",
+    "text": "\nREDEFINES permite describir la misma zona de memoria de varias maneras. No reserva espacio nuevo: los dos nombres comparten los mismos bytes.\n\nUsos habituales:\n\nTratar una fecha como un número completo o separada en año, mes y día.\n\nInterpretar un registro según su tipo, cuando un fichero mezcla formatos distintos.\n\nDefinir una tabla con valores fijos.\n\nEjemplo:\n\n05 WS-FECHA PIC 9(8).\n05 WS-FECHA-R REDEFINES WS-FECHA.\n   10 WS-ANIO PIC 9(4).\n   10 WS-MES PIC 9(2).\n   10 WS-DIA PIC 9(2).\n\nDebe escribirse justo después del campo que redefine y con el mismo número de nivel. Hay que tener cuidado: si se guardan letras y luego se leen como número, puede producirse un S0C7."
+  },
+  {
+    "id": 19,
+    "title": "¿Qué diferencia hay entre SEARCH y SEARCH ALL?",
+    "text": "\nAmbas sentencias buscan un elemento en una tabla de COBOL, pero de forma distinta.\n\nSEARCH hace una búsqueda secuencial: recorre la tabla desde el valor actual del índice. No necesita que esté ordenada. Antes de usarla hay que colocar el índice con SET índice TO 1.\n\nSEARCH ALL hace una búsqueda binaria: divide la tabla por la mitad en cada paso. Es mucho más rápida en tablas grandes, pero la tabla debe estar ordenada y declarada con ASCENDING KEY o DESCENDING KEY.\n\nEn los dos casos la tabla debe definirse con INDEXED BY.\n\nUn error frecuente es usar SEARCH ALL con una tabla desordenada o llena solo en parte: el programa no avisa y simplemente no encuentra el elemento. Para evitarlo, usa OCCURS DEPENDING ON o rellena las posiciones libres con HIGH-VALUES si la clave es ascendente."
+  },
+  {
+    "id": 20,
+    "title": "¿Qué es un COPYBOOK?",
+    "text": "\nUn COPYBOOK es un miembro de una librería que contiene código COBOL reutilizable, normalmente la descripción de un registro. Se incorpora al programa con la sentencia COPY durante la compilación.\n\nVentajas:\n\nTodos los programas usan la misma definición del registro.\n\nEvita repetir código y errores al copiarlo a mano.\n\nUn cambio se hace en un único sitio.\n\nLa opción REPLACING permite cambiar nombres o prefijos al incluirlo, por ejemplo COPY CLIENTE REPLACING ==:PRE:== BY ==WS==.\n\nLas librerías de COPYBOOKs se indican en la DD SYSLIB del paso de compilación. Si se modifica un COPYBOOK, hay que recompilar todos los programas que lo utilizan. Si no, pueden leer los datos desplazados."
+  },
+  {
+    "id": 21,
+    "title": "¿Cómo funciona el parámetro DISP en JCL?",
+    "text": "\nDISP indica el estado de un dataset y qué hacer con él al terminar el step. Tiene tres partes: DISP=(estado,fin normal,fin anormal).\n\nEstado inicial:\n\nNEW: se crea en este step.\n\nOLD: ya existe y se usa en exclusiva.\n\nSHR: ya existe y se puede compartir en lectura.\n\nMOD: añade datos al final. Si no existe, lo crea.\n\nQué hacer al terminar:\n\nCATLG: conservarlo y catalogarlo.\n\nKEEP: conservarlo.\n\nDELETE: borrarlo.\n\nPASS: pasarlo a los steps siguientes.\n\nUNCATLG: descatalogarlo sin borrarlo.\n\nEjemplo: DISP=(NEW,CATLG,DELETE) crea el dataset, lo cataloga si todo va bien y lo borra si el step termina con ABEND. Es la opción más habitual para ficheros de salida, porque permite repetir el job sin errores de dataset duplicado."
+  },
+  {
+    "id": 22,
+    "title": "¿Qué es un GDG y cómo se usa?",
+    "text": "\nUn GDG (Generation Data Group) es un conjunto de datasets con el mismo nombre base que guarda varias versiones ordenadas en el tiempo. Se usa mucho en procesos diarios, copias e históricos.\n\nCada versión se identifica con un número relativo:\n\nFICHERO(0): la generación actual.\n\nFICHERO(-1): la anterior.\n\nFICHERO(+1): una nueva generación.\n\nLa base se crea con IDCAMS mediante DEFINE GDG, indicando cuántas generaciones se conservan con LIMIT. Al superar ese límite, la más antigua sale del grupo. Con SCRATCH además se borra del disco.\n\nPunto importante: por defecto, los números relativos se mantienen durante todo el job. Si el primer step crea la (+1), los steps siguientes también deben referirse a ella como (+1), y no como (0)."
+  },
+  {
+    "id": 23,
+    "title": "¿Qué es un PROC en JCL?",
+    "text": "\nUn PROC o procedimiento es un conjunto de sentencias JCL reutilizable. Evita repetir los mismos pasos en muchos jobs.\n\nHay dos tipos:\n\nCatalogado: está guardado como miembro en una librería de procedimientos (PROCLIB).\n\nIn-stream: está escrito dentro del propio job, entre las sentencias PROC y PEND.\n\nSe ejecuta con EXEC nombre-del-proc. Puede llevar parámetros simbólicos, que empiezan por &, a los que se da valor en la llamada. Por ejemplo, EXEC PROCALTA,ENT=PROD.\n\nTambién se pueden modificar sus DD desde el job con el formato //STEPPROC.NOMBREDD DD ..., donde STEPPROC es el nombre del step dentro del procedimiento.\n\nSi los procedimientos están en una librería privada, se indica con la sentencia JCLLIB ORDER."
+  },
+  {
+    "id": 24,
+    "title": "¿Cómo se reinicia un job desde un step concreto?",
+    "text": "\nSe utiliza el parámetro RESTART en la tarjeta JOB. El sistema omite los steps anteriores y empieza por el indicado.\n\nRESTART=STEP030 reinicia en el step STEP030.\n\nRESTART=STEP030.PASO02 reinicia en el step PASO02 del procedimiento que se llama desde STEP030.\n\nAntes de reiniciar, revisa:\n\nDatasets temporales (&&): los que se crearon en steps anteriores ya no existen.\n\nFicheros de salida: borra los que quedaron creados por el step que falló.\n\nGDG: si la generación (+1) ya se creó y catalogó en la ejecución anterior, ahora es la (0).\n\nCOND o IF que dependen de steps que no se van a ejecutar.\n\nDB2: comprueba hasta dónde llegó el último COMMIT para no procesar los datos dos veces."
+  },
+  {
+    "id": 25,
+    "title": "¿Qué diferencia hay entre COND e IF/THEN/ELSE en JCL?",
+    "text": "\nAmbos controlan si un step se ejecuta según el resultado de los anteriores, pero con una lógica opuesta.\n\nCOND indica cuándo NO se ejecuta el step. COND=(4,LT) significa: si 4 es menor que algún código de retorno anterior, omite este step.\n\nIF/THEN/ELSE indica cuándo SÍ se ejecuta, por lo que es más fácil de leer.\n\nEjemplo:\n\n// IF (STEP010.RC <= 4) THEN\n//STEP020 EXEC PGM=PROGB\n// ELSE\n//STEP030 EXEC PGM=PROGERR\n// ENDIF\n\nIF permite además agrupar varios steps, combinar condiciones con AND y OR y comprobar si hubo un ABEND con las palabras ABEND y ABENDCC.\n\nEn JCL nuevo se suele recomendar IF/THEN/ELSE por claridad. COND sigue siendo muy común en procesos antiguos."
+  },
+  {
+    "id": 26,
+    "title": "¿Qué diferencia hay entre un PDS y un PDSE?",
+    "text": "\nLos dos son librerías formadas por miembros, pero el PDSE es la versión moderna y resuelve varias limitaciones del PDS.\n\nPDS:\n\nEl espacio de los miembros borrados o modificados no se reutiliza hasta comprimirlo con IEBCOPY.\n\nEl directorio tiene un tamaño fijo. Si se llena, no admite más miembros.\n\nAdmite hasta 16 extensiones por volumen.\n\nPDSE:\n\nReutiliza el espacio automáticamente, así que no necesita compresión.\n\nEl directorio crece según haga falta.\n\nAdmite hasta 123 extensiones.\n\nPermite que varios usuarios actualicen miembros distintos al mismo tiempo.\n\nSe crea con DSNTYPE=LIBRARY. Es obligatorio para los ejecutables de las versiones actuales de COBOL (desde la 5), que se guardan como program objects."
+  },
+  {
+    "id": 27,
+    "title": "¿Qué tipos de ficheros VSAM existen?",
+    "text": "\nVSAM es el método de acceso de z/OS para ficheros de alto rendimiento. Hay cuatro tipos principales:\n\nKSDS: registros ordenados por una clave única. Permite acceso directo por clave y secuencial. Es el más utilizado.\n\nESDS: registros en el orden en que se graban. Se añaden siempre al final y no se pueden borrar físicamente.\n\nRRDS: se accede por el número relativo de registro.\n\nLDS: datos lineales sin estructura de registros. Lo utiliza DB2 internamente.\n\nUn KSDS tiene un componente de datos y otro de índice. Los datos se guardan en intervalos de control (CI), agrupados en áreas de control (CA). Si se inserta un registro en un CI lleno se produce un split, y muchos splits empeoran el rendimiento. Por eso conviene definir espacio libre con FREESPACE y reorganizar el fichero periódicamente."
+  },
+  {
+    "id": 28,
+    "title": "¿Para qué sirve IDCAMS?",
+    "text": "\nIDCAMS es la utilidad de z/OS para gestionar ficheros VSAM y catálogos. También trabaja con datasets secuenciales y con GDG.\n\nComandos más usados:\n\nDEFINE CLUSTER: crea un fichero VSAM.\n\nDELETE: borra un fichero.\n\nREPRO: copia datos entre ficheros, por ejemplo de secuencial a VSAM.\n\nLISTCAT: muestra las características y estadísticas de un fichero.\n\nPRINT: muestra el contenido en carácter o hexadecimal.\n\nALTER: modifica atributos, como el nombre.\n\nCada comando devuelve un código de condición. Es muy habitual borrar un fichero antes de crearlo y poner después SET MAXCC = 0, para que el job no falle si el fichero no existía.\n\nAl cargar un KSDS con REPRO, los registros deben llegar ordenados por clave y sin duplicados."
+  },
+  {
+    "id": 29,
+    "title": "¿Qué se puede hacer con DFSORT además de ordenar?",
+    "text": "\nDFSORT es mucho más que una herramienta para ordenar. Muchas tareas sencillas se resuelven sin escribir un programa COBOL.\n\nSentencias principales:\n\nSORT FIELDS=(1,10,CH,A): ordena por las posiciones 1 a 10 en ascendente.\n\nSORT FIELDS=COPY: copia sin ordenar.\n\nINCLUDE COND y OMIT COND: seleccionan o descartan registros.\n\nSUM FIELDS=NONE: elimina los registros con clave duplicada.\n\nSUM FIELDS=(20,5,PD): suma un campo de los registros con la misma clave.\n\nINREC y OUTREC: cambian el formato del registro antes o después de ordenar.\n\nOUTFIL: genera varios ficheros de salida en una sola pasada.\n\nJOINKEYS: cruza dos ficheros por una clave.\n\nLa entrada se define en SORTIN, la salida en SORTOUT y las instrucciones en SYSIN. Los campos se indican con posición, longitud y formato."
+  },
+  {
+    "id": 30,
+    "title": "¿Qué es un cursor en DB2 y cuándo se usa?",
+    "text": "\nUn cursor permite recorrer una a una las filas que devuelve una consulta. Es necesario cuando un SELECT puede devolver más de una fila, porque un SELECT INTO solo admite una y, si hay más, devuelve SQLCODE -811.\n\nPasos para usarlo:\n\nDECLARE CURSOR: define la consulta.\n\nOPEN: la prepara para leer.\n\nFETCH: obtiene la siguiente fila. Se repite hasta recibir SQLCODE +100, que indica que no hay más.\n\nCLOSE: libera los recursos.\n\nUn COMMIT cierra los cursores abiertos, salvo que se declaren con WITH HOLD. Esto es importante en procesos batch que hacen COMMIT cada cierto número de filas.\n\nPara mejorar el rendimiento se pueden leer varias filas a la vez con un FETCH multifila, y conviene seleccionar solo las columnas necesarias."
+  },
+  {
+    "id": 31,
+    "title": "¿Para qué sirven COMMIT y ROLLBACK?",
+    "text": "\nAmbas sentencias controlan cuándo se hacen definitivos los cambios en DB2.\n\nCOMMIT: confirma los cambios realizados desde el último punto de confirmación y libera la mayoría de los bloqueos.\n\nROLLBACK: deshace esos cambios y deja los datos como estaban en el último COMMIT.\n\nEl trabajo entre dos puntos de confirmación se llama unidad de trabajo. O se guarda completa o no se guarda nada.\n\nEn batch es importante hacer COMMIT periódicamente. Si se hace muy pocas veces, se bloquean demasiadas filas y un ROLLBACK puede tardar mucho. Si se hace demasiado a menudo, aumenta el consumo. Lo habitual es hacerlo cada cierto número de registros configurable y guardar un punto de reinicio.\n\nEn CICS no se usa COMMIT, sino EXEC CICS SYNCPOINT. Si un programa DB2 termina con ABEND, se hace ROLLBACK automáticamente."
+  },
+  {
+    "id": 32,
+    "title": "¿Qué diferencia hay entre SQLCODE -911 y -913?",
+    "text": "\nLos dos indican que la sentencia no ha podido completarse por un conflicto de bloqueos con otro proceso: un deadlock o un tiempo de espera agotado. La diferencia es lo que ocurre con los cambios pendientes.\n\n-911: DB2 ya ha hecho ROLLBACK de la unidad de trabajo. Se han perdido los cambios desde el último COMMIT.\n\n-913: DB2 no ha hecho ROLLBACK. El programa debe decidir si lo hace o si reintenta.\n\nEl código de razón indica el motivo: 00C90088 es un deadlock y 00C9008E es un tiempo de espera agotado.\n\nPara reducir estos errores:\n\nHaz COMMIT con más frecuencia.\n\nAccede a las tablas siempre en el mismo orden.\n\nUsa WITH UR en consultas que admitan datos sin confirmar.\n\nEvita ejecutar a la vez procesos que actualicen las mismas tablas."
+  },
+  {
+    "id": 33,
+    "title": "¿Qué significa el SQLCODE -805?",
+    "text": "\nEl SQLCODE -805 indica que DB2 no ha encontrado el package del programa dentro del plan que se está ejecutando.\n\nCausas más habituales:\n\nNo se ha hecho el BIND del package después de compilar.\n\nEl BIND se hizo en otra colección o en otro entorno.\n\nEl plan no incluye esa colección en su PKLIST.\n\nSe está ejecutando una versión antigua del programa, porque STEPLIB apunta a otra librería de carga.\n\nDB2 compara un identificador, llamado token de consistencia, que está en el ejecutable y en el package. Si no hay ningún package con el mismo token, devuelve -805.\n\nLa solución suele ser repetir la compilación y el BIND completos en el entorno correcto y comprobar la librería de STEPLIB. Es un error parecido al -818, que aparece cuando el ejecutable y el DBRM del BIND no proceden de la misma precompilación."
+  },
+  {
+    "id": 34,
+    "title": "¿Qué son el DBRM, el package y el plan en DB2?",
+    "text": "\nSon las piezas que permiten ejecutar el SQL de un programa COBOL.\n\nDBRM: contiene las sentencias SQL extraídas del programa. Se genera en la precompilación.\n\nPackage: es el resultado de hacer BIND del DBRM. Guarda el camino de acceso elegido por DB2 para cada sentencia SQL estática.\n\nPlan: agrupa los packages que puede usar una aplicación, mediante la lista PKLIST. Es lo que se indica al ejecutar, por ejemplo RUN PROGRAM(PROGA) PLAN(PLANA).\n\nEl proceso completo es: precompilar, compilar, enlazar y hacer BIND PACKAGE.\n\nBIND se usa cuando cambia el programa. REBIND recalcula los caminos de acceso sin cambiar el SQL. Es útil después de ejecutar RUNSTATS o de crear un índice nuevo."
+  },
+  {
+    "id": 35,
+    "title": "¿Qué es la programación pseudoconversacional en CICS?",
+    "text": "\nEs la técnica en la que el programa termina cada vez que envía una pantalla y vuelve a arrancar cuando el usuario pulsa una tecla. Así no ocupa memoria ni recursos mientras el usuario lee o escribe.\n\nFuncionamiento:\n\nEl programa envía el mapa con SEND MAP.\n\nTermina con RETURN TRANSID(transacción) COMMAREA(datos).\n\nCuando el usuario pulsa una tecla, CICS inicia de nuevo esa transacción.\n\nEl programa recupera los datos guardados y continúa.\n\nPara saber si es la primera vez, se comprueba EIBCALEN: si vale 0, no se ha recibido COMMAREA. La tecla pulsada se consulta en EIBAID.\n\nEn la programación conversacional, el programa se queda esperando la respuesta. Es más sencilla, pero consume recursos y no se recomienda con muchos usuarios."
+  },
+  {
+    "id": 36,
+    "title": "¿Qué diferencia hay entre COMMAREA y los channels de CICS?",
+    "text": "\nAmbos sirven para pasar datos entre programas CICS o entre ejecuciones de una misma transacción.\n\nCOMMAREA: es una única zona de memoria, con un límite aproximado de 32 KB. Es sencilla y muy usada en aplicaciones antiguas. En el programa que la recibe se define como DFHCOMMAREA en la LINKAGE SECTION y su longitud llega en EIBCALEN.\n\nChannels y containers: un channel agrupa varios containers, cada uno con un nombre y sus datos. No tienen el límite de 32 KB y permiten separar la información por bloques.\n\nLos containers se manejan con PUT CONTAINER y GET CONTAINER.\n\nPara desarrollos nuevos o grandes volúmenes de datos se recomiendan los channels. Un error típico con COMMAREA es que los dos programas usen longitudes distintas, lo que provoca datos incorrectos o un ABEND."
+  },
+  {
+    "id": 37,
+    "title": "¿Qué es un ABEND ASRA en CICS?",
+    "text": "\nEl ASRA es el ABEND que muestra CICS cuando un programa sufre una excepción de programa. Equivale a los S0Cx de batch, como el S0C7 por datos no numéricos o el S0C4 por acceso incorrecto a memoria.\n\nCómo analizarlo:\n\nMira en el log de CICS o en el dump qué tipo de excepción se produjo y en qué offset.\n\nBusca ese offset en el listado de compilación para encontrar la sentencia.\n\nRevisa el contenido de los campos que intervienen, sobre todo la COMMAREA recibida.\n\nUsa CEDF para seguir los comandos CICS paso a paso.\n\nOtros ABENDs frecuentes en CICS:\n\nAICA: la tarea ha superado el tiempo permitido sin ceder el control, normalmente por un bucle.\n\nAEI0: programa no encontrado o no disponible (PGMIDERR).\n\nAEY9: el recurso externo, como DB2, no está conectado a CICS."
+  },
+  {
+    "id": 38,
+    "title": "¿Qué diferencia hay entre LINK y XCTL en CICS?",
+    "text": "\nLos dos comandos ejecutan otro programa dentro de la misma tarea. La diferencia es si se vuelve o no al programa que llama.\n\nLINK: ejecuta otro programa y, cuando este termina con RETURN, el control vuelve a la instrucción siguiente. Es parecido a un CALL.\n\nXCTL: transfiere el control de forma definitiva. El programa que llama termina y no se vuelve a él.\n\nUso habitual:\n\nLINK se usa para rutinas comunes: validaciones, accesos a datos o cálculos.\n\nXCTL se usa para pasar de una pantalla a otra, por ejemplo desde un menú a una opción.\n\nLos dos pueden enviar datos con COMMAREA o con un channel. También existe START, que inicia otra transacción como una tarea independiente, sin esperar a que termine."
+  },
+  {
+    "id": 39,
+    "title": "¿Qué diferencia hay entre EBCDIC y ASCII?",
+    "text": "\nSon dos códigos distintos para representar caracteres. El mainframe utiliza EBCDIC, mientras que Windows, Linux y la mayoría de los sistemas usan ASCII o UTF-8.\n\nEl mismo carácter tiene valores diferentes. La letra A es X'C1' en EBCDIC y X'41' en ASCII. El número 0 es X'F0' en EBCDIC y X'30' en ASCII.\n\nTambién cambia el orden al clasificar:\n\nEBCDIC: minúsculas, mayúsculas y números.\n\nASCII: números, mayúsculas y minúsculas.\n\nAl transferir ficheros por FTP, el modo texto convierte los caracteres automáticamente. Pero si el registro tiene campos COMP o COMP-3, esa conversión los estropea. En ese caso hay que transferir en binario y convertir los campos después, o pasarlos antes a formato DISPLAY."
   }
 ]
-
