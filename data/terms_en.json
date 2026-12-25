@@ -1,5 +1,5 @@
 {
-  "versionDate": "2026-12-26",
+  "versionDate": "2026-12-27",
   "terms": [
     {
       "id": "COBOL-0001",
@@ -7429,6 +7429,516 @@
       "examples": "n = WORDS('uno dos tres')   /* 3 */\nDO i = 1 TO WORDS(lista)\n  SAY WORD(lista, i)\nEND",
       "notes": "WORD(text, n) returns word number n.",
       "category": "REXX",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0001",
+      "name": "PL/SQL",
+      "shortDescription": "Oracle's programming language.",
+      "longDescription": "PL/SQL adds variables, conditions, loops and error handling to SQL. It is used in blocks, procedures, functions, packages and triggers that run in the database.",
+      "examples": "DECLARE\n  v_total NUMBER;\nBEGIN\n  SELECT COUNT(*) INTO v_total FROM customers;\n  DBMS_OUTPUT.PUT_LINE('Total: ' || v_total);\nEND;\n/",
+      "notes": "It is not the same as PL/I, the IBM language.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0002",
+      "name": "INSTANCE",
+      "shortDescription": "Oracle memory and processes.",
+      "longDescription": "The instance is the set of memory (SGA) and processes that gives access to the database. The database is the files on disk.",
+      "examples": "SELECT instance_name, status FROM v$instance;",
+      "notes": "It is started with STARTUP and stopped with SHUTDOWN.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0003",
+      "name": "SGA",
+      "shortDescription": "Shared memory of the instance.",
+      "longDescription": "The SGA is the memory area shared by all processes. It contains, among others, the buffer cache, the shared pool and the redo buffer.",
+      "examples": "SHOW SGA\nSHOW PARAMETER sga_target",
+      "notes": "Its size is controlled with SGA_TARGET.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0004",
+      "name": "PGA",
+      "shortDescription": "Private memory of each process.",
+      "longDescription": "The PGA is the memory that belongs to each server process. It is used for sorts, hash joins and session variables.",
+      "examples": "SHOW PARAMETER pga_aggregate_target",
+      "notes": "If it is not enough, sorts go to the temporary tablespace.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0005",
+      "name": "SID",
+      "shortDescription": "Name of the instance.",
+      "longDescription": "The SID identifies an Oracle instance on a server. In local connections it is taken from the ORACLE_SID variable.",
+      "examples": "export ORACLE_SID=PROD1\nsqlplus / as sysdba",
+      "notes": "For remote connections SERVICE_NAME is recommended. In V$SESSION, SID means something else: the session number.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0006",
+      "name": "SERVICE_NAME",
+      "shortDescription": "Service name used to connect.",
+      "longDescription": "SERVICE_NAME identifies the database service the client connects to. A database can have several services.",
+      "examples": "PROD1 =\n (DESCRIPTION =\n  (ADDRESS = (PROTOCOL = TCP)(HOST = server)(PORT = 1521))\n  (CONNECT_DATA = (SERVICE_NAME = prod1.company.com)))",
+      "notes": "The registered services are shown by lsnrctl status.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0007",
+      "name": "LISTENER",
+      "shortDescription": "Process that receives connections.",
+      "longDescription": "The listener waits on the server for client requests and passes them to the database. The usual port is 1521.",
+      "examples": "lsnrctl status\nlsnrctl start",
+      "notes": "If it is stopped, remote clients receive ORA-12541.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0008",
+      "name": "TNSNAMES.ORA",
+      "shortDescription": "File with the connections.",
+      "longDescription": "tnsnames.ora links a short name to the address of a database. The client uses it when connecting with user@name.",
+      "examples": "PROD1 = (DESCRIPTION =\n  (ADDRESS = (PROTOCOL = TCP)(HOST = server)(PORT = 1521))\n  (CONNECT_DATA = (SERVICE_NAME = prod1)))",
+      "notes": "It is looked for in TNS_ADMIN or in ORACLE_HOME/network/admin.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0009",
+      "name": "SCHEMA",
+      "shortDescription": "Set of objects owned by a user.",
+      "longDescription": "A schema groups the tables, views, indexes and programs that belong to a user, and has the same name as the user.",
+      "examples": "SELECT * FROM sales.customers;",
+      "notes": "To use objects from another schema, write schema.object.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0010",
+      "name": "TABLESPACE",
+      "shortDescription": "Space where objects are stored.",
+      "longDescription": "A tablespace is a storage area made up of one or more data files. Tables and indexes are created inside it.",
+      "examples": "CREATE TABLESPACE data DATAFILE '/u01/data01.dbf' SIZE 1G\n  AUTOEXTEND ON NEXT 100M MAXSIZE 10G;",
+      "notes": "Free space is shown in DBA_FREE_SPACE.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0011",
+      "name": "DATAFILE",
+      "shortDescription": "Physical data file.",
+      "longDescription": "A datafile is a file on disk that belongs to a tablespace and contains the data.",
+      "examples": "SELECT file_name, bytes/1024/1024 AS mb FROM dba_data_files;",
+      "notes": "It can grow by itself if AUTOEXTEND is on.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0012",
+      "name": "REDO LOG",
+      "shortDescription": "Record of the changes.",
+      "longDescription": "The redo logs store every change made to the database. They allow the changes to be recovered after a crash.",
+      "examples": "SELECT group#, status, bytes FROM v$log;",
+      "notes": "They are used in a circular way; in ARCHIVELOG mode they are copied before being reused.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0013",
+      "name": "ARCHIVELOG",
+      "shortDescription": "Mode that keeps the redo logs.",
+      "longDescription": "In ARCHIVELOG mode, Oracle copies each full redo log before reusing it. This allows recovery to a specific point in time and online backups.",
+      "examples": "SELECT log_mode FROM v$database;",
+      "notes": "If the destination fills up, ORA-00257 appears.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0014",
+      "name": "UNDO",
+      "shortDescription": "Data as it was before a change.",
+      "longDescription": "Undo stores the previous value of modified data. It is used for ROLLBACK, to give queries consistent data, and for Flashback.",
+      "examples": "SHOW PARAMETER undo",
+      "notes": "If it is overwritten too soon, ORA-01555 appears.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0015",
+      "name": "SCN",
+      "shortDescription": "System change number.",
+      "longDescription": "The SCN is a number that grows with committed changes and marks a point in time of the database. It is used in recovery and Flashback.",
+      "examples": "SELECT current_scn FROM v$database;",
+      "notes": "SCN_TO_TIMESTAMP converts it to an approximate date.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0016",
+      "name": "CDB AND PDB",
+      "shortDescription": "Container database and pluggable databases.",
+      "longDescription": "A CDB is a database that contains several independent databases, called PDBs. Each application usually has its own PDB.",
+      "examples": "SHOW PDBS\nALTER SESSION SET CONTAINER = PDB1;",
+      "notes": "SHOW CON_NAME shows which one you are in.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0017",
+      "name": "DUAL",
+      "shortDescription": "One-row table.",
+      "longDescription": "DUAL is an Oracle table with one row and one column. It is used to evaluate expressions or functions that need no table data.",
+      "examples": "SELECT SYSDATE FROM dual;",
+      "notes": "The DB2 equivalent is SYSIBM.SYSDUMMY1.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0018",
+      "name": "ROWNUM",
+      "shortDescription": "Sequence number of the row.",
+      "longDescription": "ROWNUM numbers rows as they are retrieved. It is used to limit the result.",
+      "examples": "SELECT * FROM (SELECT * FROM customers ORDER BY balance DESC)\n WHERE ROWNUM <= 10;",
+      "notes": "It is assigned before ORDER BY, so sorting is done in a subquery. From 12c on, FETCH FIRST can be used.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0019",
+      "name": "ROWID",
+      "shortDescription": "Physical address of a row.",
+      "longDescription": "ROWID shows where a row is stored. It is the fastest way to access it.",
+      "examples": "SELECT ROWID, id FROM customers WHERE id = 1;",
+      "notes": "It can change, for example when the table is moved, so it is not suitable as a key.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0020",
+      "name": "VARCHAR2",
+      "shortDescription": "Variable-length text.",
+      "longDescription": "VARCHAR2 stores text up to the given length. In tables the maximum is 4000 bytes, or 32767 if extended size is enabled.",
+      "examples": "name VARCHAR2(50 CHAR)",
+      "notes": "The length is measured in bytes by default unless CHAR is written. An empty string is stored as null.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0021",
+      "name": "NUMBER",
+      "shortDescription": "Numeric type.",
+      "longDescription": "NUMBER(p,s) stores numbers with p digits in total, s of them decimals. The maximum precision is 38 digits.",
+      "examples": "amount NUMBER(9,2)",
+      "notes": "Without parameters it accepts decimals of any size within the limit.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0022",
+      "name": "DATE",
+      "shortDescription": "Date and time.",
+      "longDescription": "The Oracle DATE type stores the date and also the time, down to the second.",
+      "examples": "SELECT TO_CHAR(start_date, 'DD/MM/YYYY HH24:MI:SS') FROM customers;",
+      "notes": "In DB2, DATE stores only the date. Use TIMESTAMP for fractions of a second.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0023",
+      "name": "CLOB AND BLOB",
+      "shortDescription": "Large data.",
+      "longDescription": "CLOB stores long texts and BLOB stores binary data, such as images or PDFs.",
+      "examples": "document CLOB,\nphoto BLOB",
+      "notes": "They are handled with the DBMS_LOB package.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0024",
+      "name": "SYSDATE",
+      "shortDescription": "Server date and time.",
+      "longDescription": "SYSDATE returns the current date and time of the server. Adding a number adds days.",
+      "examples": "SELECT SYSDATE, TRUNC(SYSDATE), SYSDATE + 7 FROM dual;",
+      "notes": "SYSTIMESTAMP includes fractions of a second and time zone.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0025",
+      "name": "NVL",
+      "shortDescription": "Replaces a null.",
+      "longDescription": "NVL(a, b) returns b when a is null, and a otherwise.",
+      "examples": "SELECT NVL(phone, 'NO PHONE') FROM customers;",
+      "notes": "NVL2 gives a value for each case. COALESCE accepts more than two.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0026",
+      "name": "DECODE",
+      "shortDescription": "Translates values.",
+      "longDescription": "DECODE compares a value with several others and returns the result for the one that matches. The last one is the default.",
+      "examples": "SELECT DECODE(status, 'A', 'ACTIVE', 'B', 'CLOSED', 'OTHER') FROM customers;",
+      "notes": "It does the same as a simple CASE and treats two nulls as equal.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0027",
+      "name": "TO_CHAR",
+      "shortDescription": "Converts to text.",
+      "longDescription": "TO_CHAR converts a date or number to text in the given format.",
+      "examples": "SELECT TO_CHAR(SYSDATE, 'DD/MM/YYYY'),\n       TO_CHAR(1234.5, 'FM9G990D00') FROM dual;",
+      "notes": "MM is the month and MI the minutes; mixing them up is a common mistake.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0028",
+      "name": "TO_DATE",
+      "shortDescription": "Converts text to a date.",
+      "longDescription": "TO_DATE interprets a text according to the given format and returns a DATE.",
+      "examples": "SELECT TO_DATE('25/12/2026', 'DD/MM/YYYY') FROM dual;",
+      "notes": "Always give the format so as not to depend on NLS_DATE_FORMAT.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0029",
+      "name": "LISTAGG",
+      "shortDescription": "Joins values from several rows.",
+      "longDescription": "LISTAGG joins the values of a column into a single text, with the given separator and order.",
+      "examples": "SELECT dept, LISTAGG(name, ', ') WITHIN GROUP (ORDER BY name)\n  FROM employees GROUP BY dept;",
+      "notes": "If the result is too long, ORA-01489 occurs.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0030",
+      "name": "CONNECT BY",
+      "shortDescription": "Hierarchical query.",
+      "longDescription": "CONNECT BY walks through tree-shaped data, such as employees and managers. START WITH gives the root and LEVEL the depth.",
+      "examples": "SELECT LEVEL, name FROM employees\n START WITH manager_id IS NULL\nCONNECT BY PRIOR id = manager_id;",
+      "notes": "NOCYCLE avoids the error when the data contains a loop.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0031",
+      "name": "SEQUENCE",
+      "shortDescription": "Generator of unique numbers.",
+      "longDescription": "A sequence generates consecutive numbers to be used as keys. NEXTVAL gives the next one and CURRVAL the last one obtained in the session.",
+      "examples": "INSERT INTO customers (id, name)\nVALUES (seq_customers.NEXTVAL, 'ANN');",
+      "notes": "There may be gaps, because numbers are not returned by ROLLBACK.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0032",
+      "name": "SYNONYM",
+      "shortDescription": "Another name for an object.",
+      "longDescription": "A synonym lets you use an object from another schema or database without writing its full name.",
+      "examples": "CREATE SYNONYM customers FOR sales.customers;",
+      "notes": "PUBLIC makes it visible to everyone. It does not grant privileges on the object.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0033",
+      "name": "DATABASE LINK",
+      "shortDescription": "Access to another database.",
+      "longDescription": "A database link lets you query and modify tables in another database by writing @name after the table.",
+      "examples": "SELECT * FROM customers@PROD2;",
+      "notes": "Errors from the remote database arrive with ORA-02063.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0034",
+      "name": "MATERIALIZED VIEW",
+      "shortDescription": "View that stores its result.",
+      "longDescription": "A materialized view stores the data of the query, so it is read faster than an ordinary view.",
+      "examples": "CREATE MATERIALIZED VIEW mv_sales\n  REFRESH COMPLETE ON DEMAND\n  AS SELECT customer, SUM(amount) total FROM sales GROUP BY customer;",
+      "notes": "It must be refreshed, for example with DBMS_MVIEW.REFRESH.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0035",
+      "name": "HINT",
+      "shortDescription": "Instruction to the optimizer.",
+      "longDescription": "A hint is a special comment that suggests to Oracle how to run the query, for example which index to use.",
+      "examples": "SELECT /*+ INDEX(c ix_customers_name) */ *\n  FROM customers c WHERE name = 'ANN';",
+      "notes": "If it is misspelled, it is ignored without an error.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0036",
+      "name": "PACKAGE",
+      "shortDescription": "Set of PL/SQL programs.",
+      "longDescription": "A package groups procedures, functions, types and variables. The specification shows what is public and the body contains the code.",
+      "examples": "CREATE OR REPLACE PACKAGE pkg_customers AS\n  PROCEDURE add_new(p_name VARCHAR2);\nEND;\n/",
+      "notes": "It is not the DB2 package, which contains the access paths of a program.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0037",
+      "name": "%TYPE",
+      "shortDescription": "Copies the type of a column.",
+      "longDescription": "%TYPE declares a variable with the same type as a column or another variable.",
+      "examples": "v_name customers.name%TYPE;",
+      "notes": "If the column changes, the program adapts when it is recompiled.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0038",
+      "name": "%ROWTYPE",
+      "shortDescription": "Record with the columns of a table.",
+      "longDescription": "%ROWTYPE declares a record with one field for each column of a table or cursor.",
+      "examples": "r_cust customers%ROWTYPE;\nSELECT * INTO r_cust FROM customers WHERE id = 1;",
+      "notes": "Fields are used with a dot, for example r_cust.name.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0039",
+      "name": "EXCEPTION",
+      "shortDescription": "Error handling in PL/SQL.",
+      "longDescription": "The EXCEPTION section contains what runs when an error occurs. Each WHEN handles one type.",
+      "examples": "BEGIN\n  SELECT name INTO v_name FROM customers WHERE id = 9;\nEXCEPTION\n  WHEN NO_DATA_FOUND THEN v_name := NULL;\n  WHEN OTHERS THEN RAISE;\nEND;",
+      "notes": "WHEN OTHERS without RAISE hides errors and makes them hard to find.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0040",
+      "name": "SQLERRM",
+      "shortDescription": "Text of the last error.",
+      "longDescription": "SQLERRM returns the message of the error being handled, and SQLCODE its number.",
+      "examples": "EXCEPTION WHEN OTHERS THEN\n  DBMS_OUTPUT.PUT_LINE(SQLCODE || ' ' || SQLERRM);\n  RAISE;",
+      "notes": "In PL/SQL, SQLCODE is negative, except for NO_DATA_FOUND, which is 100.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0041",
+      "name": "RAISE_APPLICATION_ERROR",
+      "shortDescription": "Returns your own error.",
+      "longDescription": "This procedure stops the program and returns an error with a number and text chosen by the programmer.",
+      "examples": "IF v_balance < 0 THEN\n  RAISE_APPLICATION_ERROR(-20001, 'Insufficient balance');\nEND IF;",
+      "notes": "The number must be between -20000 and -20999.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0042",
+      "name": "EXECUTE IMMEDIATE",
+      "shortDescription": "Runs dynamic SQL.",
+      "longDescription": "EXECUTE IMMEDIATE runs a statement built as text. It allows DDL inside PL/SQL.",
+      "examples": "EXECUTE IMMEDIATE 'DELETE FROM ' || v_table || ' WHERE id = :1'\n  USING v_id;",
+      "notes": "Passing values with USING, instead of joining them to the text, prevents SQL injection.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0043",
+      "name": "BULK COLLECT",
+      "shortDescription": "Reads many rows at once.",
+      "longDescription": "BULK COLLECT loads several rows into a collection in a single operation. It is faster than reading one by one.",
+      "examples": "FETCH c1 BULK COLLECT INTO t_ids LIMIT 1000;",
+      "notes": "Use LIMIT to avoid running out of memory.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0044",
+      "name": "FORALL",
+      "shortDescription": "Changes many rows at once.",
+      "longDescription": "FORALL sends an INSERT, UPDATE, DELETE or MERGE for all the elements of a collection in one go.",
+      "examples": "FORALL i IN 1 .. t_ids.COUNT\n  UPDATE customers SET active = 'N' WHERE id = t_ids(i);",
+      "notes": "SAVE EXCEPTIONS allows processing to continue even if a row fails.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0045",
+      "name": "PRAGMA AUTONOMOUS_TRANSACTION",
+      "shortDescription": "Independent transaction.",
+      "longDescription": "It gives a procedure its own transaction. Its COMMIT does not affect the calling transaction.",
+      "examples": "CREATE OR REPLACE PROCEDURE log_error(p_txt VARCHAR2) IS\n  PRAGMA AUTONOMOUS_TRANSACTION;\nBEGIN\n  INSERT INTO error_log VALUES (SYSDATE, p_txt);\n  COMMIT;\nEND;",
+      "notes": "It is used to log errors. It must end with COMMIT or ROLLBACK.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0046",
+      "name": "DBMS_OUTPUT",
+      "shortDescription": "Displays messages from PL/SQL.",
+      "longDescription": "DBMS_OUTPUT.PUT_LINE writes a text that is shown when the program ends. It is used for debugging.",
+      "examples": "SET SERVEROUTPUT ON\nEXEC DBMS_OUTPUT.PUT_LINE('Hello');",
+      "notes": "In SQL*Plus, SET SERVEROUTPUT ON must be enabled.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0047",
+      "name": "DATA DICTIONARY",
+      "shortDescription": "Views with information about the database.",
+      "longDescription": "The dictionary describes the objects in the database. USER_ shows your own, ALL_ those you can access and DBA_ all of them.",
+      "examples": "SELECT table_name FROM user_tables;\nSELECT * FROM all_tab_columns WHERE table_name = 'CUSTOMERS';",
+      "notes": "Names are stored in uppercase. V$ views show instance activity.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0048",
+      "name": "EXECUTION PLAN",
+      "shortDescription": "Steps followed by a query.",
+      "longDescription": "The plan shows how Oracle accesses the data: which indexes it uses, the join type and the estimated cost.",
+      "examples": "EXPLAIN PLAN FOR SELECT * FROM customers WHERE id = 1;\nSELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);",
+      "notes": "TABLE ACCESS FULL means that the whole table is read.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0049",
+      "name": "FLASHBACK",
+      "shortDescription": "Queries or recovers earlier data.",
+      "longDescription": "Flashback lets you see data as it was before, or recover a dropped table, without restoring a backup.",
+      "examples": "SELECT * FROM customers AS OF TIMESTAMP SYSTIMESTAMP - INTERVAL '10' MINUTE;",
+      "notes": "It depends on the available undo or, for dropped tables, on the recycle bin.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0050",
+      "name": "RMAN",
+      "shortDescription": "Oracle backup tool.",
+      "longDescription": "RMAN (Recovery Manager) backs up the database, restores the backups and recovers it.",
+      "examples": "rman target /\nBACKUP DATABASE PLUS ARCHIVELOG;",
+      "notes": "It also detects corrupted blocks with VALIDATE.",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "ORACLE-0051",
+      "name": "PRO*COBOL",
+      "shortDescription": "Oracle SQL inside COBOL.",
+      "longDescription": "Pro*COBOL is the precompiler that lets you write EXEC SQL statements in a COBOL program and run them in Oracle.",
+      "examples": "EXEC SQL\n  SELECT NAME INTO :WS-NAME\n    FROM CUSTOMERS WHERE ID = :WS-ID\nEND-EXEC.",
+      "notes": "The result is checked with SQLCODE, as in DB2.",
+      "category": "ORACLE",
       "deleted": false
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "versionDate": "2026-12-26",
+  "versionDate": "2026-12-27",
   "commands": [
     {
       "id": "CMD-TSO-0001",
@@ -2645,6 +2645,339 @@
       "longDescription": "Converts a file from one character set to another, for example from EBCDIC to ASCII. -f gives the source and -t the target.",
       "examples": "iconv -f IBM-1047 -t ISO8859-1 ebcdic.txt > ascii.txt",
       "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0001",
+      "name": "SQLPLUS",
+      "shortDescription": "Opens SQL*Plus",
+      "longDescription": "Starts the Oracle command-line tool. If the password is not typed, it is requested without being displayed. With @ it runs a script.",
+      "examples": "sqlplus user@PROD1\nsqlplus / as sysdba\nsqlplus user@PROD1 @process.sql",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0002",
+      "name": "CONNECT",
+      "shortDescription": "Changes user or database",
+      "longDescription": "Connects as another user or to another database without leaving SQL*Plus. It commits pending changes and closes the previous connection.",
+      "examples": "CONNECT user@PROD1\nCONN / AS SYSDBA",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0003",
+      "name": "DESCRIBE",
+      "shortDescription": "Displays the structure of an object",
+      "longDescription": "Shows the columns of a table or view, with their type and whether they accept nulls. It also shows the parameters of procedures and packages.",
+      "examples": "DESC customers\nDESC pkg_customers",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0004",
+      "name": "@",
+      "shortDescription": "Runs a script",
+      "longDescription": "Runs the statements in a file. The values after the name are received in the script as &1, &2, and so on. START does the same.",
+      "examples": "@process.sql\n@/u01/scripts/add_new.sql 2026 BOSTON",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0005",
+      "name": "/",
+      "shortDescription": "Runs what is in the buffer",
+      "longDescription": "Runs the last SQL statement or PL/SQL block. It is needed to run a PL/SQL block in a script.",
+      "examples": "SELECT * FROM customers\n/",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0006",
+      "name": "SPOOL",
+      "shortDescription": "Saves the output to a file",
+      "longDescription": "Copies everything shown on the screen to a file until SPOOL OFF. With APPEND it adds to the end of an existing file.",
+      "examples": "SPOOL result.txt\nSELECT * FROM customers;\nSPOOL OFF",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0007",
+      "name": "EXECUTE",
+      "shortDescription": "Runs a procedure",
+      "longDescription": "Runs a single PL/SQL statement, usually a procedure call, without writing BEGIN and END.",
+      "examples": "EXEC pkg_customers.add_new('ANN')\nEXEC DBMS_OUTPUT.PUT_LINE('Hello')",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0008",
+      "name": "SHOW ERRORS",
+      "shortDescription": "Displays compilation errors",
+      "longDescription": "Shows the line and text of the errors in the last compiled PL/SQL program, or in the one named.",
+      "examples": "ALTER PACKAGE pkg_customers COMPILE BODY;\nSHOW ERRORS PACKAGE BODY pkg_customers",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0009",
+      "name": "SHOW PARAMETER",
+      "shortDescription": "Displays instance parameters",
+      "longDescription": "Shows the value of the initialization parameters whose name contains the given text.",
+      "examples": "SHOW PARAMETER processes\nSHOW PARAMETER undo",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0010",
+      "name": "SET SERVEROUTPUT",
+      "shortDescription": "Displays PL/SQL messages",
+      "longDescription": "Makes SQL*Plus display what programs write with DBMS_OUTPUT.",
+      "examples": "SET SERVEROUTPUT ON SIZE UNLIMITED",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0011",
+      "name": "SET LINESIZE",
+      "shortDescription": "Adjusts the size of the output",
+      "longDescription": "LINESIZE sets the characters per line and PAGESIZE the lines per page. PAGESIZE 0 removes the headings.",
+      "examples": "SET LINESIZE 200\nSET PAGESIZE 100",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0012",
+      "name": "SET TIMING",
+      "shortDescription": "Displays the execution time",
+      "longDescription": "Shows how long each SQL statement or PL/SQL block takes. It is turned off with OFF.",
+      "examples": "SET TIMING ON",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0013",
+      "name": "SET AUTOTRACE",
+      "shortDescription": "Displays the plan and statistics",
+      "longDescription": "Shows the execution plan and statistics after each statement. TRACEONLY does not show the rows.",
+      "examples": "SET AUTOTRACE ON\nSET AUTOTRACE TRACEONLY EXPLAIN",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0014",
+      "name": "COLUMN",
+      "shortDescription": "Formats a column",
+      "longDescription": "Changes the width, title or format of a column in the SQL*Plus output. It does not change the table.",
+      "examples": "COLUMN name FORMAT A30\nCOL balance FORMAT 999G990D00 HEADING 'Balance'",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0015",
+      "name": "ACCEPT",
+      "shortDescription": "Asks the user for a value",
+      "longDescription": "Reads a value from the keyboard and stores it in a substitution variable. With HIDE, what is typed is not displayed.",
+      "examples": "ACCEPT v_id NUMBER PROMPT 'Customer: '\nSELECT * FROM customers WHERE id = &v_id;",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0016",
+      "name": "DEFINE",
+      "shortDescription": "Defines a substitution variable",
+      "longDescription": "Creates a variable whose value replaces &name in the text. SET DEFINE OFF prevents the & sign from being interpreted.",
+      "examples": "DEFINE v_year = 2026\nSELECT * FROM sales WHERE year = &v_year;",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0017",
+      "name": "VARIABLE",
+      "shortDescription": "Declares a bind variable",
+      "longDescription": "Creates a variable that is used with a colon (:name) in SQL and PL/SQL. PRINT displays its value.",
+      "examples": "VARIABLE v_total NUMBER\nEXEC :v_total := 10\nPRINT v_total",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0018",
+      "name": "WHENEVER SQLERROR",
+      "shortDescription": "Decides what to do on an error",
+      "longDescription": "Makes a script end when a statement fails and return a code to the system. Without it, SQL*Plus continues with the next statement.",
+      "examples": "WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0019",
+      "name": "HOST",
+      "shortDescription": "Runs a system command",
+      "longDescription": "Runs an operating system command without leaving SQL*Plus. On UNIX the ! sign can also be used.",
+      "examples": "HOST ls -l\n!pwd",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0020",
+      "name": "EXPLAIN PLAN",
+      "shortDescription": "Gets the plan of a query",
+      "longDescription": "Works out how Oracle would run a statement, without running it, and stores it in PLAN_TABLE. DBMS_XPLAN displays it.",
+      "examples": "EXPLAIN PLAN FOR SELECT * FROM customers WHERE id = 1;\nSELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0021",
+      "name": "ALTER SESSION",
+      "shortDescription": "Changes session options",
+      "longDescription": "Changes parameters only for the current connection, such as the date format, the default schema or the PDB.",
+      "examples": "ALTER SESSION SET NLS_DATE_FORMAT = 'DD/MM/YYYY HH24:MI:SS';\nALTER SESSION SET CURRENT_SCHEMA = sales;",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0022",
+      "name": "ALTER SYSTEM",
+      "shortDescription": "Changes instance options",
+      "longDescription": "Changes parameters or performs actions that affect the whole instance. SCOPE states whether the change applies to memory, the SPFILE or both.",
+      "examples": "ALTER SYSTEM SET open_cursors = 500;\nALTER SYSTEM SWITCH LOGFILE;",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0023",
+      "name": "ALTER SYSTEM KILL SESSION",
+      "shortDescription": "Ends a session",
+      "longDescription": "Ends a session given its SID and SERIAL#. Uncommitted changes are rolled back and locks are released.",
+      "examples": "SELECT sid, serial#, username FROM v$session;\nALTER SYSTEM KILL SESSION '125,4711' IMMEDIATE;",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0024",
+      "name": "CREATE USER",
+      "shortDescription": "Creates a user",
+      "longDescription": "Creates an account and its schema. To be able to log in, it also needs the CREATE SESSION privilege.",
+      "examples": "CREATE USER user1 IDENTIFIED BY \"password\"\n  DEFAULT TABLESPACE data QUOTA 500M ON data;\nGRANT CREATE SESSION TO user1;",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0025",
+      "name": "ALTER USER",
+      "shortDescription": "Changes a user",
+      "longDescription": "Changes a user's password, quota or tablespace, and locks or unlocks the account.",
+      "examples": "ALTER USER user1 ACCOUNT UNLOCK;\nALTER USER user1 PASSWORD EXPIRE;",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0026",
+      "name": "CREATE SEQUENCE",
+      "shortDescription": "Creates a sequence",
+      "longDescription": "Creates a generator of unique numbers. CACHE keeps several in memory to work faster.",
+      "examples": "CREATE SEQUENCE seq_customers START WITH 1 INCREMENT BY 1 CACHE 20;",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0027",
+      "name": "FLASHBACK TABLE",
+      "shortDescription": "Recovers a table",
+      "longDescription": "Recovers a dropped table from the recycle bin or returns it to an earlier point in time. The second case requires ROW MOVEMENT on the table.",
+      "examples": "FLASHBACK TABLE customers TO BEFORE DROP;\nALTER TABLE customers ENABLE ROW MOVEMENT;\nFLASHBACK TABLE customers TO TIMESTAMP SYSTIMESTAMP - INTERVAL '15' MINUTE;",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0028",
+      "name": "PURGE",
+      "shortDescription": "Empties the recycle bin",
+      "longDescription": "Permanently removes a dropped table, or the whole recycle bin, and frees its space. It can no longer be recovered with FLASHBACK.",
+      "examples": "PURGE TABLE customers;\nPURGE RECYCLEBIN;",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0029",
+      "name": "STARTUP",
+      "shortDescription": "Starts the database",
+      "longDescription": "Starts the instance and opens the database. NOMOUNT or MOUNT stops at an earlier stage, for maintenance tasks.",
+      "examples": "STARTUP\nSTARTUP MOUNT",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0030",
+      "name": "SHUTDOWN",
+      "shortDescription": "Stops the database",
+      "longDescription": "Closes the database and stops the instance. IMMEDIATE rolls back the transactions in progress. ABORT cuts it off without a clean close and requires recovery at startup.",
+      "examples": "SHUTDOWN IMMEDIATE",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0031",
+      "name": "LSNRCTL",
+      "shortDescription": "Controls the listener",
+      "longDescription": "Starts, stops and shows the status of the listener. status shows the registered services.",
+      "examples": "lsnrctl status\nlsnrctl start\nlsnrctl services",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0032",
+      "name": "TNSPING",
+      "shortDescription": "Checks the connection to the listener",
+      "longDescription": "Checks whether a connection name can be resolved and whether the listener responds. It does not check that the database is open.",
+      "examples": "tnsping PROD1 3",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0033",
+      "name": "EXPDP",
+      "shortDescription": "Exports data with Data Pump",
+      "longDescription": "Exports tables, schemas or the whole database to a file on the server. DIRECTORY is an Oracle object that points to a folder.",
+      "examples": "expdp user DIRECTORY=exp_dir DUMPFILE=sales.dmp LOGFILE=sales.log SCHEMAS=sales",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0034",
+      "name": "IMPDP",
+      "shortDescription": "Imports data with Data Pump",
+      "longDescription": "Loads a file created with expdp. REMAP_SCHEMA moves it to another schema and TABLE_EXISTS_ACTION decides what to do if the table already exists.",
+      "examples": "impdp user DIRECTORY=exp_dir DUMPFILE=sales.dmp REMAP_SCHEMA=sales:test TABLE_EXISTS_ACTION=REPLACE",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0035",
+      "name": "SQLLDR",
+      "shortDescription": "Loads text files into tables",
+      "longDescription": "SQL*Loader loads a flat file into a table. The control file describes the fields, and rejected rows go to the BAD file.",
+      "examples": "sqlldr user CONTROL=customers.ctl LOG=customers.log BAD=customers.bad",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0036",
+      "name": "RMAN BACKUP",
+      "shortDescription": "Backs up the database",
+      "longDescription": "Saves the data files and the archived redo logs. LIST BACKUP shows the existing backups.",
+      "examples": "rman target /\nBACKUP DATABASE PLUS ARCHIVELOG;\nLIST BACKUP SUMMARY;",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0037",
+      "name": "RMAN RESTORE",
+      "shortDescription": "Restores the database",
+      "longDescription": "RESTORE brings the files back from the backup and RECOVER applies the later changes. The database must be in MOUNT state.",
+      "examples": "RESTORE DATABASE;\nRECOVER DATABASE;\nALTER DATABASE OPEN;",
+      "category": "ORACLE",
       "deleted": false
     }
   ]
