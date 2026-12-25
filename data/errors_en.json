@@ -1,5 +1,5 @@
 {
-  "versionDate": "2026-12-23",
+  "versionDate": "2026-12-25",
   "errors": [
     {
       "id": "ERR-ABEND-0001",
@@ -14,7 +14,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-
     {
       "id": "ERR-ABEND-0002",
       "code": "S0C4",
@@ -28,7 +27,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-
     {
       "id": "ERR-ABEND-0003",
       "code": "S0C1",
@@ -42,7 +40,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-
     {
       "id": "ERR-ABEND-0004",
       "code": "S0CB",
@@ -56,7 +53,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-
     {
       "id": "ERR-ABEND-0005",
       "code": "S0C5",
@@ -70,7 +66,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-
     {
       "id": "ERR-ABEND-0006",
       "code": "S0E0",
@@ -175,7 +170,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-
     {
       "id": "ERR-ABEND-0014",
       "code": "S522",
@@ -189,7 +183,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-
     {
       "id": "ERR-ABEND-0015",
       "code": "S806",
@@ -203,7 +196,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-
     {
       "id": "ERR-ABEND-0016",
       "code": "S80A",
@@ -217,8 +209,7 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-
-        {
+    {
       "id": "ERR-ABEND-0017",
       "code": "S878",
       "shortDescription": "Insufficient virtual storage",
@@ -231,8 +222,7 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-
-        {
+    {
       "id": "ERR-ABEND-0018",
       "code": "S913",
       "shortDescription": "Security authorization failure",
@@ -245,7 +235,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-
     {
       "id": "ERR-ABEND-0019",
       "code": "S106",
@@ -259,7 +248,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-
     {
       "id": "ERR-ABEND-0020",
       "code": "S237",
@@ -273,7 +261,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-
     {
       "id": "ERR-ABEND-0021",
       "code": "SA13",
@@ -287,7 +274,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-
     {
       "id": "ERR-ABEND-0022",
       "code": "SB00",
@@ -301,7 +287,7 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-        {
+    {
       "id": "ERR-ABEND-0023",
       "code": "SB37",
       "shortDescription": "Insufficient space in output file.  Possible program loop.",
@@ -314,7 +300,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-
     {
       "id": "ERR-ABEND-0024",
       "code": "SC16",
@@ -328,7 +313,7 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-        {
+    {
       "id": "ERR-ABEND-0025",
       "code": "SD37",
       "shortDescription": "Insufficient space for the operation. Error during data sorting.",
@@ -341,7 +326,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-
     {
       "id": "ERR-ABEND-0026",
       "code": "SE00",
@@ -368,7 +352,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-
     {
       "id": "ERR-ABEND-0028",
       "code": "S000",
@@ -1123,7 +1106,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-   
     {
       "id": "ERR-ABEND-0090",
       "code": "S0C2",
@@ -1150,7 +1132,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-    
     {
       "id": "ERR-ABEND-0094",
       "code": "S0C6",
@@ -1164,7 +1145,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-   
     {
       "id": "ERR-ABEND-0108",
       "code": "S0C8",
@@ -1204,7 +1184,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-   
     {
       "id": "ERR-ABEND-0112",
       "code": "S0CC",
@@ -1387,7 +1366,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-    
     {
       "id": "ERR-ABEND-0148",
       "code": "S10A",
@@ -2012,7 +1990,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-   
     {
       "id": "ERR-ABEND-0234",
       "code": "S238",
@@ -2390,7 +2367,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-   
     {
       "id": "ERR-ABEND-0264",
       "code": "S328",
@@ -3132,7 +3108,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-    
     {
       "id": "ERR-ABEND-0321",
       "code": "S52A",
@@ -3781,7 +3756,7 @@
       "examples": "ABEND S803",
       "operation": "Analyze the ABEND, identify the step, and review the associated record and return code.",
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "ERR-ABEND-0371",
@@ -3796,7 +3771,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-   
     {
       "id": "ERR-ABEND-0373",
       "code": "S807",
@@ -3823,7 +3797,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-   
     {
       "id": "ERR-ABEND-0376",
       "code": "S813",
@@ -3954,7 +3927,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-   
     {
       "id": "ERR-ABEND-0387",
       "code": "S87A",
@@ -4059,7 +4031,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-   
     {
       "id": "ERR-ABEND-0396",
       "code": "S914",
@@ -4164,7 +4135,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-   
     {
       "id": "ERR-ABEND-0405",
       "code": "SA14",
@@ -4256,7 +4226,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-   
     {
       "id": "ERR-ABEND-0413",
       "code": "SC03",
@@ -4296,7 +4265,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-    
     {
       "id": "ERR-ABEND-0417",
       "code": "SE0D",
@@ -4336,7 +4304,6 @@
       "recomendation": "Analyze the dump and job messages, identify the affected step and instruction, and correct the cause before retrying the execution.",
       "deleted": false
     },
-   
     {
       "id": "ERR-ABEND-0421",
       "code": "SFXX",
@@ -5171,299 +5138,299 @@
     },
     {
       "id": "ERR-PLI-0036",
-      "code": "90",
-      "shortDescription": "SIGNAL CONVERSION instruction executed.",
-      "longDescription": "SIGNAL CONVERSION instruction executed. CONVERSION condition activated",
+      "code": "89",
+      "shortDescription": "Password is not specified or is invalid.",
+      "longDescription": "Password is not specified or is invalid. File authentication failed",
       "system": "PL/I",
       "severity": "LOW",
-      "reason": "CONVERSION condition activated",
-      "examples": "PL/I condition 90",
+      "reason": "File authentication failed",
+      "examples": "PL/I condition 89",
       "operation": "Review the PL/I condition, the affected statement, and the involved data.",
       "recomendation": "Review the affected PL/I statement, input data, and the point in the program where the condition originates before re-executing.",
       "deleted": false
     },
     {
       "id": "ERR-PLI-0037",
-      "code": "91",
-      "shortDescription": "Data conversion error.",
-      "longDescription": "Data conversion error. Failure in numeric or character conversion",
+      "code": "90",
+      "shortDescription": "SIGNAL ENDPAGE statement executed or ENDPAGE condition occurred.",
+      "longDescription": "SIGNAL ENDPAGE statement executed or ENDPAGE condition occurred. End of page reached",
       "system": "PL/I",
-      "severity": "MEDIUM",
-      "reason": "Failure in numeric or character conversion",
-      "examples": "PL/I condition 91",
+      "severity": "LOW",
+      "reason": "End of page reached",
+      "examples": "PL/I condition 90",
       "operation": "Review the PL/I condition, the affected statement, and the involved data.",
       "recomendation": "Review the affected PL/I statement, input data, and the point in the program where the condition originates before re-executing.",
       "deleted": false
     },
     {
       "id": "ERR-PLI-0038",
-      "code": "92",
-      "shortDescription": "Invalid character in numeric input data.",
-      "longDescription": "Invalid character in numeric input data. The field contains characters not valid for a numeric operation",
+      "code": "91",
+      "shortDescription": "ENV() option is not valid for accessing VSAM data files.",
+      "longDescription": "ENV() option is not valid for accessing VSAM data files. The ENV option does not apply to VSAM",
       "system": "PL/I",
-      "severity": "MEDIUM",
-      "reason": "The field contains characters not valid for a numeric operation",
-      "examples": "PL/I condition 92",
+      "severity": "LOW",
+      "reason": "The ENV option does not apply to VSAM",
+      "examples": "PL/I condition 91",
       "operation": "Review the PL/I condition, the affected statement, and the involved data.",
       "recomendation": "Review the affected PL/I statement, input data, and the point in the program where the condition originates before re-executing.",
       "deleted": false
     },
     {
       "id": "ERR-PLI-0039",
-      "code": "100",
-      "shortDescription": "SIGNAL OVERFLOW instruction executed.",
-      "longDescription": "SIGNAL OVERFLOW instruction executed. OVERFLOW condition activated",
+      "code": "92",
+      "shortDescription": "Error opening a VSAM data set.",
+      "longDescription": "Error opening a VSAM data set. The VSAM data set could not be opened",
       "system": "PL/I",
-      "severity": "LOW",
-      "reason": "OVERFLOW condition activated",
-      "examples": "PL/I condition 100",
+      "severity": "MEDIUM",
+      "reason": "The VSAM data set could not be opened",
+      "examples": "PL/I condition 92",
       "operation": "Review the PL/I condition, the affected statement, and the involved data.",
       "recomendation": "Review the affected PL/I statement, input data, and the point in the program where the condition originates before re-executing.",
       "deleted": false
     },
     {
       "id": "ERR-PLI-0040",
-      "code": "101",
-      "shortDescription": "Fixed-point overflow error.",
-      "longDescription": "Fixed-point overflow error. The result of the fixed-point arithmetic operation exceeds variable capacity",
+      "code": "93",
+      "shortDescription": "Error opening a data set (subcodes).",
+      "longDescription": "Error opening a data set (subcodes). The system returned a specific open error",
       "system": "PL/I",
-      "severity": "MEDIUM",
-      "reason": "The result of the fixed-point arithmetic operation exceeds variable capacity",
-      "examples": "PL/I condition 101",
+      "severity": "LOW",
+      "reason": "The system returned a specific open error",
+      "examples": "PL/I condition 93",
       "operation": "Review the PL/I condition, the affected statement, and the involved data.",
       "recomendation": "Review the affected PL/I statement, input data, and the point in the program where the condition originates before re-executing.",
       "deleted": false
     },
     {
       "id": "ERR-PLI-0041",
-      "code": "102",
-      "shortDescription": "Floating-point overflow error.",
-      "longDescription": "Floating-point overflow error. The floating-point operation result is too large",
+      "code": "94",
+      "shortDescription": "REUSE specified, but the data set is not reusable.",
+      "longDescription": "REUSE specified, but the data set is not reusable. The REUSE attribute does not match the data set",
       "system": "PL/I",
       "severity": "MEDIUM",
-      "reason": "The floating-point operation result is too large",
-      "examples": "PL/I condition 102",
+      "reason": "The REUSE attribute does not match the data set",
+      "examples": "PL/I condition 94",
       "operation": "Review the PL/I condition, the affected statement, and the involved data.",
       "recomendation": "Review the affected PL/I statement, input data, and the point in the program where the condition originates before re-executing.",
       "deleted": false
     },
     {
       "id": "ERR-PLI-0042",
-      "code": "110",
-      "shortDescription": "SIGNAL ZERODIVIDE instruction executed.",
-      "longDescription": "SIGNAL ZERODIVIDE instruction executed. ZERODIVIDE condition activated",
+      "code": "95",
+      "shortDescription": "Alternate index specified for an empty VSAM data set.",
+      "longDescription": "Alternate index specified for an empty VSAM data set. An alternate index cannot be used without records",
       "system": "PL/I",
-      "severity": "LOW",
-      "reason": "ZERODIVIDE condition activated",
-      "examples": "PL/I condition 110",
+      "severity": "MEDIUM",
+      "reason": "An alternate index cannot be used without records",
+      "examples": "PL/I condition 95",
       "operation": "Review the PL/I condition, the affected statement, and the involved data.",
       "recomendation": "Review the affected PL/I statement, input data, and the point in the program where the condition originates before re-executing.",
       "deleted": false
     },
     {
       "id": "ERR-PLI-0043",
-      "code": "111",
-      "shortDescription": "Division by zero in fixed-point arithmetic.",
-      "longDescription": "Division by zero in fixed-point arithmetic. Attempt to divide a number by zero",
+      "code": "96",
+      "shortDescription": "Attempt to open MSGFILE(SYSPRINT) after creating a subtask.",
+      "longDescription": "Attempt to open MSGFILE(SYSPRINT) after creating a subtask. SYSPRINT cannot be opened after subtasks have started",
       "system": "PL/I",
-      "severity": "HIGH",
-      "reason": "Attempt to divide a number by zero",
-      "examples": "PL/I condition 111",
+      "severity": "LOW",
+      "reason": "SYSPRINT cannot be opened after subtasks have started",
+      "examples": "PL/I condition 96",
       "operation": "Review the PL/I condition, the affected statement, and the involved data.",
       "recomendation": "Review the affected PL/I statement, input data, and the point in the program where the condition originates before re-executing.",
       "deleted": false
     },
     {
       "id": "ERR-PLI-0044",
-      "code": "112",
-      "shortDescription": "Division by zero in floating-point arithmetic.",
-      "longDescription": "Division by zero in floating-point arithmetic. Floating-point operation with zero divisor",
+      "code": "99",
+      "shortDescription": "OPEN failed because of the data set (subcodes).",
+      "longDescription": "OPEN failed because of the data set (subcodes). The system returned a data error on open",
       "system": "PL/I",
-      "severity": "HIGH",
-      "reason": "Floating-point operation with zero divisor",
-      "examples": "PL/I condition 112",
+      "severity": "LOW",
+      "reason": "The system returned a data error on open",
+      "examples": "PL/I condition 99",
       "operation": "Review the PL/I condition, the affected statement, and the involved data.",
       "recomendation": "Review the affected PL/I statement, input data, and the point in the program where the condition originates before re-executing.",
       "deleted": false
     },
     {
       "id": "ERR-PLI-0045",
-      "code": "120",
-      "shortDescription": "SIGNAL SUBSCRIPTRANGE instruction executed.",
-      "longDescription": "SIGNAL SUBSCRIPTRANGE instruction executed. SUBSCRIPTRANGE condition activated",
+      "code": "100",
+      "shortDescription": "SIGNAL PENDING statement executed or PENDING condition occurred.",
+      "longDescription": "SIGNAL PENDING statement executed or PENDING condition occurred. Indicates a pending operation",
       "system": "PL/I",
       "severity": "LOW",
-      "reason": "SUBSCRIPTRANGE condition activated",
-      "examples": "PL/I condition 120",
+      "reason": "Indicates a pending operation",
+      "examples": "PL/I condition 100",
       "operation": "Review the PL/I condition, the affected statement, and the involved data.",
       "recomendation": "Review the affected PL/I statement, input data, and the point in the program where the condition originates before re-executing.",
       "deleted": false
     },
     {
       "id": "ERR-PLI-0046",
-      "code": "121",
-      "shortDescription": "Subscript out of bounds.",
-      "longDescription": "Subscript out of bounds. Array index exceeds declared ranges",
-      "system": "PL/I",
-      "severity": "MEDIUM",
-      "reason": "Array index exceeds declared ranges",
-      "examples": "PL/I condition 121",
-      "operation": "Review the PL/I condition, the affected statement, and the involved data.",
-      "recomendation": "Review the affected PL/I statement, input data, and the point in the program where the condition originates before re-executing.",
-      "deleted": false
-    },
-    {
-      "id": "ERR-PLI-0047",
-      "code": "130",
-      "shortDescription": "SIGNAL STRINGRANGE instruction executed.",
-      "longDescription": "SIGNAL STRINGRANGE instruction executed. STRINGRANGE condition activated",
-      "system": "PL/I",
-      "severity": "LOW",
-      "reason": "STRINGRANGE condition activated",
-      "examples": "PL/I condition 130",
-      "operation": "Review the PL/I condition, the affected statement, and the involved data.",
-      "recomendation": "Review the affected PL/I statement, input data, and the point in the program where the condition originates before re-executing.",
-      "deleted": false
-    },
-    {
-      "id": "ERR-PLI-0048",
-      "code": "131",
-      "shortDescription": "String operation out of bounds.",
-      "longDescription": "String operation out of bounds. Invalid character string length or reference",
-      "system": "PL/I",
-      "severity": "MEDIUM",
-      "reason": "Invalid character string length or reference",
-      "examples": "PL/I condition 131",
-      "operation": "Review the PL/I condition, the affected statement, and the involved data.",
-      "recomendation": "Review the affected PL/I statement, input data, and the point in the program where the condition originates before re-executing.",
-      "deleted": false
-    },
-    {
-      "id": "ERR-PLI-0049",
-      "code": "140",
-      "shortDescription": "SIGNAL SIZE instruction executed.",
-      "longDescription": "SIGNAL SIZE instruction executed. SIZE condition activated",
-      "system": "PL/I",
-      "severity": "LOW",
-      "reason": "SIZE condition activated",
-      "examples": "PL/I condition 140",
-      "operation": "Review the PL/I condition, the affected statement, and the involved data.",
-      "recomendation": "Review the affected PL/I statement, input data, and the point in the program where the condition originates before re-executing.",
-      "deleted": false
-    },
-    {
-      "id": "ERR-PLI-0050",
-      "code": "141",
-      "shortDescription": "Loss of significant digits during assignment.",
-      "longDescription": "Loss of significant digits during assignment. Data truncation when assigning to a smaller variable",
-      "system": "PL/I",
-      "severity": "MEDIUM",
-      "reason": "Data truncation when assigning to a smaller variable",
-      "examples": "PL/I condition 141",
-      "operation": "Review the PL/I condition, the affected statement, and the involved data.",
-      "recomendation": "Review the affected PL/I statement, input data, and the point in the program where the condition originates before re-executing.",
-      "deleted": false
-    },
-    {
-      "id": "ERR-PLI-0051",
       "code": "150",
-      "shortDescription": "SIGNAL UNDERFLOW instruction executed.",
-      "longDescription": "SIGNAL UNDERFLOW instruction executed. UNDERFLOW condition activated",
+      "shortDescription": "SIGNAL STRINGSIZE statement executed or STRINGSIZE condition occurred.",
+      "longDescription": "SIGNAL STRINGSIZE statement executed or STRINGSIZE condition occurred. The string exceeds the allowed size",
       "system": "PL/I",
       "severity": "LOW",
-      "reason": "UNDERFLOW condition activated",
+      "reason": "The string exceeds the allowed size",
       "examples": "PL/I condition 150",
       "operation": "Review the PL/I condition, the affected statement, and the involved data.",
       "recomendation": "Review the affected PL/I statement, input data, and the point in the program where the condition originates before re-executing.",
       "deleted": false
     },
     {
-      "id": "ERR-PLI-0052",
+      "id": "ERR-PLI-0047",
       "code": "151",
-      "shortDescription": "Floating-point underflow error.",
-      "longDescription": "Floating-point underflow error. The floating-point result is too small to be represented",
+      "shortDescription": "Truncation occurred during assignment of a mixed character string.",
+      "longDescription": "Truncation occurred during assignment of a mixed character string. The string was truncated because of insufficient space",
       "system": "PL/I",
       "severity": "LOW",
-      "reason": "The floating-point result is too small to be represented",
+      "reason": "The string was truncated because of insufficient space",
       "examples": "PL/I condition 151",
       "operation": "Review the PL/I condition, the affected statement, and the involved data.",
       "recomendation": "Review the affected PL/I statement, input data, and the point in the program where the condition originates before re-executing.",
       "deleted": false
     },
     {
-      "id": "ERR-PLI-0053",
-      "code": "160",
-      "shortDescription": "SIGNAL ARGERR instruction executed.",
-      "longDescription": "SIGNAL ARGERR instruction executed. ARGERR condition activated",
+      "id": "ERR-PLI-0048",
+      "code": "290",
+      "shortDescription": "SIGNAL INVALIDOP statement executed or INVALIDOP condition occurred.",
+      "longDescription": "SIGNAL INVALIDOP statement executed or INVALIDOP condition occurred. Invalid operation detected",
       "system": "PL/I",
       "severity": "LOW",
-      "reason": "ARGERR condition activated",
-      "examples": "PL/I condition 160",
+      "reason": "Invalid operation detected",
+      "examples": "PL/I condition 290",
+      "operation": "Review the PL/I condition, the affected statement, and the involved data.",
+      "recomendation": "Review the affected PL/I statement, input data, and the point in the program where the condition originates before re-executing.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-PLI-0049",
+      "code": "300",
+      "shortDescription": "SIGNAL OVERFLOW statement executed or OVERFLOW condition occurred.",
+      "longDescription": "SIGNAL OVERFLOW statement executed or OVERFLOW condition occurred. A numeric overflow occurred",
+      "system": "PL/I",
+      "severity": "LOW",
+      "reason": "A numeric overflow occurred",
+      "examples": "PL/I condition 300",
+      "operation": "Review the PL/I condition, the affected statement, and the involved data.",
+      "recomendation": "Review the affected PL/I statement, input data, and the point in the program where the condition originates before re-executing.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-PLI-0050",
+      "code": "310",
+      "shortDescription": "SIGNAL FIXEDOVERFLOW statement executed or FIXEDOVERFLOW condition occurred.",
+      "longDescription": "SIGNAL FIXEDOVERFLOW statement executed or FIXEDOVERFLOW condition occurred. Overflow in a fixed-point operation",
+      "system": "PL/I",
+      "severity": "LOW",
+      "reason": "Overflow in a fixed-point operation",
+      "examples": "PL/I condition 310",
+      "operation": "Review the PL/I condition, the affected statement, and the involved data.",
+      "recomendation": "Review the affected PL/I statement, input data, and the point in the program where the condition originates before re-executing.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-PLI-0051",
+      "code": "320",
+      "shortDescription": "Attempted division by zero",
+      "longDescription": "SIGNAL ZERODIVIDE statement executed or ZERODIVIDE condition occurred. Attempted division by zero",
+      "system": "PL/I",
+      "severity": "LOW",
+      "reason": "Attempted division by zero",
+      "examples": "PL/I condition 320",
+      "operation": "Review the PL/I condition, the affected statement, and the involved data.",
+      "recomendation": "Review the affected PL/I statement, input data, and the point in the program where the condition originates before re-executing.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-PLI-0052",
+      "code": "330",
+      "shortDescription": "SIGNAL UNDERFLOW statement executed or UNDERFLOW condition occurred.",
+      "longDescription": "SIGNAL UNDERFLOW statement executed or UNDERFLOW condition occurred. The result is too small to be represented",
+      "system": "PL/I",
+      "severity": "LOW",
+      "reason": "The result is too small to be represented",
+      "examples": "PL/I condition 330",
+      "operation": "Review the PL/I condition, the affected statement, and the involved data.",
+      "recomendation": "Review the affected PL/I statement, input data, and the point in the program where the condition originates before re-executing.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-PLI-0053",
+      "code": "340",
+      "shortDescription": "SIGNAL SIZE statement executed or SIZE condition occurred.",
+      "longDescription": "SIGNAL SIZE statement executed or SIZE condition occurred. Invalid size detected",
+      "system": "PL/I",
+      "severity": "LOW",
+      "reason": "Invalid size detected",
+      "examples": "PL/I condition 340",
       "operation": "Review the PL/I condition, the affected statement, and the involved data.",
       "recomendation": "Review the affected PL/I statement, input data, and the point in the program where the condition originates before re-executing.",
       "deleted": false
     },
     {
       "id": "ERR-PLI-0054",
-      "code": "161",
-      "shortDescription": "Invalid mathematical function argument.",
-      "longDescription": "Invalid mathematical function argument. Parameter out of domain in built-in function",
+      "code": "341",
+      "shortDescription": "SIZE condition occurred during an I/O operation.",
+      "longDescription": "SIZE condition occurred during an I/O operation. The data size does not match the required size",
       "system": "PL/I",
-      "severity": "MEDIUM",
-      "reason": "Parameter out of domain in built-in function",
-      "examples": "PL/I condition 161",
+      "severity": "LOW",
+      "reason": "The data size does not match the required size",
+      "examples": "PL/I condition 341",
       "operation": "Review the PL/I condition, the affected statement, and the involved data.",
       "recomendation": "Review the affected PL/I statement, input data, and the point in the program where the condition originates before re-executing.",
       "deleted": false
     },
     {
       "id": "ERR-PLI-0055",
-      "code": "170",
-      "shortDescription": "SIGNAL AREA instruction executed.",
-      "longDescription": "SIGNAL AREA instruction executed. AREA condition activated",
+      "code": "350",
+      "shortDescription": "SIGNAL STRINGRANGE statement executed or STRINGRANGE condition occurred.",
+      "longDescription": "SIGNAL STRINGRANGE statement executed or STRINGRANGE condition occurred. The string exceeds the allowed range",
       "system": "PL/I",
       "severity": "LOW",
-      "reason": "AREA condition activated",
-      "examples": "PL/I condition 170",
+      "reason": "The string exceeds the allowed range",
+      "examples": "PL/I condition 350",
       "operation": "Review the PL/I condition, the affected statement, and the involved data.",
       "recomendation": "Review the affected PL/I statement, input data, and the point in the program where the condition originates before re-executing.",
       "deleted": false
     },
     {
       "id": "ERR-PLI-0056",
-      "code": "171",
-      "shortDescription": "Allocation exceeds area limits.",
-      "longDescription": "Allocation exceeds area limits. Not enough space in the allocated AREA variable",
+      "code": "360",
+      "shortDescription": "Insufficient virtual storage",
+      "longDescription": "Insufficient free storage for allocation of a based variable. No storage is available for the variable",
       "system": "PL/I",
-      "severity": "MEDIUM",
-      "reason": "Not enough space in the allocated AREA variable",
-      "examples": "PL/I condition 171",
+      "severity": "LOW",
+      "reason": "No storage is available for the variable",
+      "examples": "PL/I condition 360",
       "operation": "Review the PL/I condition, the affected statement, and the involved data.",
       "recomendation": "Review the affected PL/I statement, input data, and the point in the program where the condition originates before re-executing.",
       "deleted": false
     },
     {
       "id": "ERR-PLI-0057",
-      "code": "180",
-      "shortDescription": "SIGNAL ATTENTION instruction executed.",
-      "longDescription": "SIGNAL ATTENTION instruction executed. ATTENTION condition activated by external interrupt",
+      "code": "361",
+      "shortDescription": "Insufficient space in the target area for assignment of the source area.",
+      "longDescription": "Insufficient space in the target area for assignment of the source area. The target area cannot hold the data",
       "system": "PL/I",
       "severity": "LOW",
-      "reason": "ATTENTION condition activated by external interrupt",
-      "examples": "PL/I condition 180",
+      "reason": "The target area cannot hold the data",
+      "examples": "PL/I condition 361",
       "operation": "Review the PL/I condition, the affected statement, and the involved data.",
       "recomendation": "Review the affected PL/I statement, input data, and the point in the program where the condition originates before re-executing.",
       "deleted": false
     },
     {
       "id": "ERR-PLI-0058",
-      "code": "190",
-      "shortDescription": "SIGNAL FINISH instruction executed.",
-      "longDescription": "SIGNAL FINISH instruction executed. Request for general shutdown of the execution environment",
+      "code": "362",
+      "shortDescription": "SIGNAL AREA statement executed.",
+      "longDescription": "SIGNAL AREA statement executed. AREA condition raised",
       "system": "PL/I",
       "severity": "LOW",
-      "reason": "Request for general shutdown of the execution environment",
-      "examples": "PL/I condition 190",
+      "reason": "AREA condition raised",
+      "examples": "PL/I condition 362",
       "operation": "Review the PL/I condition, the affected statement, and the involved data.",
       "recomendation": "Review the affected PL/I statement, input data, and the point in the program where the condition originates before re-executing.",
       "deleted": false
@@ -7548,8 +7515,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-
-
     {
       "id": "ERR-DB2-0002",
       "code": "-913",
@@ -7563,7 +7528,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-
     {
       "id": "ERR-DB2-0003",
       "code": "-805",
@@ -7577,7 +7541,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-
     {
       "id": "ERR-DB2-0004",
       "code": "-818",
@@ -7591,8 +7554,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-
-
     {
       "id": "ERR-DB2-0005",
       "code": "-204",
@@ -7606,7 +7567,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-
     {
       "id": "ERR-DB2-0006",
       "code": "-206",
@@ -7620,8 +7580,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-
-
     {
       "id": "ERR-DB2-0007",
       "code": "-551",
@@ -7635,8 +7593,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-
-
     {
       "id": "ERR-DB2-0008",
       "code": "-530",
@@ -7650,8 +7606,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-   
-
     {
       "id": "ERR-DB2-0009",
       "code": "-803",
@@ -7665,8 +7619,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-    
-
     {
       "id": "ERR-DB2-0010",
       "code": "-904",
@@ -7680,8 +7632,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-
-
     {
       "id": "ERR-DB2-0011",
       "code": "-922",
@@ -7708,7 +7658,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-
     {
       "id": "ERR-DB2-0013",
       "code": "-502",
@@ -7774,7 +7723,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-
     {
       "id": "ERR-DB2-0022",
       "code": "000",
@@ -7892,7 +7840,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
- 
     {
       "id": "ERR-DB2-0038",
       "code": "-018",
@@ -7919,7 +7866,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-
     {
       "id": "ERR-DB2-0042",
       "code": "-020",
@@ -7972,7 +7918,7 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-        {
+    {
       "id": "ERR-DB2-0051",
       "code": "-034",
       "shortDescription": "The variable used to accumulate SELECT.COUNT must be PIC S9(15) COMP-3.\nMissing : in the COMPO of WHERE.",
@@ -7985,8 +7931,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-
-    
     {
       "id": "ERR-DB2-0053",
       "code": "-040",
@@ -8130,8 +8074,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-
-    
     {
       "id": "ERR-DB2-0065",
       "code": "-073",
@@ -8171,8 +8113,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-
-    
     {
       "id": "ERR-DB2-0069",
       "code": "-080",
@@ -8212,9 +8152,7 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-
-    
-        {
+    {
       "id": "ERR-DB2-0075",
       "code": "-086",
       "shortDescription": " Updating a table without having previously read from the CURSOR.\n Update a field with the value LOW-VALUES.\nInsert a row with a key of LOW-VALUES.\nField in the WHERE clause with a value of LOW-VALUES.",
@@ -8227,7 +8165,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-
     {
       "id": "ERR-DB2-0079",
       "code": "-087",
@@ -8267,8 +8204,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-
-    
     {
       "id": "ERR-DB2-0083",
       "code": "-102",
@@ -8295,7 +8230,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-
     {
       "id": "ERR-DB2-0086",
       "code": "-104",
@@ -8309,8 +8243,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-
-    
     {
       "id": "ERR-DB2-0089",
       "code": "-105",
@@ -8324,7 +8256,7 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-        {
+    {
       "id": "ERR-DB2-0090",
       "code": "-106",
       "shortDescription": "Invalid FROM clause because one of the tables is a view that includes a GROUP BY clause.\nA column name is identified more than once in the statement...",
@@ -8337,8 +8269,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": true
     },
-
-    
     {
       "id": "ERR-DB2-0092",
       "code": "-107",
@@ -8391,7 +8321,7 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-        {
+    {
       "id": "ERR-DB2-0096",
       "code": "-112",
       "shortDescription": "The operand of an SQL function is another SQL function or DISTINCT followed by an...\nDrop the table and recreate it.",
@@ -8404,9 +8334,7 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-
-   
-       {
+    {
       "id": "ERR-DB2-0098",
       "code": "-113",
       "shortDescription": "Invalid character in name.\nOperation not allowed in a database System.",
@@ -8419,8 +8347,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-
-    
     {
       "id": "ERR-DB2-0100",
       "code": "-115",
@@ -8434,7 +8360,7 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-        {
+    {
       "id": "ERR-DB2-0101",
       "code": "-117",
       "shortDescription": "The table DCL is longer than the COPY DCL.\nThe number of inserted values does not match the number of target columns.",
@@ -8447,8 +8373,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-
-   
     {
       "id": "ERR-DB2-0103",
       "code": "-118",
@@ -8475,8 +8399,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-
-    
     {
       "id": "ERR-DB2-0106",
       "code": "-120",
@@ -8503,7 +8425,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-    
     {
       "id": "ERR-DB2-0110",
       "code": "-122",
@@ -8517,7 +8438,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-   
     {
       "id": "ERR-DB2-0112",
       "code": "-125",
@@ -9025,7 +8945,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-    
     {
       "id": "ERR-DB2-0152",
       "code": "-205",
@@ -11002,7 +10921,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-    
     {
       "id": "ERR-DB2-0312",
       "code": "-905",
@@ -11068,7 +10986,6 @@
       "recomendation": "Review the SQLCODE together with the SQL statement, permissions, and resource status; apply the appropriate correction and repeat the operation in a controlled manner.",
       "deleted": false
     },
-    
     {
       "id": "ERR-DB2-0320",
       "code": "-923",
@@ -14538,7 +14455,7 @@
       "examples": "JZOS/JVM diagnostic ExceptionInInitializerError",
       "operation": "Review the JVM/JZOS diagnostic and the associated stack trace or messages.",
       "recomendation": "Review the JVM/JZOS messages, environment configuration, and DDs used by the launcher; correct the identified cause and run again.",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "ERR-JAVA-0016",
@@ -16736,7 +16653,760 @@
       "operation": "Review the SQLCODE, the SQL statement, and the transaction context in DB2.",
       "recomendation": "Protect the division with NULLIF or CASE and increase the precision of the calculation.",
       "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0178",
+      "code": "AEI9",
+      "shortDescription": "MAPFAIL condition not handled by the program.",
+      "longDescription": "MAPFAIL condition not handled by the program. RECEIVE MAP received no data: the user pressed a key without modifying the map, or pressed CLEAR or a PA key. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for MAPFAIL.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "RECEIVE MAP received no data: the user pressed a key without modifying the map, or pressed CLEAR or a PA key. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for MAPFAIL.",
+      "examples": "CICS condition AEI9",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Handle MAPFAIL with RESP and send the map again with a message; use FSET if the program always needs to receive some field.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0179",
+      "code": "AEIA",
+      "shortDescription": "ERROR condition not handled by the program.",
+      "longDescription": "ERROR condition not handled by the program. A general exceptional condition occurred that the program does not handle. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for ERROR.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "A general exceptional condition occurred that the program does not handle. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for ERROR.",
+      "examples": "CICS condition AEIA",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Check EIBRESP and EIBRESP2 to find out the specific condition.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0180",
+      "code": "AEID",
+      "shortDescription": "EOF condition not handled by the program.",
+      "longDescription": "EOF condition not handled by the program. An end-of-file indicator was received in terminal input. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for EOF.",
+      "system": "CICS",
+      "severity": "LOW",
+      "reason": "An end-of-file indicator was received in terminal input. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for EOF.",
+      "examples": "CICS condition AEID",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Handle the end of data in the program.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0181",
+      "code": "AEIE",
+      "shortDescription": "EODS condition not handled by the program.",
+      "longDescription": "EODS condition not handled by the program. An end-of-data-set indicator was received in terminal input. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for EODS.",
+      "system": "CICS",
+      "severity": "LOW",
+      "reason": "An end-of-data-set indicator was received in terminal input. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for EODS.",
+      "examples": "CICS condition AEIE",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Handle the end of data in the program.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0182",
+      "code": "AEIG",
+      "shortDescription": "INBFMH condition not handled by the program.",
+      "longDescription": "INBFMH condition not handled by the program. The received data contains a function management header (FMH). The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for INBFMH.",
+      "system": "CICS",
+      "severity": "LOW",
+      "reason": "The received data contains a function management header (FMH). The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for INBFMH.",
+      "examples": "CICS condition AEIG",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Handle the FMH in the program before processing the data.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0183",
+      "code": "AEIH",
+      "shortDescription": "ENDINPT condition not handled by the program.",
+      "longDescription": "ENDINPT condition not handled by the program. An end-of-input indicator was received. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for ENDINPT.",
+      "system": "CICS",
+      "severity": "LOW",
+      "reason": "An end-of-input indicator was received. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for ENDINPT.",
+      "examples": "CICS condition AEIH",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Handle the end of input in the program.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0184",
+      "code": "AEII",
+      "shortDescription": "NONVAL condition not handled by the program.",
+      "longDescription": "NONVAL condition not handled by the program. The program name specified in an ISSUE LOAD is not valid. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for NONVAL.",
+      "system": "CICS",
+      "severity": "LOW",
+      "reason": "The program name specified in an ISSUE LOAD is not valid. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for NONVAL.",
+      "examples": "CICS condition AEII",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Correct the program name specified in the command.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0185",
+      "code": "AEIJ",
+      "shortDescription": "NOSTART condition not handled by the program.",
+      "longDescription": "NOSTART condition not handled by the program. The controller could not start the program requested with ISSUE LOAD. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for NOSTART.",
+      "system": "CICS",
+      "severity": "LOW",
+      "reason": "The controller could not start the program requested with ISSUE LOAD. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for NOSTART.",
+      "examples": "CICS condition AEIJ",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Check the program and the status of the controller.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0186",
+      "code": "AEIK",
+      "shortDescription": "TERMIDERR condition not handled by the program.",
+      "longDescription": "TERMIDERR condition not handled by the program. The specified terminal identifier is not defined to CICS. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for TERMIDERR.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "The specified terminal identifier is not defined to CICS. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for TERMIDERR.",
+      "examples": "CICS condition AEIK",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Check the TERMID used and its definition.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0187",
+      "code": "AEIL",
+      "shortDescription": "FILENOTFOUND condition not handled by the program.",
+      "longDescription": "FILENOTFOUND condition not handled by the program. The file specified in the command is not defined to CICS. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for FILENOTFOUND.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "The file specified in the command is not defined to CICS. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for FILENOTFOUND.",
+      "examples": "CICS condition AEIL",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Check the file name in the program and its FILE definition (CEDA and CEMT INQUIRE FILE).",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0188",
+      "code": "AEIM",
+      "shortDescription": "NOTFND condition not handled by the program.",
+      "longDescription": "NOTFND condition not handled by the program. No record exists with the specified key. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for NOTFND.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "No record exists with the specified key. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for NOTFND.",
+      "examples": "CICS condition AEIM",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Handle NOTFND with RESP and check the contents and length of the key (RIDFLD).",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0189",
+      "code": "AEIN",
+      "shortDescription": "DUPREC condition not handled by the program.",
+      "longDescription": "DUPREC condition not handled by the program. An attempt was made to write a record with a key that already exists. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for DUPREC.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "An attempt was made to write a record with a key that already exists. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for DUPREC.",
+      "examples": "CICS condition AEIN",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Handle DUPREC with RESP and use READ UPDATE with REWRITE if the record must be updated.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0190",
+      "code": "AEIO",
+      "shortDescription": "DUPKEY condition not handled by the program.",
+      "longDescription": "DUPKEY condition not handled by the program. A record was read through an alternate index and more records have the same key. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for DUPKEY.",
+      "system": "CICS",
+      "severity": "LOW",
+      "reason": "A record was read through an alternate index and more records have the same key. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for DUPKEY.",
+      "examples": "CICS condition AEIO",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Handle DUPKEY with RESP and browse the duplicates with STARTBR and READNEXT if all of them are needed.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0191",
+      "code": "AEIP",
+      "shortDescription": "INVREQ condition not handled by the program.",
+      "longDescription": "INVREQ condition not handled by the program. The request is not valid at that point, for example a REWRITE without a previous READ UPDATE or an operation not allowed by the file definition. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for INVREQ.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "The request is not valid at that point, for example a REWRITE without a previous READ UPDATE or an operation not allowed by the file definition. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for INVREQ.",
+      "examples": "CICS condition AEIP",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Check EIBRESP2 for the exact cause and review the sequence of commands.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0192",
+      "code": "AEIQ",
+      "shortDescription": "IOERR condition not handled by the program.",
+      "longDescription": "IOERR condition not handled by the program. An input/output error occurred while accessing the resource. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for IOERR.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "An input/output error occurred while accessing the resource. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for IOERR.",
+      "examples": "CICS condition AEIQ",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Review the CICS log messages and the status of the data set and device.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0193",
+      "code": "AEIR",
+      "shortDescription": "NOSPACE condition not handled by the program.",
+      "longDescription": "NOSPACE condition not handled by the program. There is no space left to write to the file or queue. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for NOSPACE.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "There is no space left to write to the file or queue. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for NOSPACE.",
+      "examples": "CICS condition AEIR",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Extend or reorganize the data set and delete queues that are no longer used.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0194",
+      "code": "AEIS",
+      "shortDescription": "NOTOPEN condition not handled by the program.",
+      "longDescription": "NOTOPEN condition not handled by the program. The file or queue is closed and cannot be opened. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for NOTOPEN.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "The file or queue is closed and cannot be opened. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for NOTOPEN.",
+      "examples": "CICS condition AEIS",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Check the status with CEMT INQUIRE FILE and open it with CEMT SET FILE OPEN. Check whether a batch job is holding it.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0195",
+      "code": "AEIT",
+      "shortDescription": "ENDFILE condition not handled by the program.",
+      "longDescription": "ENDFILE condition not handled by the program. A READNEXT or READPREV reached the end of the file. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for ENDFILE.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "A READNEXT or READPREV reached the end of the file. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for ENDFILE.",
+      "examples": "CICS condition AEIT",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Handle ENDFILE with RESP to finish the browse and issue ENDBR.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0196",
+      "code": "AEIU",
+      "shortDescription": "ILLOGIC condition not handled by the program.",
+      "longDescription": "ILLOGIC condition not handled by the program. VSAM returned an error that does not fall into any other CICS condition. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for ILLOGIC.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "VSAM returned an error that does not fall into any other CICS condition. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for ILLOGIC.",
+      "examples": "CICS condition AEIU",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Check EIBRCODE, which contains the VSAM return code, and verify the file with IDCAMS.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0197",
+      "code": "AEIV",
+      "shortDescription": "LENGERR condition not handled by the program.",
+      "longDescription": "LENGERR condition not handled by the program. The data length does not match the expected one: the area is smaller than the data received or the specified length is incorrect. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for LENGERR.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "The data length does not match the expected one: the area is smaller than the data received or the specified length is incorrect. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for LENGERR.",
+      "examples": "CICS condition AEIV",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Check LENGTH, the size of the INTO area, and the record length defined for the file.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0198",
+      "code": "AEIW",
+      "shortDescription": "QZERO condition not handled by the program.",
+      "longDescription": "QZERO condition not handled by the program. The transient data (TD) queue is empty. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for QZERO.",
+      "system": "CICS",
+      "severity": "LOW",
+      "reason": "The transient data (TD) queue is empty. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for QZERO.",
+      "examples": "CICS condition AEIW",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Handle QZERO with RESP as the end of the queue data.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0199",
+      "code": "AEIZ",
+      "shortDescription": "ITEMERR condition not handled by the program.",
+      "longDescription": "ITEMERR condition not handled by the program. The specified item number does not exist in the temporary storage (TS) queue. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for ITEMERR.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "The specified item number does not exist in the temporary storage (TS) queue. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for ITEMERR.",
+      "examples": "CICS condition AEIZ",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Check the ITEM value and handle ITEMERR as the end of the queue if it is being browsed.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0200",
+      "code": "AEXL",
+      "shortDescription": "DISABLED condition not handled by the program.",
+      "longDescription": "DISABLED condition not handled by the program. The requested resource, usually a file, is disabled. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for DISABLED.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "The requested resource, usually a file, is disabled. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for DISABLED.",
+      "examples": "CICS condition AEXL",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Check the status with CEMT INQUIRE FILE and enable it if appropriate.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0201",
+      "code": "AEYD",
+      "shortDescription": "The program passed CICS a storage area it cannot access.",
+      "longDescription": "The program passed CICS a storage area it cannot access. An EXEC CICS command received as an output parameter a storage area that is invalid or protected for the transaction.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "An EXEC CICS command received as an output parameter a storage area that is invalid or protected for the transaction.",
+      "examples": "CICS condition AEYD",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Locate the command in the trace (DFHEISR entry), correct the address or length of the area and, if storage protection is active, review EXECKEY in the program definition.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0202",
+      "code": "AEYF",
+      "shortDescription": "Invalid storage area when using a container.",
+      "longDescription": "Invalid storage area when using a container. A PUT CONTAINER or GET CONTAINER command received an incorrect FROM or INTO address, or an FLENGTH that covers inaccessible storage. It is common when moving from COMMAREA to containers if FLENGTH points to a halfword field.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "A PUT CONTAINER or GET CONTAINER command received an incorrect FROM or INTO address, or an FLENGTH that covers inaccessible storage. It is common when moving from COMMAREA to containers if FLENGTH points to a halfword field.",
+      "examples": "CICS condition AEYF",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Define the FLENGTH field as a fullword (PIC S9(8) COMP) and check the FROM and INTO addresses.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0203",
+      "code": "AEYH",
+      "shortDescription": "QIDERR condition not handled by the program.",
+      "longDescription": "QIDERR condition not handled by the program. The specified queue (TS or TD) does not exist. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for QIDERR.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "The specified queue (TS or TD) does not exist. The EXEC CICS command has neither RESP nor NOHANDLE, and there is no HANDLE CONDITION for QIDERR.",
+      "examples": "CICS condition AEYH",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Check the queue name and whether another task deleted it or it has not been created yet.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0204",
+      "code": "AFCF",
+      "shortDescription": "Deadlock between tasks accessing files.",
+      "longDescription": "Deadlock between tasks accessing files. Two or more tasks were waiting for each other on file control requests and CICS ended one of them.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "Two or more tasks were waiting for each other on file control requests and CICS ended one of them.",
+      "examples": "CICS condition AFCF",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Make all transactions update files in the same order, shorten the time between READ UPDATE and REWRITE, and consider RESTART(YES) for the transaction.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0205",
+      "code": "AFCV",
+      "shortDescription": "Timed out waiting for a locked record (RLS).",
+      "longDescription": "Timed out waiting for a locked record (RLS). A request against a file opened in RLS mode could not obtain the record lock within the maximum wait time.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "A request against a file opened in RLS mode could not obtain the record lock within the maximum wait time.",
+      "examples": "CICS condition AFCV",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Retry the transaction. If it happens again, identify the lock holder using messages DFHFC0164 and DFHFC0165 or DFHFC0175.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0206",
+      "code": "AICA",
+      "shortDescription": "Looping task: maximum time without giving up control exceeded.",
+      "longDescription": "Looping task: maximum time without giving up control exceeded. The task ran for longer than the ICVR parameter allows without returning control to CICS. It usually indicates a loop in the program.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "The task ran for longer than the ICVR parameter allows without returning control to CICS. It usually indicates a loop in the program.",
+      "examples": "CICS condition AICA",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Use the dump to review the part of the program that was repeating, check the loop exit conditions, and do not increase ICVR until an infinite loop has been ruled out.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0207",
+      "code": "AKC3",
+      "shortDescription": "Task purged.",
+      "longDescription": "Task purged. The task was purged, usually by an operator with CEMT TASK PURGE, or by a purge request from CICS.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "The task was purged, usually by an operator with CEMT TASK PURGE, or by a purge request from CICS.",
+      "examples": "CICS condition AKC3",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Find out why it had to be purged: use the dump to check which resource the task was waiting for.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0208",
+      "code": "AKCS",
+      "shortDescription": "Deadlock timeout exceeded (DTIMOUT).",
+      "longDescription": "Deadlock timeout exceeded (DTIMOUT). The transaction was suspended or waiting for longer than the time specified in DTIMOUT. It may be caused by a storage shortage, a held ENQUEUE, or another busy resource.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "The transaction was suspended or waiting for longer than the time specified in DTIMOUT. It may be caused by a storage shortage, a held ENQUEUE, or another busy resource.",
+      "examples": "CICS condition AKCS",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Identify the resource the task was waiting for and who was holding it, and review the DTIMOUT value of the transaction.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0209",
+      "code": "AKCT",
+      "shortDescription": "The terminal did not respond in time (RTIMOUT).",
+      "longDescription": "The terminal did not respond in time (RTIMOUT). The transaction waited for terminal input for longer than specified in RTIMOUT. It is an expected termination and produces no dump.",
+      "system": "CICS",
+      "severity": "LOW",
+      "reason": "The transaction waited for terminal input for longer than specified in RTIMOUT. It is an expected termination and produces no dump.",
+      "examples": "CICS condition AKCT",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Usually no action is required. If it happens often, review RTIMOUT in the PROFILE or convert the program to pseudoconversational.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0210",
+      "code": "APCT",
+      "shortDescription": "Program or map not available.",
+      "longDescription": "Program or map not available. A program, mapset, or partitionset could not be loaded because it is not in the CICS libraries (DFHRPL), is disabled, or cannot be loaded.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "A program, mapset, or partitionset could not be loaded because it is not in the CICS libraries (DFHRPL), is disabled, or cannot be loaded.",
+      "examples": "CICS condition APCT",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Check that the module exists in DFHRPL, that it is defined and enabled (CEMT INQUIRE PROGRAM), and perform a NEWCOPY if it has just been compiled.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0211",
+      "code": "ASP7",
+      "shortDescription": "A resource manager rejected the SYNCPOINT.",
+      "longDescription": "A resource manager rejected the SYNCPOINT. One of the resource managers involved replied \"No\" to the request to prepare for commit. Recoverable changes in the unit of work are backed out, and HANDLE ABEND cannot handle this abend.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "One of the resource managers involved replied \"No\" to the request to prepare for commit. Recoverable changes in the unit of work are backed out, and HANDLE ABEND cannot handle this abend.",
+      "examples": "CICS condition ASP7",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Review messages DFHAC2218, DFHAC2219, DFHAC2248, or DFHAC2249 to find out which resource manager rejected it, and check its own error messages.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0212",
+      "code": "ASRA",
+      "shortDescription": "Program check in the transaction.",
+      "longDescription": "Program check in the transaction. The task ended because of a program check. It is the CICS equivalent of the batch S0Cx abends (S0C7, S0C4, S0C1...). CICS issues message DFHAP0001 or DFHSR0001 with the program and offset.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "The task ended because of a program check. It is the CICS equivalent of the batch S0Cx abends (S0C7, S0C4, S0C1...). CICS issues message DFHAP0001 or DFHSR0001 with the program and offset.",
+      "examples": "CICS condition ASRA",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Find message DFHAP0001 or DFHSR0001 in the CICS log, locate the instruction using the offset and the compile listing, and check uninitialized numeric fields, table indexes, and addresses.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0213",
+      "code": "ASRB",
+      "shortDescription": "Operating system abend during the transaction.",
+      "longDescription": "Operating system abend during the transaction. An operating system abend occurred and CICS was able to end only the current transaction. CICS issues message DFHAP0001 or DFHSR0001 with the original code.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "An operating system abend occurred and CICS was able to end only the current transaction. CICS issues message DFHAP0001 or DFHSR0001 with the original code.",
+      "examples": "CICS condition ASRB",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Check message DFHAP0001 or DFHSR0001 for the original abend code and correct the cause indicated by that code.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0214",
+      "code": "ASRD",
+      "shortDescription": "Invalid use of CICS macros or internal areas.",
+      "longDescription": "Invalid use of CICS macros or internal areas. The program uses assembler macros no longer supported by CICS, tries to access the CSA or TCA, is defined with the wrong language, or was link-edited without the EXEC interface stub.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "The program uses assembler macros no longer supported by CICS, tries to access the CSA or TCA, is defined with the wrong language, or was link-edited without the EXEC interface stub.",
+      "examples": "CICS condition ASRD",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Review messages DFHSR0618 and DFHAP0001 or DFHSR0001, check the program definition and its link-edit, and replace old macros with EXEC CICS commands.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0215",
+      "code": "ATCH",
+      "shortDescription": "Task purged before an internal request completed.",
+      "longDescription": "Task purged before an internal request completed. The task was purged before a CICS domain call completed: by CEMT, by exceeding DTIMOUT, or by a CICS purge request.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "The task was purged before a CICS domain call completed: by CEMT, by exceeding DTIMOUT, or by a CICS purge request.",
+      "examples": "CICS condition ATCH",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Determine whether it was purged by an operator or by DTIMOUT, and check whether the region was short on storage.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0216",
+      "code": "ATNI",
+      "shortDescription": "Terminal communication error.",
+      "longDescription": "Terminal communication error. The node or terminal error program decided to end the task. It usually occurs because of a device or network failure, or because the terminal rejects the data sent to it.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "The node or terminal error program decided to end the task. It usually occurs because of a device or network failure, or because the terminal rejects the data sent to it.",
+      "examples": "CICS condition ATNI",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Review the messages in destination CSMT and check the terminal, the network, and the data stream sent by the program.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0217",
+      "code": "AZI6",
+      "shortDescription": "The connected transaction in another CICS ended abnormally.",
+      "longDescription": "The connected transaction in another CICS ended abnormally. The transaction was connected through an IRC (MRO) link to another transaction in another CICS region, and that transaction abended.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "The transaction was connected through an IRC (MRO) link to another transaction in another CICS region, and that transaction abended.",
+      "examples": "CICS condition AZI6",
+      "operation": "Review the transaction status, the program, and the associated CICS resources.",
+      "recomendation": "Find and correct the original abend in the remote CICS region.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0105",
+      "code": "04",
+      "shortDescription": "FILE STATUS 04: record length does not match the definition.",
+      "longDescription": "FILE STATUS 04: record length does not match the definition. READ completed, but the record read is shorter or longer than described in the FD.",
+      "system": "VSAM",
+      "severity": "LOW",
+      "reason": "READ completed, but the record read is shorter or longer than described in the FD.",
+      "examples": "FILE STATUS 04",
+      "operation": "FILE STATUS",
+      "recomendation": "Compare the record length in the FD with the actual LRECL of the file.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0106",
+      "code": "05",
+      "shortDescription": "FILE STATUS 05: optional file not available at OPEN.",
+      "longDescription": "FILE STATUS 05: optional file not available at OPEN. OPEN completed successfully, but the OPTIONAL file did not exist. If it was opened as I-O or EXTEND, it has been created.",
+      "system": "VSAM",
+      "severity": "LOW",
+      "reason": "OPEN completed successfully, but the OPTIONAL file did not exist. If it was opened as I-O or EXTEND, it has been created.",
+      "examples": "FILE STATUS 05",
+      "operation": "FILE STATUS",
+      "recomendation": "Check whether it is normal for the file not to exist; if not, review the DD and the step that creates it.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0107",
+      "code": "07",
+      "shortDescription": "FILE STATUS 07: tape option used for a file that is not on tape.",
+      "longDescription": "FILE STATUS 07: tape option used for a file that is not on tape. NO REWIND, REEL/UNIT, or FOR REMOVAL was used in an OPEN or CLOSE of a file that is not on tape. The operation completed successfully.",
+      "system": "VSAM",
+      "severity": "LOW",
+      "reason": "NO REWIND, REEL/UNIT, or FOR REMOVAL was used in an OPEN or CLOSE of a file that is not on tape. The operation completed successfully.",
+      "examples": "FILE STATUS 07",
+      "operation": "FILE STATUS",
+      "recomendation": "Remove the tape option from the OPEN or CLOSE statement if the file is on disk.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0108",
+      "code": "14",
+      "shortDescription": "FILE STATUS 14: relative record number too large.",
+      "longDescription": "FILE STATUS 14: relative record number too large. During a sequential read of a relative file, the record number does not fit in the RELATIVE KEY field.",
+      "system": "VSAM",
+      "severity": "MEDIUM",
+      "reason": "During a sequential read of a relative file, the record number does not fit in the RELATIVE KEY field.",
+      "examples": "FILE STATUS 14",
+      "operation": "FILE STATUS",
+      "recomendation": "Enlarge the PICTURE of the RELATIVE KEY field.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0109",
+      "code": "24",
+      "shortDescription": "FILE STATUS 24: write beyond the file boundaries.",
+      "longDescription": "FILE STATUS 24: write beyond the file boundaries. An attempt was made to write beyond the boundary of an indexed or relative file, usually because of lack of space, or the relative record number does not fit in its key.",
+      "system": "VSAM",
+      "severity": "HIGH",
+      "reason": "An attempt was made to write beyond the boundary of an indexed or relative file, usually because of lack of space, or the relative record number does not fit in its key.",
+      "examples": "FILE STATUS 24",
+      "operation": "FILE STATUS",
+      "recomendation": "Increase the cluster space or reorganize it, and check the size of the RELATIVE KEY field.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0110",
+      "code": "35",
+      "shortDescription": "FILE STATUS 35: file does not exist at OPEN.",
+      "longDescription": "FILE STATUS 35: file does not exist at OPEN. A nonoptional file that is not available was opened as INPUT, I-O, or EXTEND.",
+      "system": "VSAM",
+      "severity": "HIGH",
+      "reason": "A nonoptional file that is not available was opened as INPUT, I-O, or EXTEND.",
+      "examples": "FILE STATUS 35",
+      "operation": "FILE STATUS",
+      "recomendation": "Check that the DD exists, that its name matches the ASSIGN in the program, and that the data set is cataloged. For VSAM, also check whether it is empty.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0111",
+      "code": "37",
+      "shortDescription": "FILE STATUS 37: the file does not support the open mode.",
+      "longDescription": "FILE STATUS 37: the file does not support the open mode. The OPEN mode (INPUT, OUTPUT, I-O, or EXTEND) is not compatible with the type of file or device.",
+      "system": "VSAM",
+      "severity": "HIGH",
+      "reason": "The OPEN mode (INPUT, OUTPUT, I-O, or EXTEND) is not compatible with the type of file or device.",
+      "examples": "FILE STATUS 37",
+      "operation": "FILE STATUS",
+      "recomendation": "Review the open mode and the type of data set allocated in the DD.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0112",
+      "code": "38",
+      "shortDescription": "FILE STATUS 38: the file was previously closed with LOCK.",
+      "longDescription": "FILE STATUS 38: the file was previously closed with LOCK. An attempt was made to open a file that the program had closed with CLOSE WITH LOCK.",
+      "system": "VSAM",
+      "severity": "MEDIUM",
+      "reason": "An attempt was made to open a file that the program had closed with CLOSE WITH LOCK.",
+      "examples": "FILE STATUS 38",
+      "operation": "FILE STATUS",
+      "recomendation": "Remove WITH LOCK from the CLOSE if the file must be reopened in the same run.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0113",
+      "code": "39",
+      "shortDescription": "FILE STATUS 39: file attributes do not match the program.",
+      "longDescription": "FILE STATUS 39: file attributes do not match the program. OPEN failed because of a conflict between the actual file and the program: organization, keys, maximum record length, fixed or variable format, or blocking factor.",
+      "system": "VSAM",
+      "severity": "HIGH",
+      "reason": "OPEN failed because of a conflict between the actual file and the program: organization, keys, maximum record length, fixed or variable format, or blocking factor.",
+      "examples": "FILE STATUS 39",
+      "operation": "FILE STATUS",
+      "recomendation": "Compare the FD and SELECT with the data set: LRECL and RECFM for sequential files; key position, key length, and RECORDSIZE for VSAM (LISTCAT).",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0114",
+      "code": "41",
+      "shortDescription": "FILE STATUS 41: OPEN of a file that is already open.",
+      "longDescription": "FILE STATUS 41: OPEN of a file that is already open. The program executed OPEN for a file it had already opened.",
+      "system": "VSAM",
+      "severity": "MEDIUM",
+      "reason": "The program executed OPEN for a file it had already opened.",
+      "examples": "FILE STATUS 41",
+      "operation": "FILE STATUS",
+      "recomendation": "Review the logic so that each file is opened only once or is closed before being reopened.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0115",
+      "code": "42",
+      "shortDescription": "FILE STATUS 42: CLOSE of a file that is not open.",
+      "longDescription": "FILE STATUS 42: CLOSE of a file that is not open. The program executed CLOSE for a file that was not open, sometimes because the OPEN had failed.",
+      "system": "VSAM",
+      "severity": "MEDIUM",
+      "reason": "The program executed CLOSE for a file that was not open, sometimes because the OPEN had failed.",
+      "examples": "FILE STATUS 42",
+      "operation": "FILE STATUS",
+      "recomendation": "Check the FILE STATUS of the OPEN and close only files that are open.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0116",
+      "code": "43",
+      "shortDescription": "FILE STATUS 43: REWRITE or DELETE without a previous successful read.",
+      "longDescription": "FILE STATUS 43: REWRITE or DELETE without a previous successful read. In sequential access, the last operation before the REWRITE or DELETE was not a successful READ.",
+      "system": "VSAM",
+      "severity": "MEDIUM",
+      "reason": "In sequential access, the last operation before the REWRITE or DELETE was not a successful READ.",
+      "examples": "FILE STATUS 43",
+      "operation": "FILE STATUS",
+      "recomendation": "Read the record immediately before updating or deleting it and check the FILE STATUS of that READ.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0117",
+      "code": "44",
+      "shortDescription": "FILE STATUS 44: invalid record length when writing.",
+      "longDescription": "FILE STATUS 44: invalid record length when writing. An attempt was made to rewrite a record with a different size from the original, or to write one outside the limits of RECORD IS VARYING.",
+      "system": "VSAM",
+      "severity": "HIGH",
+      "reason": "An attempt was made to rewrite a record with a different size from the original, or to write one outside the limits of RECORD IS VARYING.",
+      "examples": "FILE STATUS 44",
+      "operation": "FILE STATUS",
+      "recomendation": "Check the record length and the DEPENDING ON field before writing.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0118",
+      "code": "46",
+      "shortDescription": "FILE STATUS 46: read after end of file or after a failed READ.",
+      "longDescription": "FILE STATUS 46: read after end of file or after a failed READ. A sequential READ was executed with no valid next record: the previous READ failed or had already reached the end of the file.",
+      "system": "VSAM",
+      "severity": "MEDIUM",
+      "reason": "A sequential READ was executed with no valid next record: the previous READ failed or had already reached the end of the file.",
+      "examples": "FILE STATUS 46",
+      "operation": "FILE STATUS",
+      "recomendation": "Stop the read loop when 10 (AT END) is received and do not continue reading after an error.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0119",
+      "code": "47",
+      "shortDescription": "FILE STATUS 47: READ on a file not open for reading.",
+      "longDescription": "FILE STATUS 47: READ on a file not open for reading. READ was executed for a file that is not open as INPUT or I-O.",
+      "system": "VSAM",
+      "severity": "MEDIUM",
+      "reason": "READ was executed for a file that is not open as INPUT or I-O.",
+      "examples": "FILE STATUS 47",
+      "operation": "FILE STATUS",
+      "recomendation": "Check that the OPEN was successful and that the mode is INPUT or I-O.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0120",
+      "code": "48",
+      "shortDescription": "FILE STATUS 48: WRITE on a file not open for writing.",
+      "longDescription": "FILE STATUS 48: WRITE on a file not open for writing. WRITE was executed for a file that is not open as OUTPUT, I-O, or EXTEND.",
+      "system": "VSAM",
+      "severity": "MEDIUM",
+      "reason": "WRITE was executed for a file that is not open as OUTPUT, I-O, or EXTEND.",
+      "examples": "FILE STATUS 48",
+      "operation": "FILE STATUS",
+      "recomendation": "Check that the OPEN was successful and that the mode allows writing.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0121",
+      "code": "49",
+      "shortDescription": "FILE STATUS 49: REWRITE or DELETE on a file not open as I-O.",
+      "longDescription": "FILE STATUS 49: REWRITE or DELETE on a file not open as I-O. REWRITE or DELETE was executed for a file that is not open in I-O mode.",
+      "system": "VSAM",
+      "severity": "MEDIUM",
+      "reason": "REWRITE or DELETE was executed for a file that is not open in I-O mode.",
+      "examples": "FILE STATUS 49",
+      "operation": "FILE STATUS",
+      "recomendation": "Open the file with OPEN I-O before updating or deleting records.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0122",
+      "code": "96",
+      "shortDescription": "FILE STATUS 96: the DD for the file is missing.",
+      "longDescription": "FILE STATUS 96: the DD for the file is missing. An OPEN OUTPUT, or an OPEN I-O or EXTEND of an optional file, was attempted with no DD for the file in the JCL. For QSAM this occurs with the CBLQDA(OFF) option.",
+      "system": "VSAM",
+      "severity": "HIGH",
+      "reason": "An OPEN OUTPUT, or an OPEN I-O or EXTEND of an optional file, was attempted with no DD for the file in the JCL. For QSAM this occurs with the CBLQDA(OFF) option.",
+      "examples": "FILE STATUS 96",
+      "operation": "FILE STATUS",
+      "recomendation": "Add the DD to the JCL and check that its name matches the ASSIGN in the program.",
+      "deleted": false
     }
   ]
 }
-

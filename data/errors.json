@@ -1,5 +1,5 @@
 {
-  "versionDate": "2026-12-23",
+  "versionDate": "2026-12-25",
   "errors": [
     {
       "id": "ERR-ABEND-0001",
@@ -14,7 +14,6 @@
       "recomendation": "Analizar el dump y los mensajes del job, identificar el paso y la instrucción afectados y corregir la causa antes de reintentar la ejecución.",
       "deleted": false
     },
-
     {
       "id": "ERR-ABEND-0002",
       "code": "S0C4",
@@ -28,7 +27,6 @@
       "recomendation": "Analizar el dump y los mensajes del job, identificar el paso y la instrucción afectados y corregir la causa antes de reintentar la ejecución.",
       "deleted": false
     },
-
     {
       "id": "ERR-ABEND-0003",
       "code": "S0C1",
@@ -42,8 +40,6 @@
       "recomendation": "Analizar el dump y los mensajes del job, identificar el paso y la instrucción afectados y corregir la causa antes de reintentar la ejecución.",
       "deleted": false
     },
-
-    
     {
       "id": "ERR-ABEND-0004",
       "code": "S0CB",
@@ -57,7 +53,6 @@
       "recomendation": "Analizar el dump y los mensajes del job, identificar el paso y la instrucción afectados y corregir la causa antes de reintentar la ejecución.",
       "deleted": false
     },
-
     {
       "id": "ERR-ABEND-0005",
       "code": "S0C5",
@@ -175,7 +170,6 @@
       "recomendation": "Analizar el dump y los mensajes del job, identificar el paso y la instrucción afectados y corregir la causa antes de reintentar la ejecución.",
       "deleted": false
     },
-
     {
       "id": "ERR-ABEND-0014",
       "code": "S522",
@@ -189,7 +183,6 @@
       "recomendation": "Analizar el dump y los mensajes del job, identificar el paso y la instrucción afectados y corregir la causa antes de reintentar la ejecución.",
       "deleted": false
     },
-
     {
       "id": "ERR-ABEND-0015",
       "code": "S806",
@@ -216,7 +209,6 @@
       "recomendation": "Analizar el dump y los mensajes del job, identificar el paso y la instrucción afectados y corregir la causa antes de reintentar la ejecución.",
       "deleted": false
     },
-
     {
       "id": "ERR-ABEND-0017",
       "code": "S878",
@@ -243,7 +235,6 @@
       "recomendation": "Analizar el dump y los mensajes del job, identificar el paso y la instrucción afectados y corregir la causa antes de reintentar la ejecución.",
       "deleted": false
     },
-
     {
       "id": "ERR-ABEND-0019",
       "code": "S106",
@@ -257,7 +248,6 @@
       "recomendation": "Analizar el dump y los mensajes del job, identificar el paso y la instrucción afectados y corregir la causa antes de reintentar la ejecución.",
       "deleted": false
     },
-
     {
       "id": "ERR-ABEND-0020",
       "code": "S237",
@@ -271,7 +261,6 @@
       "recomendation": "Analizar el dump y los mensajes del job, identificar el paso y la instrucción afectados y corregir la causa antes de reintentar la ejecución.",
       "deleted": false
     },
-
     {
       "id": "ERR-ABEND-0021",
       "code": "SA13",
@@ -285,7 +274,6 @@
       "recomendation": "Analizar el dump y los mensajes del job, identificar el paso y la instrucción afectados y corregir la causa antes de reintentar la ejecución.",
       "deleted": false
     },
-
     {
       "id": "ERR-ABEND-0022",
       "code": "SB00",
@@ -312,8 +300,6 @@
       "recomendation": "Analizar el dump y los mensajes del job, identificar el paso y la instrucción afectados y corregir la causa antes de reintentar la ejecución.",
       "deleted": false
     },
-
-
     {
       "id": "ERR-ABEND-0024",
       "code": "SC16",
@@ -340,8 +326,6 @@
       "recomendation": "Analizar el dump y los mensajes del job, identificar el paso y la instrucción afectados y corregir la causa antes de reintentar la ejecución.",
       "deleted": false
     },
-
-
     {
       "id": "ERR-ABEND-0026",
       "code": "SE00",
@@ -368,7 +352,6 @@
       "recomendation": "Analizar el dump y los mensajes del job, identificar el paso y la instrucción afectados y corregir la causa antes de reintentar la ejecución.",
       "deleted": false
     },
-
     {
       "id": "ERR-ABEND-0028",
       "code": "S000",
@@ -1149,8 +1132,6 @@
       "recomendation": "Analizar el dump y los mensajes del job, identificar el paso y la instrucción afectados y corregir la causa antes de reintentar la ejecución.",
       "deleted": false
     },
-    
-    
     {
       "id": "ERR-ABEND-0094",
       "code": "S0C6",
@@ -1385,7 +1366,6 @@
       "recomendation": "Analizar el dump y los mensajes del job, identificar el paso y la instrucción afectados y corregir la causa antes de reintentar la ejecución.",
       "deleted": false
     },
-    
     {
       "id": "ERR-ABEND-0148",
       "code": "S10A",
@@ -2010,7 +1990,6 @@
       "recomendation": "Analizar el dump y los mensajes del job, identificar el paso y la instrucción afectados y corregir la causa antes de reintentar la ejecución.",
       "deleted": false
     },
-    
     {
       "id": "ERR-ABEND-0234",
       "code": "S238",
@@ -3805,7 +3784,6 @@
       "recomendation": "Analizar el dump y los mensajes del job, identificar el paso y la instrucción afectados y corregir la causa antes de reintentar la ejecución.",
       "deleted": false
     },
-    
     {
       "id": "ERR-ABEND-0376",
       "code": "S813",
@@ -4144,7 +4122,6 @@
       "recomendation": "Analizar el dump y los mensajes del job, identificar el paso y la instrucción afectados y corregir la causa antes de reintentar la ejecución.",
       "deleted": false
     },
-    
     {
       "id": "ERR-ABEND-0405",
       "code": "SA14",
@@ -4236,7 +4213,6 @@
       "recomendation": "Analizar el dump y los mensajes del job, identificar el paso y la instrucción afectados y corregir la causa antes de reintentar la ejecución.",
       "deleted": false
     },
-    
     {
       "id": "ERR-ABEND-0413",
       "code": "SC03",
@@ -4276,7 +4252,6 @@
       "recomendation": "Analizar el dump y los mensajes del job, identificar el paso y la instrucción afectados y corregir la causa antes de reintentar la ejecución.",
       "deleted": false
     },
-    
     {
       "id": "ERR-ABEND-0417",
       "code": "SE0D",
@@ -4316,7 +4291,6 @@
       "recomendation": "Analizar el dump y los mensajes del job, identificar el paso y la instrucción afectados y corregir la causa antes de reintentar la ejecución.",
       "deleted": false
     },
-    
     {
       "id": "ERR-ABEND-0421",
       "code": "SFXX",
@@ -7554,10 +7528,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-    
-
-
-
     {
       "id": "ERR-DB2-0004",
       "code": "-818",
@@ -7571,8 +7541,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-
-
     {
       "id": "ERR-DB2-0005",
       "code": "-204",
@@ -7586,7 +7554,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-
     {
       "id": "ERR-DB2-0006",
       "code": "-206",
@@ -7600,8 +7567,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-    
-
     {
       "id": "ERR-DB2-0007",
       "code": "-551",
@@ -7615,8 +7580,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-
-
     {
       "id": "ERR-DB2-0008",
       "code": "-530",
@@ -7630,7 +7593,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-
     {
       "id": "ERR-DB2-0009",
       "code": "-803",
@@ -7644,8 +7606,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-
-
     {
       "id": "ERR-DB2-0010",
       "code": "-904",
@@ -7659,7 +7619,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-    
     {
       "id": "ERR-DB2-0011",
       "code": "-922",
@@ -7738,8 +7697,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-
-
     {
       "id": "ERR-DB2-0019",
       "code": "-911",
@@ -7818,7 +7775,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-    
     {
       "id": "ERR-DB2-0028",
       "code": "-007",
@@ -7845,7 +7801,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-    
     {
       "id": "ERR-DB2-0032",
       "code": "-010",
@@ -7898,7 +7853,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-    
     {
       "id": "ERR-DB2-0038",
       "code": "-018",
@@ -7925,7 +7879,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-    
     {
       "id": "ERR-DB2-0042",
       "code": "-020",
@@ -7939,7 +7892,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-    
     {
       "id": "ERR-DB2-0048",
       "code": "-024",
@@ -7992,7 +7944,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-    
     {
       "id": "ERR-DB2-0053",
       "code": "-040",
@@ -8136,7 +8087,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-    
     {
       "id": "ERR-DB2-0065",
       "code": "-073",
@@ -8176,7 +8126,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-    
     {
       "id": "ERR-DB2-0069",
       "code": "-080",
@@ -8216,7 +8165,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-    
     {
       "id": "ERR-DB2-0075",
       "code": "-086",
@@ -8308,7 +8256,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-    
     {
       "id": "ERR-DB2-0083",
       "code": "-102",
@@ -8465,7 +8412,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-    
     {
       "id": "ERR-DB2-0100",
       "code": "-115",
@@ -8492,7 +8438,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-    
     {
       "id": "ERR-DB2-0103",
       "code": "-118",
@@ -8545,7 +8490,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-    
     {
       "id": "ERR-DB2-0110",
       "code": "-122",
@@ -8559,7 +8503,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-    
     {
       "id": "ERR-DB2-0112",
       "code": "-125",
@@ -9067,7 +9010,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-    
     {
       "id": "ERR-DB2-0152",
       "code": "-205",
@@ -9627,7 +9569,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-    
     {
       "id": "ERR-DB2-0197",
       "code": "-502",
@@ -10902,7 +10843,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-    
     {
       "id": "ERR-DB2-0298",
       "code": "-804",
@@ -10916,7 +10856,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-    
     {
       "id": "ERR-DB2-0300",
       "code": "-811",
@@ -10956,7 +10895,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-    
     {
       "id": "ERR-DB2-0304",
       "code": "-819",
@@ -11113,7 +11051,6 @@
       "recomendation": "Revisar el SQLCODE junto con la sentencia SQL, permisos y estado del recurso; aplicar la corrección correspondiente y repetir la operación controladamente.",
       "deleted": false
     },
-    
     {
       "id": "ERR-DB2-0320",
       "code": "-923",
@@ -14583,7 +14520,7 @@
       "examples": "JZOS/JVM diagnostic ExceptionInInitializerError",
       "operation": "Revisar el diagnóstico JVM/JZOS y el stack trace o mensajes asociados.",
       "recomendation": "Revisar los mensajes JVM/JZOS, la configuración del entorno y los DD utilizados por el launcher; corregir la causa identificada y volver a ejecutar.",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "ERR-JAVA-0016",
@@ -16781,7 +16718,760 @@
       "operation": "Revisar el SQLCODE, la sentencia SQL y el contexto de la transacción en DB2.",
       "recomendation": "Proteger la división con NULLIF o CASE y ampliar la precisión del cálculo.",
       "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0178",
+      "code": "AEI9",
+      "shortDescription": "Condición MAPFAIL no tratada por el programa.",
+      "longDescription": "Condición MAPFAIL no tratada por el programa. RECEIVE MAP no recibió datos: el usuario pulsó una tecla sin modificar el mapa, o CLEAR o una PA. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para MAPFAIL.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "RECEIVE MAP no recibió datos: el usuario pulsó una tecla sin modificar el mapa, o CLEAR o una PA. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para MAPFAIL.",
+      "examples": "CICS condition AEI9",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Tratar MAPFAIL con RESP y volver a enviar el mapa con un aviso; usar FSET si el programa necesita recibir siempre algún campo.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0179",
+      "code": "AEIA",
+      "shortDescription": "Condición ERROR no tratada por el programa.",
+      "longDescription": "Condición ERROR no tratada por el programa. Se produjo una condición excepcional general que el programa no trata. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para ERROR.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "Se produjo una condición excepcional general que el programa no trata. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para ERROR.",
+      "examples": "CICS condition AEIA",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Consultar EIBRESP y EIBRESP2 para conocer la condición concreta.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0180",
+      "code": "AEID",
+      "shortDescription": "Condición EOF no tratada por el programa.",
+      "longDescription": "Condición EOF no tratada por el programa. Se recibió un indicador de fin de fichero en la entrada del terminal. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para EOF.",
+      "system": "CICS",
+      "severity": "LOW",
+      "reason": "Se recibió un indicador de fin de fichero en la entrada del terminal. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para EOF.",
+      "examples": "CICS condition AEID",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Tratar el fin de los datos en el programa.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0181",
+      "code": "AEIE",
+      "shortDescription": "Condición EODS no tratada por el programa.",
+      "longDescription": "Condición EODS no tratada por el programa. Se recibió un indicador de fin de conjunto de datos en la entrada del terminal. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para EODS.",
+      "system": "CICS",
+      "severity": "LOW",
+      "reason": "Se recibió un indicador de fin de conjunto de datos en la entrada del terminal. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para EODS.",
+      "examples": "CICS condition AEIE",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Tratar el fin de los datos en el programa.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0182",
+      "code": "AEIG",
+      "shortDescription": "Condición INBFMH no tratada por el programa.",
+      "longDescription": "Condición INBFMH no tratada por el programa. Los datos recibidos contienen una cabecera de gestión de función (FMH). El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para INBFMH.",
+      "system": "CICS",
+      "severity": "LOW",
+      "reason": "Los datos recibidos contienen una cabecera de gestión de función (FMH). El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para INBFMH.",
+      "examples": "CICS condition AEIG",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Tratar la cabecera FMH en el programa antes de procesar los datos.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0183",
+      "code": "AEIH",
+      "shortDescription": "Condición ENDINPT no tratada por el programa.",
+      "longDescription": "Condición ENDINPT no tratada por el programa. Se recibió un indicador de fin de entrada. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para ENDINPT.",
+      "system": "CICS",
+      "severity": "LOW",
+      "reason": "Se recibió un indicador de fin de entrada. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para ENDINPT.",
+      "examples": "CICS condition AEIH",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Tratar el fin de la entrada en el programa.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0184",
+      "code": "AEII",
+      "shortDescription": "Condición NONVAL no tratada por el programa.",
+      "longDescription": "Condición NONVAL no tratada por el programa. El nombre de programa indicado en un ISSUE LOAD no es válido. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para NONVAL.",
+      "system": "CICS",
+      "severity": "LOW",
+      "reason": "El nombre de programa indicado en un ISSUE LOAD no es válido. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para NONVAL.",
+      "examples": "CICS condition AEII",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Corregir el nombre del programa indicado en el comando.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0185",
+      "code": "AEIJ",
+      "shortDescription": "Condición NOSTART no tratada por el programa.",
+      "longDescription": "Condición NOSTART no tratada por el programa. El controlador no pudo iniciar el programa solicitado con ISSUE LOAD. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para NOSTART.",
+      "system": "CICS",
+      "severity": "LOW",
+      "reason": "El controlador no pudo iniciar el programa solicitado con ISSUE LOAD. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para NOSTART.",
+      "examples": "CICS condition AEIJ",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Comprobar el programa y el estado del controlador.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0186",
+      "code": "AEIK",
+      "shortDescription": "Condición TERMIDERR no tratada por el programa.",
+      "longDescription": "Condición TERMIDERR no tratada por el programa. El identificador de terminal indicado no está definido en CICS. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para TERMIDERR.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "El identificador de terminal indicado no está definido en CICS. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para TERMIDERR.",
+      "examples": "CICS condition AEIK",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Comprobar el TERMID utilizado y su definición.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0187",
+      "code": "AEIL",
+      "shortDescription": "Condición FILENOTFOUND no tratada por el programa.",
+      "longDescription": "Condición FILENOTFOUND no tratada por el programa. El fichero indicado en el comando no está definido en CICS. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para FILENOTFOUND.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "El fichero indicado en el comando no está definido en CICS. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para FILENOTFOUND.",
+      "examples": "CICS condition AEIL",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Comprobar el nombre del fichero en el programa y su definición FILE (CEDA y CEMT INQUIRE FILE).",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0188",
+      "code": "AEIM",
+      "shortDescription": "Condición NOTFND no tratada por el programa.",
+      "longDescription": "Condición NOTFND no tratada por el programa. No existe ningún registro con la clave indicada. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para NOTFND.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "No existe ningún registro con la clave indicada. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para NOTFND.",
+      "examples": "CICS condition AEIM",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Tratar NOTFND con RESP y comprobar el contenido y la longitud de la clave (RIDFLD).",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0189",
+      "code": "AEIN",
+      "shortDescription": "Condición DUPREC no tratada por el programa.",
+      "longDescription": "Condición DUPREC no tratada por el programa. Se intentó grabar un registro con una clave que ya existe. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para DUPREC.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "Se intentó grabar un registro con una clave que ya existe. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para DUPREC.",
+      "examples": "CICS condition AEIN",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Tratar DUPREC con RESP y usar READ UPDATE con REWRITE si el registro debe actualizarse.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0190",
+      "code": "AEIO",
+      "shortDescription": "Condición DUPKEY no tratada por el programa.",
+      "longDescription": "Condición DUPKEY no tratada por el programa. Se leyó por un índice alternativo y hay más registros con la misma clave. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para DUPKEY.",
+      "system": "CICS",
+      "severity": "LOW",
+      "reason": "Se leyó por un índice alternativo y hay más registros con la misma clave. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para DUPKEY.",
+      "examples": "CICS condition AEIO",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Tratar DUPKEY con RESP y recorrer los duplicados con STARTBR y READNEXT si se necesitan todos.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0191",
+      "code": "AEIP",
+      "shortDescription": "Condición INVREQ no tratada por el programa.",
+      "longDescription": "Condición INVREQ no tratada por el programa. La petición no es válida en ese momento, por ejemplo un REWRITE sin READ UPDATE previo o una operación no permitida en la definición del fichero. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para INVREQ.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "La petición no es válida en ese momento, por ejemplo un REWRITE sin READ UPDATE previo o una operación no permitida en la definición del fichero. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para INVREQ.",
+      "examples": "CICS condition AEIP",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Consultar EIBRESP2 para conocer la causa exacta y revisar la secuencia de comandos.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0192",
+      "code": "AEIQ",
+      "shortDescription": "Condición IOERR no tratada por el programa.",
+      "longDescription": "Condición IOERR no tratada por el programa. Se produjo un error de entrada/salida al acceder al recurso. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para IOERR.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "Se produjo un error de entrada/salida al acceder al recurso. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para IOERR.",
+      "examples": "CICS condition AEIQ",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Revisar los mensajes del log de CICS y el estado del dataset y del dispositivo.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0193",
+      "code": "AEIR",
+      "shortDescription": "Condición NOSPACE no tratada por el programa.",
+      "longDescription": "Condición NOSPACE no tratada por el programa. No queda espacio para grabar en el fichero o en la cola. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para NOSPACE.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "No queda espacio para grabar en el fichero o en la cola. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para NOSPACE.",
+      "examples": "CICS condition AEIR",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Ampliar o reorganizar el dataset y borrar las colas que ya no se usen.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0194",
+      "code": "AEIS",
+      "shortDescription": "Condición NOTOPEN no tratada por el programa.",
+      "longDescription": "Condición NOTOPEN no tratada por el programa. El fichero o la cola está cerrado y no se puede abrir. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para NOTOPEN.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "El fichero o la cola está cerrado y no se puede abrir. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para NOTOPEN.",
+      "examples": "CICS condition AEIS",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Comprobar el estado con CEMT INQUIRE FILE y abrirlo con CEMT SET FILE OPEN. Revisar si un proceso batch lo tiene ocupado.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0195",
+      "code": "AEIT",
+      "shortDescription": "Condición ENDFILE no tratada por el programa.",
+      "longDescription": "Condición ENDFILE no tratada por el programa. Un READNEXT o READPREV llegó al final del fichero. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para ENDFILE.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "Un READNEXT o READPREV llegó al final del fichero. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para ENDFILE.",
+      "examples": "CICS condition AEIT",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Tratar ENDFILE con RESP para terminar el recorrido y ejecutar ENDBR.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0196",
+      "code": "AEIU",
+      "shortDescription": "Condición ILLOGIC no tratada por el programa.",
+      "longDescription": "Condición ILLOGIC no tratada por el programa. VSAM devolvió un error que no corresponde a ninguna otra condición de CICS. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para ILLOGIC.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "VSAM devolvió un error que no corresponde a ninguna otra condición de CICS. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para ILLOGIC.",
+      "examples": "CICS condition AEIU",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Consultar EIBRCODE, que contiene el código de retorno de VSAM, y comprobar el fichero con IDCAMS.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0197",
+      "code": "AEIV",
+      "shortDescription": "Condición LENGERR no tratada por el programa.",
+      "longDescription": "Condición LENGERR no tratada por el programa. La longitud de los datos no coincide con la esperada: el área es menor que los datos recibidos o la longitud indicada es incorrecta. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para LENGERR.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "La longitud de los datos no coincide con la esperada: el área es menor que los datos recibidos o la longitud indicada es incorrecta. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para LENGERR.",
+      "examples": "CICS condition AEIV",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Comprobar LENGTH, el tamaño del área INTO y la longitud de registro definida en el fichero.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0198",
+      "code": "AEIW",
+      "shortDescription": "Condición QZERO no tratada por el programa.",
+      "longDescription": "Condición QZERO no tratada por el programa. La cola de datos transitorios (TD) está vacía. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para QZERO.",
+      "system": "CICS",
+      "severity": "LOW",
+      "reason": "La cola de datos transitorios (TD) está vacía. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para QZERO.",
+      "examples": "CICS condition AEIW",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Tratar QZERO con RESP como fin de los datos de la cola.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0199",
+      "code": "AEIZ",
+      "shortDescription": "Condición ITEMERR no tratada por el programa.",
+      "longDescription": "Condición ITEMERR no tratada por el programa. El número de elemento indicado no existe en la cola de almacenamiento temporal (TS). El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para ITEMERR.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "El número de elemento indicado no existe en la cola de almacenamiento temporal (TS). El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para ITEMERR.",
+      "examples": "CICS condition AEIZ",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Comprobar el valor de ITEM y tratar ITEMERR como fin de la cola si se está recorriendo.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0200",
+      "code": "AEXL",
+      "shortDescription": "Condición DISABLED no tratada por el programa.",
+      "longDescription": "Condición DISABLED no tratada por el programa. El recurso solicitado, normalmente un fichero, está deshabilitado. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para DISABLED.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "El recurso solicitado, normalmente un fichero, está deshabilitado. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para DISABLED.",
+      "examples": "CICS condition AEXL",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Comprobar el estado con CEMT INQUIRE FILE y habilitarlo si procede.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0201",
+      "code": "AEYD",
+      "shortDescription": "El programa pasó a CICS un área de memoria a la que no tiene acceso.",
+      "longDescription": "El programa pasó a CICS un área de memoria a la que no tiene acceso. Un comando EXEC CICS recibió como parámetro de salida un área de memoria no válida o protegida para la transacción.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "Un comando EXEC CICS recibió como parámetro de salida un área de memoria no válida o protegida para la transacción.",
+      "examples": "CICS condition AEYD",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Localizar el comando en la traza (entrada de DFHEISR), corregir la dirección o la longitud del área y, si la protección de memoria está activa, revisar EXECKEY en la definición del programa.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0202",
+      "code": "AEYF",
+      "shortDescription": "Área de memoria no válida al usar un contenedor.",
+      "longDescription": "Área de memoria no válida al usar un contenedor. Un comando PUT CONTAINER o GET CONTAINER recibió una dirección FROM o INTO incorrecta, o un FLENGTH que abarca memoria no accesible. Es habitual al pasar de COMMAREA a contenedores si FLENGTH apunta a un campo de media palabra.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "Un comando PUT CONTAINER o GET CONTAINER recibió una dirección FROM o INTO incorrecta, o un FLENGTH que abarca memoria no accesible. Es habitual al pasar de COMMAREA a contenedores si FLENGTH apunta a un campo de media palabra.",
+      "examples": "CICS condition AEYF",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Definir el campo de FLENGTH como palabra completa (PIC S9(8) COMP) y comprobar las direcciones de FROM e INTO.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0203",
+      "code": "AEYH",
+      "shortDescription": "Condición QIDERR no tratada por el programa.",
+      "longDescription": "Condición QIDERR no tratada por el programa. La cola indicada (TS o TD) no existe. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para QIDERR.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "La cola indicada (TS o TD) no existe. El comando EXEC CICS no lleva RESP ni NOHANDLE, y no hay un HANDLE CONDITION para QIDERR.",
+      "examples": "CICS condition AEYH",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Comprobar el nombre de la cola y si otra tarea la ha borrado o aún no se ha creado.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0204",
+      "code": "AFCF",
+      "shortDescription": "Interbloqueo (deadlock) entre tareas al acceder a ficheros.",
+      "longDescription": "Interbloqueo (deadlock) entre tareas al acceder a ficheros. Dos o más tareas se esperaban mutuamente con peticiones de control de ficheros y CICS terminó una de ellas.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "Dos o más tareas se esperaban mutuamente con peticiones de control de ficheros y CICS terminó una de ellas.",
+      "examples": "CICS condition AFCF",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Hacer que todas las transacciones actualicen los ficheros en el mismo orden, reducir el tiempo entre READ UPDATE y REWRITE, y valorar RESTART(YES) en la transacción.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0205",
+      "code": "AFCV",
+      "shortDescription": "Tiempo de espera agotado por un registro bloqueado (RLS).",
+      "longDescription": "Tiempo de espera agotado por un registro bloqueado (RLS). Una petición sobre un fichero abierto en modo RLS no consiguió el bloqueo del registro dentro del tiempo máximo de espera.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "Una petición sobre un fichero abierto en modo RLS no consiguió el bloqueo del registro dentro del tiempo máximo de espera.",
+      "examples": "CICS condition AFCV",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Reintentar la transacción. Si se repite, identificar quién retiene el bloqueo con los mensajes DFHFC0164 y DFHFC0165 o DFHFC0175.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0206",
+      "code": "AICA",
+      "shortDescription": "Tarea en bucle: se superó el tiempo máximo sin ceder el control.",
+      "longDescription": "Tarea en bucle: se superó el tiempo máximo sin ceder el control. La tarea se ejecutó más tiempo del permitido por el parámetro ICVR sin devolver el control a CICS. Normalmente indica un bucle en el programa.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "La tarea se ejecutó más tiempo del permitido por el parámetro ICVR sin devolver el control a CICS. Normalmente indica un bucle en el programa.",
+      "examples": "CICS condition AICA",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Revisar en el dump la zona del programa que se repetía, comprobar las condiciones de salida de los bucles y no aumentar ICVR sin haber descartado un bucle infinito.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0207",
+      "code": "AKC3",
+      "shortDescription": "Tarea purgada.",
+      "longDescription": "Tarea purgada. La tarea fue eliminada, normalmente por un operador con CEMT TASK PURGE, o por una petición de purga de CICS.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "La tarea fue eliminada, normalmente por un operador con CEMT TASK PURGE, o por una petición de purga de CICS.",
+      "examples": "CICS condition AKC3",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Averiguar por qué fue necesario purgarla: revisar en el dump qué recurso esperaba la tarea.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0208",
+      "code": "AKCS",
+      "shortDescription": "Tiempo de espera por deadlock agotado (DTIMOUT).",
+      "longDescription": "Tiempo de espera por deadlock agotado (DTIMOUT). La transacción estuvo suspendida o en espera más tiempo que el indicado en DTIMOUT. Puede deberse a falta de memoria, a un ENQUEUE retenido o a otro recurso ocupado.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "La transacción estuvo suspendida o en espera más tiempo que el indicado en DTIMOUT. Puede deberse a falta de memoria, a un ENQUEUE retenido o a otro recurso ocupado.",
+      "examples": "CICS condition AKCS",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Identificar el recurso que esperaba la tarea y quién lo retenía, y revisar el valor DTIMOUT de la transacción.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0209",
+      "code": "AKCT",
+      "shortDescription": "El terminal no respondió a tiempo (RTIMOUT).",
+      "longDescription": "El terminal no respondió a tiempo (RTIMOUT). La transacción esperó la entrada del terminal más tiempo del indicado en RTIMOUT. Es una terminación prevista y no genera dump.",
+      "system": "CICS",
+      "severity": "LOW",
+      "reason": "La transacción esperó la entrada del terminal más tiempo del indicado en RTIMOUT. Es una terminación prevista y no genera dump.",
+      "examples": "CICS condition AKCT",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Normalmente no requiere acción. Si ocurre a menudo, revisar RTIMOUT en el PROFILE o convertir el programa a pseudoconversacional.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0210",
+      "code": "APCT",
+      "shortDescription": "Programa o mapa no disponible.",
+      "longDescription": "Programa o mapa no disponible. No se pudo cargar un programa, un mapset o un partitionset porque no está en las librerías de CICS (DFHRPL), está deshabilitado o no se puede cargar.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "No se pudo cargar un programa, un mapset o un partitionset porque no está en las librerías de CICS (DFHRPL), está deshabilitado o no se puede cargar.",
+      "examples": "CICS condition APCT",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Comprobar que el módulo existe en DFHRPL, que está definido y habilitado (CEMT INQUIRE PROGRAM) y hacer NEWCOPY si se acaba de compilar.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0211",
+      "code": "ASP7",
+      "shortDescription": "Un gestor de recursos rechazó el SYNCPOINT.",
+      "longDescription": "Un gestor de recursos rechazó el SYNCPOINT. Uno de los gestores de recursos implicados respondió «No» a la petición de preparar el commit. Los cambios recuperables de la unidad de trabajo se deshacen y HANDLE ABEND no puede capturar este ABEND.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "Uno de los gestores de recursos implicados respondió «No» a la petición de preparar el commit. Los cambios recuperables de la unidad de trabajo se deshacen y HANDLE ABEND no puede capturar este ABEND.",
+      "examples": "CICS condition ASP7",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Revisar los mensajes DFHAC2218, DFHAC2219, DFHAC2248 o DFHAC2249 para saber qué gestor lo rechazó y consultar sus propios mensajes de error.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0212",
+      "code": "ASRA",
+      "shortDescription": "Error de programa (program check) en la transacción.",
+      "longDescription": "Error de programa (program check) en la transacción. La tarea terminó por una comprobación de programa. Es el equivalente en CICS de los S0Cx de batch (S0C7, S0C4, S0C1...). CICS emite el mensaje DFHAP0001 o DFHSR0001 con el programa y el desplazamiento.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "La tarea terminó por una comprobación de programa. Es el equivalente en CICS de los S0Cx de batch (S0C7, S0C4, S0C1...). CICS emite el mensaje DFHAP0001 o DFHSR0001 con el programa y el desplazamiento.",
+      "examples": "CICS condition ASRA",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Buscar el mensaje DFHAP0001 o DFHSR0001 en el log de CICS, localizar la instrucción con el desplazamiento y el listado de compilación, y revisar campos numéricos sin inicializar, índices de tabla y direcciones.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0213",
+      "code": "ASRB",
+      "shortDescription": "ABEND del sistema operativo durante la transacción.",
+      "longDescription": "ABEND del sistema operativo durante la transacción. Se produjo un ABEND del sistema operativo y CICS pudo terminar solo la transacción en curso. CICS emite el mensaje DFHAP0001 o DFHSR0001 con el código original.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "Se produjo un ABEND del sistema operativo y CICS pudo terminar solo la transacción en curso. CICS emite el mensaje DFHAP0001 o DFHSR0001 con el código original.",
+      "examples": "CICS condition ASRB",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Consultar en el mensaje DFHAP0001 o DFHSR0001 el código de ABEND original y corregir la causa que indique ese código.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0214",
+      "code": "ASRD",
+      "shortDescription": "Uso no válido de macros o áreas internas de CICS.",
+      "longDescription": "Uso no válido de macros o áreas internas de CICS. El programa usa macros de ensamblador que CICS ya no admite, intenta acceder a la CSA o la TCA, está definido con un lenguaje incorrecto o se enlazó sin el stub de la interfaz EXEC.",
+      "system": "CICS",
+      "severity": "HIGH",
+      "reason": "El programa usa macros de ensamblador que CICS ya no admite, intenta acceder a la CSA o la TCA, está definido con un lenguaje incorrecto o se enlazó sin el stub de la interfaz EXEC.",
+      "examples": "CICS condition ASRD",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Revisar los mensajes DFHSR0618 y DFHAP0001 o DFHSR0001, comprobar la definición del programa y su link-edit, y sustituir las macros antiguas por comandos EXEC CICS.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0215",
+      "code": "ATCH",
+      "shortDescription": "Tarea purgada antes de terminar una petición interna.",
+      "longDescription": "Tarea purgada antes de terminar una petición interna. La tarea se eliminó antes de completar una llamada a un dominio de CICS: por CEMT, por superar DTIMOUT o por una petición de purga de CICS.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "La tarea se eliminó antes de completar una llamada a un dominio de CICS: por CEMT, por superar DTIMOUT o por una petición de purga de CICS.",
+      "examples": "CICS condition ATCH",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Determinar si la purgó un operador o el DTIMOUT, y comprobar si había falta de memoria en la región.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0216",
+      "code": "ATNI",
+      "shortDescription": "Error de comunicación con el terminal.",
+      "longDescription": "Error de comunicación con el terminal. El programa de errores de nodo o de terminal decidió terminar la tarea. Suele ocurrir por un fallo del dispositivo o de la red, o porque el terminal rechaza los datos enviados.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "El programa de errores de nodo o de terminal decidió terminar la tarea. Suele ocurrir por un fallo del dispositivo o de la red, o porque el terminal rechaza los datos enviados.",
+      "examples": "CICS condition ATNI",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Revisar los mensajes del destino CSMT y comprobar el terminal, la red y el flujo de datos enviado por el programa.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-CICS-0217",
+      "code": "AZI6",
+      "shortDescription": "La transacción conectada en otro CICS terminó de forma anormal.",
+      "longDescription": "La transacción conectada en otro CICS terminó de forma anormal. La transacción estaba conectada por un enlace IRC (MRO) con otra transacción de otra región CICS, y esa otra terminó con un ABEND.",
+      "system": "CICS",
+      "severity": "MEDIUM",
+      "reason": "La transacción estaba conectada por un enlace IRC (MRO) con otra transacción de otra región CICS, y esa otra terminó con un ABEND.",
+      "examples": "CICS condition AZI6",
+      "operation": "Revisar el estado de la transacción, el programa y los recursos CICS asociados.",
+      "recomendation": "Localizar y corregir el ABEND original en la región CICS remota.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0105",
+      "code": "04",
+      "shortDescription": "FILE STATUS 04: la longitud del registro no coincide con la definida.",
+      "longDescription": "FILE STATUS 04: la longitud del registro no coincide con la definida. READ terminó, pero el registro leído es más corto o más largo que lo descrito en la FD.",
+      "system": "VSAM",
+      "severity": "LOW",
+      "reason": "READ terminó, pero el registro leído es más corto o más largo que lo descrito en la FD.",
+      "examples": "FILE STATUS 04",
+      "operation": "FILE STATUS",
+      "recomendation": "Comparar la longitud del registro en la FD con el LRECL real del fichero.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0106",
+      "code": "05",
+      "shortDescription": "FILE STATUS 05: fichero opcional no disponible en el OPEN.",
+      "longDescription": "FILE STATUS 05: fichero opcional no disponible en el OPEN. OPEN terminó correctamente, pero el fichero OPTIONAL no existía. Si se abrió como I-O o EXTEND, se ha creado.",
+      "system": "VSAM",
+      "severity": "LOW",
+      "reason": "OPEN terminó correctamente, pero el fichero OPTIONAL no existía. Si se abrió como I-O o EXTEND, se ha creado.",
+      "examples": "FILE STATUS 05",
+      "operation": "FILE STATUS",
+      "recomendation": "Comprobar si es normal que el fichero no exista; si no lo es, revisar la DD y el paso que lo crea.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0107",
+      "code": "07",
+      "shortDescription": "FILE STATUS 07: opción de cinta usada en un fichero que no es de cinta.",
+      "longDescription": "FILE STATUS 07: opción de cinta usada en un fichero que no es de cinta. Se usó NO REWIND, REEL/UNIT o FOR REMOVAL en un OPEN o CLOSE de un fichero que no está en cinta. La operación terminó correctamente.",
+      "system": "VSAM",
+      "severity": "LOW",
+      "reason": "Se usó NO REWIND, REEL/UNIT o FOR REMOVAL en un OPEN o CLOSE de un fichero que no está en cinta. La operación terminó correctamente.",
+      "examples": "FILE STATUS 07",
+      "operation": "FILE STATUS",
+      "recomendation": "Quitar la opción de cinta de la sentencia OPEN o CLOSE si el fichero está en disco.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0108",
+      "code": "14",
+      "shortDescription": "FILE STATUS 14: número de registro relativo demasiado grande.",
+      "longDescription": "FILE STATUS 14: número de registro relativo demasiado grande. En la lectura secuencial de un fichero relativo, el número de registro no cabe en el campo RELATIVE KEY.",
+      "system": "VSAM",
+      "severity": "MEDIUM",
+      "reason": "En la lectura secuencial de un fichero relativo, el número de registro no cabe en el campo RELATIVE KEY.",
+      "examples": "FILE STATUS 14",
+      "operation": "FILE STATUS",
+      "recomendation": "Ampliar la PICTURE del campo RELATIVE KEY.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0109",
+      "code": "24",
+      "shortDescription": "FILE STATUS 24: escritura fuera de los límites del fichero.",
+      "longDescription": "FILE STATUS 24: escritura fuera de los límites del fichero. Se intentó grabar más allá del límite de un fichero indexado o relativo, normalmente por falta de espacio, o el número de registro relativo no cabe en su clave.",
+      "system": "VSAM",
+      "severity": "HIGH",
+      "reason": "Se intentó grabar más allá del límite de un fichero indexado o relativo, normalmente por falta de espacio, o el número de registro relativo no cabe en su clave.",
+      "examples": "FILE STATUS 24",
+      "operation": "FILE STATUS",
+      "recomendation": "Ampliar el espacio del cluster o reorganizarlo, y comprobar el tamaño del campo RELATIVE KEY.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0110",
+      "code": "35",
+      "shortDescription": "FILE STATUS 35: el fichero no existe al hacer OPEN.",
+      "longDescription": "FILE STATUS 35: el fichero no existe al hacer OPEN. Se abrió como INPUT, I-O o EXTEND un fichero no opcional que no está disponible.",
+      "system": "VSAM",
+      "severity": "HIGH",
+      "reason": "Se abrió como INPUT, I-O o EXTEND un fichero no opcional que no está disponible.",
+      "examples": "FILE STATUS 35",
+      "operation": "FILE STATUS",
+      "recomendation": "Comprobar que la DD existe, que su nombre coincide con el ASSIGN del programa y que el dataset está catalogado. En VSAM, revisar también si está vacío.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0111",
+      "code": "37",
+      "shortDescription": "FILE STATUS 37: el fichero no admite el modo de apertura.",
+      "longDescription": "FILE STATUS 37: el fichero no admite el modo de apertura. El modo de OPEN (INPUT, OUTPUT, I-O o EXTEND) no es compatible con el tipo de fichero o dispositivo.",
+      "system": "VSAM",
+      "severity": "HIGH",
+      "reason": "El modo de OPEN (INPUT, OUTPUT, I-O o EXTEND) no es compatible con el tipo de fichero o dispositivo.",
+      "examples": "FILE STATUS 37",
+      "operation": "FILE STATUS",
+      "recomendation": "Revisar el modo de apertura y el tipo de dataset asignado en la DD.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0112",
+      "code": "38",
+      "shortDescription": "FILE STATUS 38: el fichero se cerró antes con LOCK.",
+      "longDescription": "FILE STATUS 38: el fichero se cerró antes con LOCK. Se intentó abrir un fichero que el programa había cerrado con CLOSE WITH LOCK.",
+      "system": "VSAM",
+      "severity": "MEDIUM",
+      "reason": "Se intentó abrir un fichero que el programa había cerrado con CLOSE WITH LOCK.",
+      "examples": "FILE STATUS 38",
+      "operation": "FILE STATUS",
+      "recomendation": "Quitar WITH LOCK del CLOSE si el fichero debe volver a abrirse en la misma ejecución.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0113",
+      "code": "39",
+      "shortDescription": "FILE STATUS 39: los atributos del fichero no coinciden con los del programa.",
+      "longDescription": "FILE STATUS 39: los atributos del fichero no coinciden con los del programa. OPEN falló por un conflicto entre el fichero real y el programa: organización, claves, longitud máxima de registro, formato fijo o variable, o factor de bloqueo.",
+      "system": "VSAM",
+      "severity": "HIGH",
+      "reason": "OPEN falló por un conflicto entre el fichero real y el programa: organización, claves, longitud máxima de registro, formato fijo o variable, o factor de bloqueo.",
+      "examples": "FILE STATUS 39",
+      "operation": "FILE STATUS",
+      "recomendation": "Comparar la FD y la SELECT con el dataset: LRECL y RECFM en secuenciales; posición y longitud de la clave y RECORDSIZE en VSAM (LISTCAT).",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0114",
+      "code": "41",
+      "shortDescription": "FILE STATUS 41: OPEN de un fichero que ya está abierto.",
+      "longDescription": "FILE STATUS 41: OPEN de un fichero que ya está abierto. El programa ejecutó OPEN sobre un fichero que ya había abierto.",
+      "system": "VSAM",
+      "severity": "MEDIUM",
+      "reason": "El programa ejecutó OPEN sobre un fichero que ya había abierto.",
+      "examples": "FILE STATUS 41",
+      "operation": "FILE STATUS",
+      "recomendation": "Revisar la lógica para que cada fichero se abra una sola vez o se cierre antes de reabrirlo.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0115",
+      "code": "42",
+      "shortDescription": "FILE STATUS 42: CLOSE de un fichero que no está abierto.",
+      "longDescription": "FILE STATUS 42: CLOSE de un fichero que no está abierto. El programa ejecutó CLOSE sobre un fichero que no estaba abierto, a veces porque el OPEN había fallado.",
+      "system": "VSAM",
+      "severity": "MEDIUM",
+      "reason": "El programa ejecutó CLOSE sobre un fichero que no estaba abierto, a veces porque el OPEN había fallado.",
+      "examples": "FILE STATUS 42",
+      "operation": "FILE STATUS",
+      "recomendation": "Comprobar el FILE STATUS del OPEN y cerrar solo los ficheros abiertos.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0116",
+      "code": "43",
+      "shortDescription": "FILE STATUS 43: REWRITE o DELETE sin una lectura previa correcta.",
+      "longDescription": "FILE STATUS 43: REWRITE o DELETE sin una lectura previa correcta. En acceso secuencial, la última operación antes del REWRITE o DELETE no fue un READ correcto.",
+      "system": "VSAM",
+      "severity": "MEDIUM",
+      "reason": "En acceso secuencial, la última operación antes del REWRITE o DELETE no fue un READ correcto.",
+      "examples": "FILE STATUS 43",
+      "operation": "FILE STATUS",
+      "recomendation": "Leer el registro justo antes de actualizarlo o borrarlo y comprobar el FILE STATUS de ese READ.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0117",
+      "code": "44",
+      "shortDescription": "FILE STATUS 44: longitud de registro no válida al grabar.",
+      "longDescription": "FILE STATUS 44: longitud de registro no válida al grabar. Se intentó regrabar un registro con distinto tamaño que el original, o grabar uno fuera de los límites de RECORD IS VARYING.",
+      "system": "VSAM",
+      "severity": "HIGH",
+      "reason": "Se intentó regrabar un registro con distinto tamaño que el original, o grabar uno fuera de los límites de RECORD IS VARYING.",
+      "examples": "FILE STATUS 44",
+      "operation": "FILE STATUS",
+      "recomendation": "Comprobar la longitud del registro y el campo DEPENDING ON antes de grabar.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0118",
+      "code": "46",
+      "shortDescription": "FILE STATUS 46: lectura después del final o tras un READ fallido.",
+      "longDescription": "FILE STATUS 46: lectura después del final o tras un READ fallido. Se ejecutó un READ secuencial sin un registro siguiente válido: el READ anterior falló o ya había llegado al final del fichero.",
+      "system": "VSAM",
+      "severity": "MEDIUM",
+      "reason": "Se ejecutó un READ secuencial sin un registro siguiente válido: el READ anterior falló o ya había llegado al final del fichero.",
+      "examples": "FILE STATUS 46",
+      "operation": "FILE STATUS",
+      "recomendation": "Detener el bucle de lectura al recibir el 10 (AT END) y no seguir leyendo después de un error.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0119",
+      "code": "47",
+      "shortDescription": "FILE STATUS 47: READ en un fichero no abierto para lectura.",
+      "longDescription": "FILE STATUS 47: READ en un fichero no abierto para lectura. Se ejecutó READ sobre un fichero que no está abierto como INPUT o I-O.",
+      "system": "VSAM",
+      "severity": "MEDIUM",
+      "reason": "Se ejecutó READ sobre un fichero que no está abierto como INPUT o I-O.",
+      "examples": "FILE STATUS 47",
+      "operation": "FILE STATUS",
+      "recomendation": "Comprobar que el OPEN terminó bien y que el modo es INPUT o I-O.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0120",
+      "code": "48",
+      "shortDescription": "FILE STATUS 48: WRITE en un fichero no abierto para escritura.",
+      "longDescription": "FILE STATUS 48: WRITE en un fichero no abierto para escritura. Se ejecutó WRITE sobre un fichero que no está abierto como OUTPUT, I-O o EXTEND.",
+      "system": "VSAM",
+      "severity": "MEDIUM",
+      "reason": "Se ejecutó WRITE sobre un fichero que no está abierto como OUTPUT, I-O o EXTEND.",
+      "examples": "FILE STATUS 48",
+      "operation": "FILE STATUS",
+      "recomendation": "Comprobar que el OPEN terminó bien y que el modo permite grabar.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0121",
+      "code": "49",
+      "shortDescription": "FILE STATUS 49: REWRITE o DELETE en un fichero no abierto como I-O.",
+      "longDescription": "FILE STATUS 49: REWRITE o DELETE en un fichero no abierto como I-O. Se ejecutó REWRITE o DELETE sobre un fichero que no está abierto en modo I-O.",
+      "system": "VSAM",
+      "severity": "MEDIUM",
+      "reason": "Se ejecutó REWRITE o DELETE sobre un fichero que no está abierto en modo I-O.",
+      "examples": "FILE STATUS 49",
+      "operation": "FILE STATUS",
+      "recomendation": "Abrir el fichero con OPEN I-O antes de actualizar o borrar registros.",
+      "deleted": false
+    },
+    {
+      "id": "ERR-VSAM-0122",
+      "code": "96",
+      "shortDescription": "FILE STATUS 96: falta la DD del fichero.",
+      "longDescription": "FILE STATUS 96: falta la DD del fichero. Se intentó un OPEN OUTPUT, o un OPEN I-O o EXTEND de un fichero opcional, sin una DD para el fichero en el JCL. En QSAM ocurre con la opción CBLQDA(OFF).",
+      "system": "VSAM",
+      "severity": "HIGH",
+      "reason": "Se intentó un OPEN OUTPUT, o un OPEN I-O o EXTEND de un fichero opcional, sin una DD para el fichero en el JCL. En QSAM ocurre con la opción CBLQDA(OFF).",
+      "examples": "FILE STATUS 96",
+      "operation": "FILE STATUS",
+      "recomendation": "Añadir la DD al JCL y comprobar que su nombre coincide con el ASSIGN del programa.",
+      "deleted": false
     }
   ]
 }
-
