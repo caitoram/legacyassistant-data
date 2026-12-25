@@ -1,5 +1,5 @@
 {
-  "versionDate": "2026-12-25",
+  "versionDate": "2026-12-26",
   "terms": [
     {
       "id": "COBOL-0001",
@@ -2489,7 +2489,7 @@
       "examples": "CALL ABORT;",
       "notes": "Interrumpe el flujo normal y no garantiza la liberación de recursos.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0002",
@@ -2499,7 +2499,7 @@
       "examples": "IF ARGUMENT(3) = ABSENT THEN CALL HANDLE_MISSING();",
       "notes": "Útil en rutinas con parámetros opcionales para validar presencia.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0003",
@@ -2509,7 +2509,7 @@
       "examples": "DECLARE F FILE ACCESS(SEQUENTIAL);",
       "notes": "Debe ser coherente con el tipo de archivo y las operaciones previstas.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0004",
@@ -2519,7 +2519,7 @@
       "examples": "ACCEPT INPUT_LINE;",
       "notes": "Puede variar según la implementación del sistema.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0005",
@@ -2539,7 +2539,7 @@
       "examples": "PTR = ADDRESS(VAR);",
       "notes": "Debe usarse con cuidado para evitar accesos inválidos.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0007",
@@ -2549,15 +2549,15 @@
       "examples": "DECLARE X FIXED BIN(31) ALIGN;",
       "notes": "La alineación depende del hardware y del compilador.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0008",
       "name": "ALLOCATE",
-      "shortDescription": "Reserva almacenamiento dinámico en tiempo de ejecución.",
-      "longDescription": "ALLOCATE crea espacio dinámico para variables o estructuras durante la ejecución. Es esencial para gestionar memoria flexible y estructuras de tamaño variable.",
-      "examples": "ALLOCATE BUFFER;",
-      "notes": "Debe complementarse con DEALLOCATE para evitar fugas de memoria.",
+      "shortDescription": "Reserva almacenamiento en ejecución.",
+      "longDescription": "ALLOCATE reserva memoria para una variable BASED o CONTROLLED mientras el programa se ejecuta. Con SET se guarda la dirección en un puntero.",
+      "examples": "ALLOCATE BUFFER SET(P);\nFREE BUFFER;",
+      "notes": "La memoria se libera con la sentencia FREE.",
       "category": "PL/I",
       "deleted": false
     },
@@ -2569,15 +2569,15 @@
       "examples": "IF (A > 0) AND (B > 0) THEN CALL PROCESS();",
       "notes": "Evalúa ambos operandos salvo optimizaciones del compilador.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0010",
       "name": "ANY",
-      "shortDescription": "Tipo o cláusula que acepta cualquier tipo.",
-      "longDescription": "ANY permite declarar parámetros o elementos que pueden recibir valores de cualquier tipo compatible. Facilita la creación de rutinas genéricas.",
-      "examples": "DECLARE P ANY;",
-      "notes": "Debe usarse con validaciones para evitar errores de tipo.",
+      "shortDescription": "Función que comprueba los bits de un array.",
+      "longDescription": "ANY recorre un array y devuelve una cadena de bits con un 1 en cada posición donde algún elemento tiene un 1. Con una comparación indica si algún elemento la cumple.",
+      "examples": "IF ANY(TABLA = 0) THEN PUT SKIP LIST('HAY CEROS');",
+      "notes": "La función ALL comprueba que la cumplan todos.",
       "category": "PL/I",
       "deleted": false
     },
@@ -2589,7 +2589,7 @@
       "examples": "PUT FILE(F) APPEND;",
       "notes": "El modo de acceso del archivo debe permitir escritura secuencial.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-00112",
@@ -2599,7 +2599,7 @@
       "examples": "IF ARGUMENT(2) = ABSENT THEN CALL HANDLE();",
       "notes": "Útil en procedimientos genéricos con número variable de parámetros.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0013",
@@ -2609,7 +2609,7 @@
       "examples": "DECLARE A(10) FIXED BIN;",
       "notes": "Los límites del array pueden ser estáticos o dinámicos según la declaración.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0014",
@@ -2619,15 +2619,15 @@
       "examples": "DECLARE B AS A;",
       "notes": "Facilita reutilizar definiciones sin duplicar estructuras.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0015",
       "name": "ASSERT",
-      "shortDescription": "Comprueba una condición en tiempo de ejecución.",
-      "longDescription": "ASSERT verifica que una condición sea verdadera durante la ejecución. Si falla, puede activar mecanismos de diagnóstico o detener el programa según la configuración.",
-      "examples": "ASSERT(X > 0);",
-      "notes": "Útil para depuración y validación de invariantes.",
+      "shortDescription": "Comprueba una condición en ejecución.",
+      "longDescription": "La sentencia ASSERT verifica que una expresión sea verdadera (TRUE) o falsa (FALSE), o compara dos valores (COMPARE). Si no se cumple, se activa la condición ASSERTION.",
+      "examples": "ASSERT TRUE(N > 0) TEXT('N DEBE SER POSITIVO');",
+      "notes": "TEXT añade un mensaje que explica el fallo.",
       "category": "PL/I",
       "deleted": false
     },
@@ -2639,7 +2639,7 @@
       "examples": "ASSIGN FILE(F) TO 'DATA.DAT';",
       "notes": "Debe ejecutarse antes de abrir el archivo para que surta efecto.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0017",
@@ -2659,15 +2659,15 @@
       "examples": "ANGLE = ATAN2(Y, X);",
       "notes": "Evita ambigüedades de signo presentes en ATAN.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0019",
       "name": "AUTO",
       "shortDescription": "Almacenamiento automático.",
-      "longDescription": "AUTO indica que una variable se crea al entrar en un bloque y se destruye al salir. Es el modo de almacenamiento típico para variables locales.",
-      "examples": "DECLARE X AUTO;",
-      "notes": "Su vida depende estrictamente del bloque donde se declara.",
+      "longDescription": "AUTO es la abreviatura de AUTOMATIC. La variable se crea al entrar en el bloque y se libera al salir. Es el almacenamiento por defecto de las variables internas.",
+      "examples": "DECLARE X FIXED BIN(31) AUTO;",
+      "notes": "Para conservar el valor entre llamadas se usa STATIC.",
       "category": "PL/I",
       "deleted": false
     },
@@ -2679,7 +2679,7 @@
       "examples": "DECLARE BUF CONTROLLED AUTO_DEALLOCATE;",
       "notes": "Evita fugas de memoria en rutinas con asignaciones repetidas.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0021",
@@ -2719,7 +2719,7 @@
       "examples": "BLOCK: DO; ... END BLOCK;",
       "notes": "Permite declarar variables locales al bloque.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0025",
@@ -2729,7 +2729,7 @@
       "examples": "DECLARE FLAG BOOLEAN;",
       "notes": "Su representación interna depende del compilador.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0026",
@@ -2769,7 +2769,7 @@
       "examples": "SELECT (X); WHEN(1) CALL A; WHEN(2) CALL B; END;",
       "notes": "Debe incluir una rama para valores no previstos si se requiere robustez.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0030",
@@ -2779,7 +2779,7 @@
       "examples": "N = CEILING(X);",
       "notes": "El resultado siempre es un entero.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0031",
@@ -2799,7 +2799,7 @@
       "examples": "CHECK DATA_VALID;",
       "notes": "Su efecto depende de las opciones de compilación y del entorno.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0033",
@@ -2809,7 +2809,7 @@
       "examples": "DECLARE OBJ CLASS;",
       "notes": "Su disponibilidad depende de la implementación del compilador PL/I.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0034",
@@ -2819,7 +2819,7 @@
       "examples": "CLEAR BUFFER;",
       "notes": "Evita residuos de datos en estructuras reutilizadas.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0035",
@@ -2834,10 +2834,10 @@
     {
       "id": "PL/I-0036",
       "name": "COBOL",
-      "shortDescription": "Identificador/contexto de interoperabilidad con COBOL.",
-      "longDescription": "COBOL se utiliza para declarar compatibilidad o interacción con módulos escritos en COBOL. Facilita el intercambio de datos y llamadas entre lenguajes.",
-      "examples": "DECLARE FIELD CHAR(10) COBOL;",
-      "notes": "Requiere respetar formatos y convenciones del entorno COBOL.",
+      "shortDescription": "Opción para llamar a programas COBOL.",
+      "longDescription": "COBOL se indica en OPTIONS al declarar una ENTRY o un PROCEDURE. Señala que la rutina llamada, o la que llama, está escrita en COBOL.",
+      "examples": "DECLARE PGMCOB ENTRY OPTIONS(COBOL);",
+      "notes": "Los datos que se pasan deben tener formatos equivalentes en ambos lenguajes.",
       "category": "PL/I",
       "deleted": false
     },
@@ -2849,7 +2849,7 @@
       "examples": "COLLECT ITEM INTO LIST;",
       "notes": "Su comportamiento depende del tipo de colección utilizada.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0038",
@@ -2859,7 +2859,7 @@
       "examples": "COMPILE OPTIONS(DEBUG);",
       "notes": "Las opciones disponibles dependen del compilador PL/I utilizado.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0039",
@@ -2869,7 +2869,7 @@
       "examples": "COMPUTE TOTAL = A + B;",
       "notes": "Puede combinar operaciones aritméticas y funciones matemáticas.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0040",
@@ -2879,15 +2879,15 @@
       "examples": "CONCURRENT TASK RUN;",
       "notes": "Su soporte depende del sistema operativo y del compilador.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0041",
       "name": "CONDITION",
-      "shortDescription": "Declara o maneja condiciones del programa.",
-      "longDescription": "CONDITION define estados o eventos que pueden ocurrir durante la ejecución, como errores o situaciones excepcionales. Permite asociar manejadores para controlar el flujo ante dichas condiciones.",
-      "examples": "DECLARE OVERFLOW CONDITION;",
-      "notes": "Las condiciones pueden activarse automáticamente o mediante SIGNAL.",
+      "shortDescription": "Condición definida por el programador.",
+      "longDescription": "CONDITION declara el nombre de una condición propia. Se activa solo con SIGNAL y se trata con ON CONDITION(nombre).",
+      "examples": "DECLARE SIN_DATOS CONDITION;\nON CONDITION(SIN_DATOS) CALL AVISAR;\nSIGNAL CONDITION(SIN_DATOS);",
+      "notes": "Las condiciones del lenguaje, como ERROR o ENDFILE, no hay que declararlas.",
       "category": "PL/I",
       "deleted": false
     },
@@ -2899,7 +2899,7 @@
       "examples": "IF CONFIRM('¿Continuar?') THEN CALL NEXT_STEP;",
       "notes": "Puede integrarse con interfaces interactivas o diálogos de usuario.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0043",
@@ -2909,7 +2909,7 @@
       "examples": "DECLARE B CONFORM(A);",
       "notes": "Útil en módulos que comparten estructuras complejas.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0044",
@@ -2919,7 +2919,7 @@
       "examples": "CALL OBJ.CONSTRUCTOR();",
       "notes": "Disponible en implementaciones PL/I con soporte orientado a objetos.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0045",
@@ -2929,45 +2929,45 @@
       "examples": "IF X < 0 THEN CONTINUE;",
       "notes": "Debe utilizarse dentro de estructuras DO o LOOP.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0046",
       "name": "CONTROLLED",
-      "shortDescription": "Atributo para control explícito del almacenamiento.",
-      "longDescription": "CONTROLLED indica que la variable requiere asignación y liberación explícita mediante ALLOCATE y DEALLOCATE. Permite gestionar memoria dinámica con precisión.",
-      "examples": "DECLARE BUF CONTROLLED;",
-      "notes": "Ideal para estructuras cuyo tamaño varía en tiempo de ejecución.",
+      "shortDescription": "Almacenamiento controlado por el programa.",
+      "longDescription": "CONTROLLED indica que la variable se reserva con ALLOCATE y se libera con FREE. Si se reserva varias veces sin liberar, se forma una pila y solo se ve la última.",
+      "examples": "DECLARE BUF CHAR(100) CONTROLLED;\nALLOCATE BUF;\nFREE BUF;",
+      "notes": "La función ALLOCATION indica cuántas reservas hay.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0047",
       "name": "CONVERSION",
-      "shortDescription": "Indica conversión de tipos o formatos.",
-      "longDescription": "CONVERSION especifica reglas para transformar datos entre tipos distintos, como numéricos, caracteres o estructuras. Garantiza coherencia en operaciones mixtas.",
-      "examples": "X = CONVERSION(Y);",
-      "notes": "Debe respetar las reglas del compilador para evitar pérdidas de precisión.",
+      "shortDescription": "Condición por error al convertir datos.",
+      "longDescription": "CONVERSION se activa cuando un carácter no se puede convertir al tipo pedido, por ejemplo una letra en un campo numérico. Se trata con una unidad ON.",
+      "examples": "ON CONVERSION BEGIN;\n  PUT SKIP LIST('DATO NO NUMERICO:', ONSOURCE());\nEND;",
+      "notes": "ONSOURCE y ONCHAR muestran el dato que falló.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0048",
       "name": "COPY",
-      "shortDescription": "Inserta el contenido de otro archivo fuente.",
-      "longDescription": "COPY permite incluir código desde archivos externos, facilitando la reutilización de definiciones, constantes y estructuras comunes entre módulos.",
-      "examples": "COPY 'COMMON.DECL';",
-      "notes": "Se procesa en tiempo de compilación como inclusión textual.",
+      "shortDescription": "Función que repite una cadena.",
+      "longDescription": "COPY(x, n) devuelve la cadena x repetida n veces. También existe la opción COPY de GET, que escribe en un fichero los datos leídos.",
+      "examples": "LINEA = COPY('-', 80);",
+      "notes": "Para insertar código fuente se usa %INCLUDE, no COPY.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0049",
       "name": "COUNT",
-      "shortDescription": "Cuenta elementos o registros.",
-      "longDescription": "COUNT devuelve el número de elementos procesados o presentes en una colección. Se utiliza en operaciones de iteración y análisis de datos.",
-      "examples": "N = COUNT(LIST);",
-      "notes": "El resultado depende del tipo de estructura utilizada.",
+      "shortDescription": "Datos transmitidos en la última E/S.",
+      "longDescription": "COUNT(fichero) devuelve cuántos datos se han transmitido en el último GET o PUT de ese fichero.",
+      "examples": "GET FILE(ENTRADA) LIST(A, B, C);\nN = COUNT(ENTRADA);",
+      "notes": "El fichero debe estar abierto y ser STREAM.",
       "category": "PL/I",
       "deleted": false
     },
@@ -2979,7 +2979,7 @@
       "examples": "CALL CREATE(OBJ);",
       "notes": "Puede requerir asignación de memoria adicional según el tipo creado.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0051",
@@ -2989,7 +2989,7 @@
       "examples": "COMPILE OPTIONS(CROSSREF);",
       "notes": "Produce listados adicionales durante la compilación.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0052",
@@ -2999,25 +2999,25 @@
       "examples": "IF CURRENT = TARGET THEN CALL MATCH();",
       "notes": "Su significado depende del tipo de iterador utilizado.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0053",
       "name": "DATA",
-      "shortDescription": "Sección o declaración de datos.",
-      "longDescription": "DATA marca áreas de almacenamiento que contienen valores, estructuras o constantes utilizadas por el programa. Organiza la información en secciones claras.",
-      "examples": "DATA: DECLARE X FIXED BIN;",
-      "notes": "Puede combinarse con otras secciones como STATIC o LOCAL.",
+      "shortDescription": "E/S con el nombre de cada variable.",
+      "longDescription": "DATA se usa en GET y PUT para transmitir los datos como nombre=valor. PUT DATA es muy práctico para depurar, porque muestra cada variable con su nombre.",
+      "examples": "PUT SKIP DATA(A, B);",
+      "notes": "Una coma separa los nombres y el punto y coma cierra la salida.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0054",
       "name": "DATE",
-      "shortDescription": "Tipo o función relacionada con fecha.",
-      "longDescription": "DATE permite declarar valores de fecha o invocar funciones que devuelven información temporal, como día, mes o año.",
-      "examples": "TODAY = DATE();",
-      "notes": "El formato de salida depende del entorno de ejecución.",
+      "shortDescription": "Función que devuelve la fecha actual.",
+      "longDescription": "DATE() devuelve la fecha del sistema en seis caracteres, con formato AAMMDD.",
+      "examples": "HOY = DATE();",
+      "notes": "Para el año con cuatro cifras se usa DATETIME.",
       "category": "PL/I",
       "deleted": false
     },
@@ -3029,7 +3029,7 @@
       "examples": "D = DAY(DATE());",
       "notes": "Puede combinarse con MONTH y YEAR para análisis completos.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0056",
@@ -3039,7 +3039,7 @@
       "examples": "DEALLOCATE BUFFER;",
       "notes": "Debe corresponderse con asignaciones previas CONTROLLED o BASED.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0057",
@@ -3054,10 +3054,10 @@
     {
       "id": "PL/I-0058",
       "name": "DEFAULT",
-      "shortDescription": "Valor por defecto cuando no se proporciona otro.",
-      "longDescription": "DEFAULT establece valores iniciales para parámetros o variables cuando no se especifica uno explícito. Facilita la creación de rutinas flexibles.",
-      "examples": "DECLARE MODE DEFAULT('AUTO');",
-      "notes": "Debe ser coherente con el tipo declarado.",
+      "shortDescription": "Atributos por defecto de las variables.",
+      "longDescription": "La sentencia DEFAULT fija qué atributos reciben las variables cuya declaración está incompleta. RANGE indica a qué nombres se aplica.",
+      "examples": "DEFAULT RANGE(I:N) FIXED BINARY(31);",
+      "notes": "No asigna valores iniciales; para eso está INITIAL.",
       "category": "PL/I",
       "deleted": false
     },
@@ -3069,25 +3069,25 @@
       "examples": "DEFER PROCESS UNTIL READY;",
       "notes": "Útil en flujos que requieren sincronización o espera.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0060",
       "name": "DELAY",
-      "shortDescription": "Introduce espera o aplazamiento en ejecución.",
-      "longDescription": "DELAY suspende temporalmente la ejecución del programa durante un intervalo especificado. Se utiliza para sincronización o control de tiempos.",
-      "examples": "CALL DELAY(5);",
-      "notes": "El tiempo de espera depende del sistema operativo.",
+      "shortDescription": "Detiene el programa un tiempo.",
+      "longDescription": "La sentencia DELAY suspende la ejecución durante los milisegundos indicados. El ejemplo espera cinco segundos.",
+      "examples": "DELAY(5000);",
+      "notes": "El máximo es de 23 horas y 59 minutos.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0061",
       "name": "DELETE",
-      "shortDescription": "Elimina un registro, archivo o elemento.",
-      "longDescription": "DELETE suprime elementos de estructuras o archivos, removiendo su contenido de manera permanente. Es fundamental en operaciones de mantenimiento de datos.",
-      "examples": "DELETE FILE(F);",
-      "notes": "Debe verificarse que el recurso no esté en uso antes de eliminarlo.",
+      "shortDescription": "Borra un registro de un fichero.",
+      "longDescription": "DELETE elimina un registro de un fichero abierto con UPDATE. Con KEY se indica cuál; sin KEY se borra el último registro leído.",
+      "examples": "DELETE FILE(CLIENTES) KEY(COD_CLIENTE);",
+      "notes": "No borra el fichero completo.",
       "category": "PL/I",
       "deleted": false
     },
@@ -3099,15 +3099,15 @@
       "examples": "CALL LOAD_MODULE DEMAND;",
       "notes": "Reduce carga inicial en programas grandes.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0063",
       "name": "DEFINE",
-      "shortDescription": "Define símbolos o macros.",
-      "longDescription": "DEFINE crea macros o símbolos que se expanden durante la compilación. Facilita la parametrización y reutilización de fragmentos de código.",
-      "examples": "DEFINE MAX_SIZE = 100;",
-      "notes": "Las macros se expanden de forma textual antes de compilar.",
+      "shortDescription": "Define tipos de datos propios.",
+      "longDescription": "DEFINE crea tipos nuevos: ALIAS da nombre a unos atributos, STRUCTURE define una estructura y ORDINAL una lista de valores.",
+      "examples": "DEFINE ALIAS NOMBRE CHAR(30) VARYING;\nDECLARE CLIENTE TYPE NOMBRE;",
+      "notes": "Las variables se declaran después con TYPE.",
       "category": "PL/I",
       "deleted": false
     },
@@ -3119,7 +3119,7 @@
       "examples": "CALL INIT DELAYED;",
       "notes": "Su uso depende del flujo de control del programa.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0065",
@@ -3129,7 +3129,7 @@
       "examples": "COMPILE OPTIONS(DEBUG);",
       "notes": "Puede afectar el rendimiento debido a verificaciones adicionales.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0066",
@@ -3149,15 +3149,15 @@
       "examples": "DECLARE BUF DECLAREDYNAMIC;",
       "notes": "Debe gestionarse cuidadosamente para evitar fugas de memoria.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0071",
       "name": "DO",
-      "shortDescription": "Inicia un bloque de código o bucle.",
-      "longDescription": "DO establece el comienzo de un bloque estructurado o de un ciclo iterativo. Permite ejecutar un conjunto de instrucciones repetidamente o agruparlas bajo un control de flujo definido.",
-      "examples": "DO I = 1 TO 10; PUT I; END;",
-      "notes": "Debe finalizarse con END para delimitar correctamente el bloque.",
+      "shortDescription": "Agrupa sentencias o forma un bucle.",
+      "longDescription": "DO abre un grupo de sentencias que termina con END. Puede ejecutarse una vez o repetirse con un contador, WHILE o UNTIL.",
+      "examples": "DO I = 1 TO 10;\n  PUT SKIP LIST(I);\nEND;",
+      "notes": "Un grupo DO no crea un ámbito nuevo de variables; un bloque BEGIN sí.",
       "category": "PL/I",
       "deleted": false
     },
@@ -3179,7 +3179,7 @@
       "examples": "DECLARE X DOUBLE;",
       "notes": "Su precisión depende de la implementación del compilador.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0074",
@@ -3189,15 +3189,15 @@
       "examples": "DROP TEMP_BUFFER;",
       "notes": "No libera memoria dinámica; debe combinarse con DEALLOCATE si aplica.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0075",
       "name": "ELSE",
-      "shortDescription": "Rama alternativa dentro de IF.",
-      "longDescription": "ELSE define la acción a ejecutar cuando la condición del IF no se cumple. Permite manejar decisiones binarias de forma clara.",
-      "examples": "IF X > 0 THEN PUT('OK'); ELSE PUT('NEG');",
-      "notes": "Debe acompañar a una estructura IF correctamente formada.",
+      "shortDescription": "Rama alternativa de un IF.",
+      "longDescription": "ELSE indica qué se ejecuta cuando la condición del IF no se cumple.",
+      "examples": "IF X > 0 THEN PUT SKIP LIST('POSITIVO');\nELSE PUT SKIP LIST('NEGATIVO O CERO');",
+      "notes": "Para varias alternativas suele ser más claro SELECT.",
       "category": "PL/I",
       "deleted": false
     },
@@ -3209,7 +3209,7 @@
       "examples": "IF X=1 THEN A; ELSEIF X=2 THEN B;",
       "notes": "Debe colocarse entre IF y ELSE.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0077",
@@ -3229,25 +3229,25 @@
       "examples": "EMBED SQL BEGIN DECLARE ... END;",
       "notes": "Su uso depende del soporte del compilador para lenguajes embebidos.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0079",
       "name": "ENTRY",
-      "shortDescription": "Punto de entrada alternativo en un procedimiento.",
-      "longDescription": "ENTRY define rutas adicionales de entrada a un procedimiento, permitiendo invocarlo con diferentes conjuntos de parámetros o comportamientos.",
-      "examples": "ENTRY ALT_START;",
-      "notes": "Cada ENTRY debe estar asociado al mismo procedimiento base.",
+      "shortDescription": "Describe un punto de entrada.",
+      "longDescription": "Como atributo, ENTRY declara un procedimiento externo y los parámetros que espera. Como sentencia, define un punto de entrada adicional dentro de un procedimiento.",
+      "examples": "DECLARE SUBPROG ENTRY(CHAR(10), FIXED DEC(5));",
+      "notes": "Declarar los parámetros permite que el compilador los compruebe.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0080",
       "name": "ENVIRONMENT",
-      "shortDescription": "Especifica entorno de ejecución o variables de entorno.",
-      "longDescription": "ENVIRONMENT permite declarar o consultar características del entorno donde se ejecuta el programa, como configuraciones del sistema o parámetros externos.",
-      "examples": "DECLARE SYS ENVIRONMENT;",
-      "notes": "Su disponibilidad depende del sistema operativo.",
+      "shortDescription": "Características del fichero.",
+      "longDescription": "ENVIRONMENT, abreviado ENV, indica en la declaración de un fichero las características propias del dataset, como el formato de registro o si es VSAM.",
+      "examples": "DECLARE CLIENTES FILE RECORD INPUT ENV(VSAM);",
+      "notes": "No tiene relación con las variables de entorno del sistema.",
       "category": "PL/I",
       "deleted": false
     },
@@ -3259,7 +3259,7 @@
       "examples": "DECLARE A FIXED BIN(31), B EQUIV(A);",
       "notes": "Debe usarse con cuidado para evitar efectos colaterales.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0082",
@@ -3279,7 +3279,7 @@
       "examples": "PUT('LINE\\n');",
       "notes": "Su interpretación depende del dispositivo de salida.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0084",
@@ -3289,7 +3289,7 @@
       "examples": "ESTABLISH HANDLER;",
       "notes": "Debe preceder a las operaciones que dependen del contexto establecido.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0085",
@@ -3299,7 +3299,7 @@
       "examples": "X = EVAL(A+B);",
       "notes": "Puede ser útil en macros o expresiones diferidas.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0086",
@@ -3309,7 +3309,7 @@
       "examples": "EXCHANGE A, B;",
       "notes": "En contextos concurrentes puede actuar como operación atómica.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0087",
@@ -3319,7 +3319,7 @@
       "examples": "DECLARE IO_ERROR EXCEPTION;",
       "notes": "Complementa el uso de ON y SIGNAL.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0088",
@@ -3329,7 +3329,7 @@
       "examples": "DECLARE LOCK EXCLUSIVE;",
       "notes": "Debe liberarse explícitamente para evitar bloqueos.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0089",
@@ -3339,35 +3339,35 @@
       "examples": "DECLARE SHARED_DATA EXTERN;",
       "notes": "Debe coincidir con una definición en otro módulo.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0090",
       "name": "EXTERNAL",
-      "shortDescription": "Indica objetos visibles fuera del módulo.",
-      "longDescription": "EXTERNAL permite que variables o rutinas sean accesibles desde otros módulos del programa, facilitando la integración entre componentes.",
-      "examples": "DECLARE CONFIG EXTERNAL;",
-      "notes": "Similar a EXTERN; su uso depende del estilo del código.",
+      "shortDescription": "Nombre compartido entre programas.",
+      "longDescription": "EXTERNAL, abreviado EXT, hace que un nombre sea el mismo en todos los procedimientos externos que lo declaren, de modo que comparten el dato.",
+      "examples": "DECLARE CONTADOR FIXED BIN(31) EXTERNAL;",
+      "notes": "Lo contrario es INTERNAL, que limita el nombre a su bloque.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0091",
       "name": "FETCH",
-      "shortDescription": "Recupera un registro o dato de una estructura o archivo.",
-      "longDescription": "FETCH lee un registro desde un archivo o estructura de datos, posicionando el cursor según el modo de acceso definido.",
-      "examples": "FETCH FILE(F) INTO RECORD;",
-      "notes": "Debe combinarse con OPEN y ACCESS adecuados.",
+      "shortDescription": "Carga un procedimiento en memoria.",
+      "longDescription": "FETCH carga un módulo externo durante la ejecución, si aún no está en memoria. Permite llamadas dinámicas a programas.",
+      "examples": "FETCH SUBPROG;\nCALL SUBPROG(DATOS);\nRELEASE SUBPROG;",
+      "notes": "No lee registros; para eso están READ y GET.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0092",
       "name": "FILE",
-      "shortDescription": "Declara un archivo o dispositivo de E/S.",
-      "longDescription": "FILE define un canal de entrada o salida asociado a un archivo físico o lógico. Permite realizar operaciones de lectura, escritura y control.",
-      "examples": "DECLARE F FILE;",
-      "notes": "Debe abrirse antes de realizar operaciones de E/S.",
+      "shortDescription": "Declara un fichero.",
+      "longDescription": "FILE indica que el nombre representa un fichero. Se completa con atributos como STREAM o RECORD e INPUT, OUTPUT o UPDATE.",
+      "examples": "DECLARE ENTRADA FILE RECORD INPUT;",
+      "notes": "El nombre suele coincidir con la DD del JCL.",
       "category": "PL/I",
       "deleted": false
     },
@@ -3379,15 +3379,15 @@
       "examples": "FINAL: PUT('Done');",
       "notes": "Se ejecuta incluso si el bloque termina por condición.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0094",
       "name": "FIRST",
-      "shortDescription": "Primer elemento en una secuencia o conjunto.",
-      "longDescription": "FIRST devuelve el primer elemento de una colección o indica la posición inicial en operaciones de iteración.",
-      "examples": "X = FIRST(LIST);",
-      "notes": "Su significado depende del tipo de colección.",
+      "shortDescription": "Primer valor de un tipo ordinal.",
+      "longDescription": "FIRST(:tipo:) devuelve el primer valor de un tipo definido con DEFINE ORDINAL. El ejemplo muestra ROJO.",
+      "examples": "DEFINE ORDINAL COLOR (ROJO, VERDE, AZUL);\nPUT LIST(ORDINALNAME(FIRST(:COLOR:)));",
+      "notes": "LAST devuelve el último valor.",
       "category": "PL/I",
       "deleted": false
     },
@@ -3409,7 +3409,7 @@
       "examples": "FOR I = 1 TO 5; PUT I; END;",
       "notes": "Similar a DO con parámetros de iteración.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0097",
@@ -3419,15 +3419,15 @@
       "examples": "FOREACH ITEM IN LIST; PUT ITEM; END;",
       "notes": "Su disponibilidad depende del compilador PL/I.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0098",
       "name": "FORMAT",
-      "shortDescription": "Control de formato para entrada/salida.",
-      "longDescription": "FORMAT especifica cómo deben interpretarse o presentarse los datos en operaciones de E/S, permitiendo definir estructuras de salida detalladas.",
-      "examples": "PUT DATA FORMAT(FMT);",
-      "notes": "Puede combinarse con FORMATTED para mayor control.",
+      "shortDescription": "Lista de formatos reutilizable.",
+      "longDescription": "La sentencia FORMAT define una lista de formatos con etiqueta. GET EDIT y PUT EDIT la usan mediante el elemento R(etiqueta).",
+      "examples": "PUT EDIT(COD, NOMBRE) (R(LIN));\nLIN: FORMAT(SKIP, F(5), X(2), A(30));",
+      "notes": "A es texto, F número y X espacios.",
       "category": "PL/I",
       "deleted": false
     },
@@ -3439,7 +3439,7 @@
       "examples": "PUT DATA FORMATTED;",
       "notes": "Complementa el uso de FORMAT en operaciones complejas.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0100",
@@ -3449,7 +3449,7 @@
       "examples": "IF FOUND THEN CALL PROCESS();",
       "notes": "Debe evaluarse después de operaciones de búsqueda como SEARCH o FETCH.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0101",
@@ -3459,15 +3459,15 @@
       "examples": "FRAGMENT SECTION_A;",
       "notes": "Útil para dividir programas grandes en unidades manejables.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0102",
       "name": "FROM",
-      "shortDescription": "Indica origen en asignaciones o E/S.",
-      "longDescription": "FROM especifica la fuente de datos en operaciones de entrada o asignación, permitiendo controlar el flujo de información entre estructuras.",
-      "examples": "READ FILE(F) FROM BUFFER;",
-      "notes": "Debe ser coherente con el modo de acceso del archivo.",
+      "shortDescription": "Variable desde la que se escribe.",
+      "longDescription": "FROM indica en WRITE y REWRITE la variable que contiene el registro que se va a grabar.",
+      "examples": "WRITE FILE(SALIDA) FROM(REGISTRO);",
+      "notes": "En READ se usa INTO, no FROM.",
       "category": "PL/I",
       "deleted": false
     },
@@ -3479,7 +3479,7 @@
       "examples": "DECLARE SUM FUNCTION RETURNS(FIXED BIN);",
       "notes": "Debe especificar el tipo de retorno para evitar ambigüedades.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0104",
@@ -3489,15 +3489,15 @@
       "examples": "DECLARE X FIXED BIN; /* X contiene GARBAGE */",
       "notes": "Siempre inicializar variables antes de usarlas.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0105",
       "name": "GET",
-      "shortDescription": "Lee datos desde entrada o dispositivo.",
-      "longDescription": "GET realiza operaciones de lectura desde archivos o dispositivos de entrada, posicionando el cursor según el modo de acceso definido.",
-      "examples": "GET FILE(F) INTO RECORD;",
-      "notes": "Debe combinarse con OPEN y ACCESS adecuados.",
+      "shortDescription": "Lee datos de un fichero STREAM.",
+      "longDescription": "GET lee valores de un flujo de caracteres y los convierte al tipo de cada variable. Admite las formas LIST, DATA y EDIT.",
+      "examples": "GET FILE(SYSIN) LIST(A, B);",
+      "notes": "Para registros completos se usa READ.",
       "category": "PL/I",
       "deleted": false
     },
@@ -3514,30 +3514,30 @@
     {
       "id": "PL/I-0107",
       "name": "IF",
-      "shortDescription": "Condición para control de flujo.",
-      "longDescription": "IF evalúa una expresión lógica y ejecuta un bloque cuando la condición es verdadera. Es fundamental para decisiones en el programa.",
-      "examples": "IF X > 0 THEN PUT('OK');",
-      "notes": "Puede combinarse con ELSE y ELSEIF para múltiples ramas.",
+      "shortDescription": "Ejecuta código según una condición.",
+      "longDescription": "IF evalúa una expresión y ejecuta la parte THEN si es verdadera o la parte ELSE si es falsa.",
+      "examples": "IF X > 0 THEN PUT SKIP LIST('POSITIVO');",
+      "notes": "Para agrupar varias sentencias se usa DO y END.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0108",
       "name": "IN",
-      "shortDescription": "Indica pertenencia.",
-      "longDescription": "IN se utiliza para verificar si un valor pertenece a un conjunto o rango, facilitando comparaciones compactas.",
-      "examples": "IF X IN (1,2,3) THEN CALL PROCESS;",
-      "notes": "Útil para validar valores discretos.",
+      "shortDescription": "Indica el área donde se reserva.",
+      "longDescription": "IN señala en ALLOCATE y FREE la variable AREA en la que se reserva o libera una variable BASED.",
+      "examples": "ALLOCATE NODO IN(ZONA) SET(P);",
+      "notes": "No sirve para comprobar si un valor está en una lista.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0109",
       "name": "INDEX",
-      "shortDescription": "Declara índices.",
-      "longDescription": "INDEX define variables utilizadas para recorrer arrays o estructuras indexadas, permitiendo controlar posiciones dentro de colecciones.",
-      "examples": "DECLARE I INDEX;",
-      "notes": "Puede combinarse con DO para iteraciones estructuradas.",
+      "shortDescription": "Busca una cadena dentro de otra.",
+      "longDescription": "INDEX(x, y) devuelve la posición de x donde empieza y, o 0 si no aparece. El ejemplo devuelve 5.",
+      "examples": "P = INDEX('MAINFRAME', 'FRAME');",
+      "notes": "Un tercer argumento opcional indica desde dónde buscar.",
       "category": "PL/I",
       "deleted": false
     },
@@ -3549,15 +3549,15 @@
       "examples": "DECLARE CHILD INHERIT PARENT;",
       "notes": "Disponible solo en compiladores con soporte OO.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0111",
       "name": "INITIAL",
-      "shortDescription": "Valor inicial.",
-      "longDescription": "INITIAL asigna un valor predeterminado a una variable al momento de su declaración, garantizando que comience con un estado conocido.",
-      "examples": "DECLARE COUNT FIXED BIN INITIAL(0);",
-      "notes": "Evita presencia de GARBAGE en variables recién declaradas.",
+      "shortDescription": "Valor inicial de una variable.",
+      "longDescription": "INITIAL, abreviado INIT, asigna un valor a la variable cuando se reserva su memoria.",
+      "examples": "DECLARE CONTADOR FIXED BIN(31) INITIAL(0);",
+      "notes": "Sin INITIAL, una variable automática empieza con un contenido imprevisible.",
       "category": "PL/I",
       "deleted": false
     },
@@ -3569,25 +3569,25 @@
       "examples": "INITIALIZE RECORD;",
       "notes": "Útil para preparar áreas de trabajo antes de operaciones.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0113",
       "name": "INLINE",
-      "shortDescription": "Inserta código de rutinas en el punto de llamada.",
-      "longDescription": "INLINE sugiere al compilador que expanda el contenido de una rutina directamente en el lugar donde se invoca, reduciendo llamadas y mejorando rendimiento.",
-      "examples": "INLINE PROCEDURE FAST_OP;",
-      "notes": "Puede aumentar el tamaño del código generado.",
+      "shortDescription": "Pide insertar el código en la llamada.",
+      "longDescription": "INLINE se indica en OPTIONS de un procedimiento. Pide al compilador que copie su código donde se llama, para evitar el coste de la llamada.",
+      "examples": "SUMAR: PROCEDURE(A, B) OPTIONS(INLINE);",
+      "notes": "Lo contrario es NOINLINE.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0114",
       "name": "INPUT",
-      "shortDescription": "Entrada de datos.",
-      "longDescription": "INPUT indica que una operación o parámetro corresponde a datos de entrada, utilizados para alimentar rutinas o procesos.",
-      "examples": "CALL PROCESS(INPUT_DATA);",
-      "notes": "Debe validarse para evitar errores por datos incorrectos.",
+      "shortDescription": "Fichero de solo lectura.",
+      "longDescription": "INPUT es un atributo de fichero. Indica que los datos solo se leen del fichero al programa.",
+      "examples": "OPEN FILE(ENTRADA) INPUT;",
+      "notes": "Los otros modos son OUTPUT y UPDATE.",
       "category": "PL/I",
       "deleted": false
     },
@@ -3599,7 +3599,7 @@
       "examples": "INSERT RECORD INTO TABLE;",
       "notes": "Puede requerir posicionamiento previo mediante POSITION.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0116",
@@ -3609,7 +3609,7 @@
       "examples": "DECLARE OBJ INSTANCE;",
       "notes": "Disponible en entornos PL/I con soporte OO.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0117",
@@ -3619,7 +3619,7 @@
       "examples": "DECLARE N INT;",
       "notes": "Equivalente a INTEGER en muchos contextos PL/I.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0118",
@@ -3629,7 +3629,7 @@
       "examples": "DECLARE COUNT INTEGER;",
       "notes": "Puede especificarse precisión mediante BIN o DEC.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0119",
@@ -3639,7 +3639,7 @@
       "examples": "INTERFACE MODULE_A;",
       "notes": "Facilita la modularidad y separación de responsabilidades.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0120",
@@ -3649,7 +3649,7 @@
       "examples": "INTERLOCK LOCK_VAR;",
       "notes": "Debe liberarse correctamente para evitar bloqueos en el sistema.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0121",
@@ -3659,7 +3659,7 @@
       "examples": "DECLARE SQRT INTRINSIC;",
       "notes": "Las funciones disponibles dependen del compilador PL/I.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0122",
@@ -3669,7 +3669,7 @@
       "examples": "INVOKE OBJ.METHOD();",
       "notes": "Disponible solo en implementaciones PL/I con capacidades OO.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0123",
@@ -3679,7 +3679,7 @@
       "examples": "IF STATUS IS 'OK' THEN CONTINUE;",
       "notes": "Su interpretación depende del contexto sintáctico.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0124",
@@ -3689,7 +3689,7 @@
       "examples": "PUT NAME JUSTIFY(RIGHT);",
       "notes": "Útil para generar reportes con formato fijo.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0125",
@@ -3699,15 +3699,15 @@
       "examples": "CALL KILL(TASK_ID);",
       "notes": "Debe usarse con precaución para evitar estados inconsistentes.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0126",
       "name": "LABEL",
-      "shortDescription": "Identificador para GOTO o marcas en código.",
-      "longDescription": "LABEL define puntos específicos dentro del código que pueden ser referenciados por instrucciones de salto o control de flujo.",
-      "examples": "END_PROCESS: PUT('Done');",
-      "notes": "Debe ser único dentro del ámbito del programa.",
+      "shortDescription": "Variable que contiene una etiqueta.",
+      "longDescription": "El atributo LABEL declara una variable a la que se asignan etiquetas del programa y que se usa en GO TO.",
+      "examples": "DECLARE DESTINO LABEL;\nDESTINO = FIN;\nGO TO DESTINO;",
+      "notes": "Una etiqueta normal se escribe delante de la sentencia, seguida de dos puntos.",
       "category": "PL/I",
       "deleted": false
     },
@@ -3719,7 +3719,7 @@
       "examples": "NAME = LCASE(NAME);",
       "notes": "Opera solo sobre caracteres alfabéticos.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0128",
@@ -3744,30 +3744,30 @@
     {
       "id": "PL/I-0130",
       "name": "LIKE",
-      "shortDescription": "Comparación patrón o equivalencia de tipo.",
-      "longDescription": "LIKE permite declarar variables con el mismo tipo que otra o realizar comparaciones basadas en patrones definidos.",
-      "examples": "DECLARE B LIKE A;",
-      "notes": "Facilita la coherencia entre estructuras relacionadas.",
+      "shortDescription": "Copia la forma de una estructura.",
+      "longDescription": "LIKE declara una estructura con los mismos campos y atributos que otra ya declarada.",
+      "examples": "DECLARE 1 CLIENTE_NUEVO LIKE CLIENTE;",
+      "notes": "Copia la organización, no los valores.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0131",
       "name": "LINKAGE",
-      "shortDescription": "Parámetros y variables compartidas entre módulos.",
-      "longDescription": "LINKAGE define áreas de memoria utilizadas para pasar parámetros entre procedimientos o módulos, permitiendo compartir datos de forma estructurada.",
-      "examples": "DECLARE PARAM LINKAGE;",
-      "notes": "Debe coincidir con la definición del procedimiento llamado.",
+      "shortDescription": "Convenio de llamada de una rutina.",
+      "longDescription": "LINKAGE se indica en OPTIONS y fija el convenio que se usa para llamar a la rutina, por ejemplo SYSTEM.",
+      "examples": "DECLARE RUTINA ENTRY OPTIONS(LINKAGE(SYSTEM));",
+      "notes": "No es la LINKAGE SECTION de COBOL.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0132",
       "name": "LIST",
-      "shortDescription": "Estructura o modo de salida en forma de lista.",
-      "longDescription": "LIST organiza datos en formato de lista para operaciones de salida, permitiendo presentar información de manera estructurada.",
-      "examples": "PUT LIST(A, B, C);",
-      "notes": "Útil para generar reportes con múltiples campos.",
+      "shortDescription": "E/S de una lista de valores.",
+      "longDescription": "LIST se usa en GET y PUT para transmitir valores sin indicar formato. El compilador aplica el formato propio de cada tipo.",
+      "examples": "GET LIST(A, B);\nPUT SKIP LIST('TOTAL:', TOTAL);",
+      "notes": "Para controlar el formato se usa EDIT.",
       "category": "PL/I",
       "deleted": false
     },
@@ -3779,7 +3779,7 @@
       "examples": "CALL LOAD(MODULE_A);",
       "notes": "Puede requerir permisos del entorno de ejecución.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0134",
@@ -3789,7 +3789,7 @@
       "examples": "DECLARE TEMP LOCAL;",
       "notes": "Su vida termina al finalizar el bloque.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0135",
@@ -3799,15 +3799,15 @@
       "examples": "DECLARE FLAG LOGICAL;",
       "notes": "Representa verdadero o falso según la implementación.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0136",
       "name": "LOOP",
-      "shortDescription": "Estructura de repetición.",
-      "longDescription": "LOOP define un ciclo que se ejecuta repetidamente hasta que se cumpla una condición de salida, permitiendo controlar flujos iterativos.",
-      "examples": "LOOP UNTIL DONE; ... END;",
-      "notes": "Debe incluir una condición clara para evitar bucles infinitos.",
+      "shortDescription": "Bucle sin fin de un grupo DO.",
+      "longDescription": "DO LOOP repite el grupo indefinidamente. Se sale con LEAVE, RETURN o GO TO.",
+      "examples": "DO LOOP;\n  CALL LEER;\n  IF FIN THEN LEAVE;\nEND;",
+      "notes": "DO FOREVER es equivalente.",
       "category": "PL/I",
       "deleted": false
     },
@@ -3819,7 +3819,7 @@
       "examples": "MAP TABLE TO BUFFER;",
       "notes": "Útil para interpretar datos provenientes de archivos o dispositivos.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0138",
@@ -3829,7 +3829,7 @@
       "examples": "FLAGS = FLAGS MASK BIT(3);",
       "notes": "Debe declararse el tamaño del campo para evitar truncamientos.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0139",
@@ -3839,7 +3839,7 @@
       "examples": "IF MATCH(TEXT, PATTERN) THEN CALL PROCESS;",
       "notes": "El comportamiento depende del tipo de patrón y del mecanismo de comparación utilizado.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0140",
@@ -3864,10 +3864,10 @@
     {
       "id": "PL/I-0142",
       "name": "SUM",
-      "shortDescription": "Función de agregación que suma valores.",
-      "longDescription": "SUM calcula la suma total de un conjunto de valores numéricos. Se emplea en operaciones estadísticas, acumulaciones y cálculos financieros.",
-      "examples": "TOTAL = SUM(A, B, C);",
-      "notes": "Puede combinarse con funciones como MEANING o MAX para análisis más completos.",
+      "shortDescription": "Suma los elementos de un array.",
+      "longDescription": "SUM(x) devuelve la suma de todos los elementos del array x.",
+      "examples": "TOTAL = SUM(IMPORTES);",
+      "notes": "Recibe un solo array, no una lista de variables.",
       "category": "PL/I",
       "deleted": false
     },
@@ -3879,7 +3879,7 @@
       "examples": "AVG = MEANING(DATASET);",
       "notes": "El comportamiento exacto depende de la implementación del compilador.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0144",
@@ -3889,7 +3889,7 @@
       "examples": "CALL MERGE(LIST_A, LIST_B, RESULT);",
       "notes": "Los conjuntos deben estar previamente ordenados para garantizar coherencia.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0145",
@@ -3899,7 +3899,7 @@
       "examples": "CALL MESSAGE('Proceso completado');",
       "notes": "Puede integrarse con mecanismos de ERROR y EXCEPTION.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0146",
@@ -3909,7 +3909,7 @@
       "examples": "CALL OBJ.METHOD();",
       "notes": "Disponible solo en compiladores PL/I con capacidades OO.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0147",
@@ -3929,7 +3929,7 @@
       "examples": "MODULE UTILITIES; ... END;",
       "notes": "Puede exportar elementos mediante INTERFACE.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0149",
@@ -3939,7 +3939,7 @@
       "examples": "DECLARE LOCK MONITOR;",
       "notes": "Debe liberarse correctamente para evitar bloqueos.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0150",
@@ -3949,7 +3949,7 @@
       "examples": "M = MONTH(DATE());",
       "notes": "Puede combinarse con DAY y YEAR para análisis completos.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0151",
@@ -3959,25 +3959,25 @@
       "examples": "Y = YEAR(DATE());",
       "notes": "Útil para cálculos de antigüedad y validaciones temporales.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0152",
       "name": "TIME",
-      "shortDescription": "Representación u operaciones de tiempo.",
-      "longDescription": "TIME devuelve la hora actual o permite manipular valores temporales en operaciones de sincronización o registro.",
-      "examples": "T = TIME();",
-      "notes": "El formato depende del entorno de ejecución.",
+      "shortDescription": "Función que devuelve la hora actual.",
+      "longDescription": "TIME() devuelve la hora del sistema en nueve caracteres, con formato HHMMSS999, donde los tres últimos son milésimas.",
+      "examples": "HORA = TIME();",
+      "notes": "DATETIME devuelve la fecha y la hora juntas.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0153",
       "name": "TIMESTAMP",
-      "shortDescription": "Marca de tiempo con fecha y hora.",
-      "longDescription": "TIMESTAMP representa un valor temporal completo que incluye fecha y hora, útil para auditorías, registros y control de eventos.",
+      "shortDescription": "Fecha y hora con microsegundos.",
+      "longDescription": "TIMESTAMP() devuelve 26 caracteres con formato AAAA-MM-DD-HH.MM.SS.999999, el mismo que usa DB2.",
       "examples": "TS = TIMESTAMP();",
-      "notes": "Puede incluir precisión adicional según el sistema.",
+      "notes": "La variable receptora debe ser CHAR(26).",
       "category": "PL/I",
       "deleted": false
     },
@@ -3989,25 +3989,25 @@
       "examples": "MOVE A TO B;",
       "notes": "El formato del destino puede afectar el resultado.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0155",
       "name": "NAME",
-      "shortDescription": "Especifica nombre identificador en contextos especiales.",
-      "longDescription": "NAME asigna un identificador simbólico a elementos del programa, permitiendo referenciarlos en operaciones de E/S, módulos o estructuras.",
-      "examples": "DECLARE FILE_A NAME('DATAFILE');",
-      "notes": "Debe ser único dentro del ámbito correspondiente.",
+      "shortDescription": "Condición NAME y asignación BY NAME.",
+      "longDescription": "La condición NAME se activa cuando GET DATA lee un nombre que no corresponde a ninguna variable. Aparte, BY NAME asigna entre estructuras solo los campos que se llaman igual.",
+      "examples": "ON NAME(SYSIN) PUT SKIP LIST('NOMBRE DESCONOCIDO');\nDESTINO = ORIGEN, BY NAME;",
+      "notes": "La condición NAME está siempre activa.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0156",
       "name": "NATIVE",
-      "shortDescription": "Indica código o llamadas a funciones del sistema nativo.",
-      "longDescription": "NATIVE permite integrar rutinas o funciones específicas del sistema operativo o entorno de ejecución, ampliando las capacidades del programa.",
-      "examples": "CALL NATIVE('SYS_CALL');",
-      "notes": "Su disponibilidad depende del entorno donde se ejecute PL/I.",
+      "shortDescription": "Formato propio de la máquina.",
+      "longDescription": "NATIVE indica que el dato se guarda en el orden de bytes de la plataforma. Es el valor por defecto.",
+      "examples": "DECLARE N FIXED BIN(31) NATIVE;",
+      "notes": "NONNATIVE sirve para datos que vienen de otra plataforma.",
       "category": "PL/I",
       "deleted": false
     },
@@ -4019,7 +4019,7 @@
       "examples": "DECLARE PTR POINTER NEAR;",
       "notes": "Su uso es específico de entornos con segmentación de memoria.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0158",
@@ -4029,7 +4029,7 @@
       "examples": "IF A NEQ B THEN CALL UPDATE;",
       "notes": "Debe utilizarse con tipos compatibles para evitar conversiones implícitas.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0159",
@@ -4039,7 +4039,7 @@
       "examples": "IF NOT READY THEN CALL INIT;",
       "notes": "Puede combinarse con AND y OR para expresiones complejas.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0160",
@@ -4049,15 +4049,15 @@
       "examples": "DECLARE FLAG NO UPDATE;",
       "notes": "Su interpretación depende del atributo que acompaña.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0161",
       "name": "NEW",
-      "shortDescription": "Crea una nueva instancia o estructura.",
-      "longDescription": "NEW reserva y construye una nueva instancia de un tipo o estructura, permitiendo trabajar con objetos dinámicos en tiempo de ejecución.",
-      "examples": "OBJ = NEW INSTANCE;",
-      "notes": "Disponible en entornos PL/I con soporte orientado a objetos.",
+      "shortDescription": "Reserva memoria para un tipo estructura.",
+      "longDescription": "NEW(:tipo:) reserva memoria para una estructura definida con DEFINE STRUCTURE y devuelve un HANDLE que la señala.",
+      "examples": "P = NEW(:NODO:);",
+      "notes": "No crea objetos: PL/I no es un lenguaje orientado a objetos.",
       "category": "PL/I",
       "deleted": false
     },
@@ -4069,15 +4069,15 @@
       "examples": "CALL NEXT(ITERATOR);",
       "notes": "Debe utilizarse con iteradores válidos.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0163",
       "name": "NULL",
-      "shortDescription": "Valor nulo o ausencia de dato.",
-      "longDescription": "NULL representa la ausencia de valor o un puntero sin dirección válida. Es fundamental para validar estados y evitar accesos inválidos.",
-      "examples": "IF PTR = NULL THEN CALL INIT_PTR;",
-      "notes": "Debe verificarse antes de desreferenciar punteros.",
+      "shortDescription": "Puntero que no señala a nada.",
+      "longDescription": "NULL() devuelve el valor de puntero nulo. Se usa para inicializar punteros y detectar el final de una lista.",
+      "examples": "IF P = NULL() THEN CALL FIN_LISTA;",
+      "notes": "No es el NULL de DB2, que se controla con variables indicadoras.",
       "category": "PL/I",
       "deleted": false
     },
@@ -4089,7 +4089,7 @@
       "examples": "DECLARE X NUMBER;",
       "notes": "Puede requerir conversión explícita en operaciones complejas.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0165",
@@ -4099,7 +4099,7 @@
       "examples": "DECLARE VALUE NUMERIC;",
       "notes": "Puede combinarse con atributos DECIMAL o BINARY.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0166",
@@ -4109,7 +4109,7 @@
       "examples": "DECLARE ITEM OBJECT;",
       "notes": "Su uso depende del compilador y del soporte OO disponible.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0167",
@@ -4119,7 +4119,7 @@
       "examples": "DECLARE ITEM CHAR(10) OCCURS(5);",
       "notes": "Útil para modelar estructuras con elementos repetidos sin declarar múltiples variables.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0168",
@@ -4129,7 +4129,7 @@
       "examples": "DECLARE FIELD OF RECORD;",
       "notes": "Su interpretación depende del contexto de la estructura declarada.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0169",
@@ -4139,25 +4139,25 @@
       "examples": "DECLARE FLAG OFF;",
       "notes": "Complementa el uso de ON para activar opciones.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0170",
       "name": "ON",
-      "shortDescription": "Activa opciones o manejadores.",
-      "longDescription": "ON habilita un atributo, opción o manejador de condición, permitiendo controlar eventos como errores, interrupciones o estados especiales.",
-      "examples": "ON ERROR BEGIN; ... END;",
-      "notes": "Debe acompañarse de un bloque que gestione la condición activada.",
+      "shortDescription": "Define qué hacer ante una condición.",
+      "longDescription": "ON asocia una acción a una condición, como ENDFILE, ERROR o ZERODIVIDE. Se ejecuta cuando la condición se produce.",
+      "examples": "ON ENDFILE(ENTRADA) FIN = '1'B;",
+      "notes": "REVERT anula la acción y SIGNAL activa la condición a propósito.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0171",
       "name": "OPEN",
-      "shortDescription": "Abre un archivo o canal para E/S.",
-      "longDescription": "OPEN inicializa un archivo o dispositivo para operaciones de entrada o salida, estableciendo el modo de acceso y preparando el recurso para su uso.",
-      "examples": "OPEN FILE(F) INPUT;",
-      "notes": "Debe ejecutarse antes de cualquier operación GET, PUT o FETCH.",
+      "shortDescription": "Abre un fichero.",
+      "longDescription": "OPEN prepara un fichero para leer o escribir y completa sus atributos.",
+      "examples": "OPEN FILE(ENTRADA) INPUT;",
+      "notes": "Si se omite, el fichero se abre solo en la primera operación de E/S.",
       "category": "PL/I",
       "deleted": false
     },
@@ -4169,15 +4169,15 @@
       "examples": "COMPILE OPTION(DEBUG);",
       "notes": "Las opciones disponibles dependen del compilador PL/I utilizado.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0173",
       "name": "OPTIONS",
-      "shortDescription": "Especifica múltiples opciones de compilación o ejecución.",
-      "longDescription": "OPTIONS permite declarar varias configuraciones simultáneamente, ajustando el comportamiento del compilador o del programa en una sola instrucción.",
-      "examples": "COMPILE OPTIONS(DEBUG, OPTIMIZE);",
-      "notes": "Debe utilizarse con opciones válidas para el compilador.",
+      "shortDescription": "Características de un procedimiento.",
+      "longDescription": "OPTIONS indica cómo se trata un procedimiento o una entrada. OPTIONS(MAIN) marca el programa principal; COBOL o ASSEMBLER, el lenguaje de la rutina.",
+      "examples": "PRINCIPAL: PROCEDURE OPTIONS(MAIN);",
+      "notes": "Las opciones del compilador van aparte, en *PROCESS o en el PARM.",
       "category": "PL/I",
       "deleted": false
     },
@@ -4189,15 +4189,15 @@
       "examples": "IF (A > 0) OR (B > 0) THEN CALL PROCESS;",
       "notes": "Puede combinarse con AND y NOT para expresiones complejas.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0175",
       "name": "ORDER",
-      "shortDescription": "Ordenación o secuencia en operaciones.",
-      "longDescription": "ORDER especifica el criterio de ordenación en operaciones que requieren secuencias definidas, como clasificación o recorrido de estructuras.",
-      "examples": "ORDER LIST BY KEY;",
-      "notes": "Debe utilizarse con estructuras que soporten ordenación.",
+      "shortDescription": "Limita la optimización del compilador.",
+      "longDescription": "ORDER se indica en un procedimiento o bloque BEGIN. Garantiza que las unidades ON vean el valor actualizado de las variables, a cambio de optimizar menos.",
+      "examples": "CALCULO: PROCEDURE ORDER;",
+      "notes": "REORDER permite optimizar más. ORDER no ordena datos.",
       "category": "PL/I",
       "deleted": false
     },
@@ -4209,15 +4209,15 @@
       "examples": "CALL PROCESS(DATA OUT);",
       "notes": "Debe combinarse con mecanismos de E/S adecuados.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0177",
       "name": "OUTPUT",
-      "shortDescription": "Salida de datos o parámetros de salida.",
-      "longDescription": "OUTPUT especifica que una operación o parámetro produce datos hacia un archivo, dispositivo o rutina, permitiendo controlar el flujo de salida.",
-      "examples": "OPEN FILE(F) OUTPUT;",
-      "notes": "Debe declararse coherentemente con el modo de acceso del archivo.",
+      "shortDescription": "Fichero de solo escritura.",
+      "longDescription": "OUTPUT es un atributo de fichero. Indica que los datos solo pasan del programa al fichero.",
+      "examples": "OPEN FILE(SALIDA) OUTPUT;",
+      "notes": "Los otros modos son INPUT y UPDATE.",
       "category": "PL/I",
       "deleted": false
     },
@@ -4229,7 +4229,7 @@
       "examples": "DECLARE N PACKED DECIMAL(5);",
       "notes": "Puede requerir conversión al operar con formatos no empaquetados.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0179",
@@ -4239,7 +4239,7 @@
       "examples": "CALL PAUSE(5);",
       "notes": "La duración depende del sistema operativo.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0180",
@@ -4249,7 +4249,7 @@
       "examples": "PERFORM PROCESS_DATA;",
       "notes": "Similar a CALL, pero orientado a bloques sin retorno.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0181",
@@ -4259,7 +4259,7 @@
       "examples": "CIRC = 2 * PI * RADIUS;",
       "notes": "Su precisión depende de la implementación del compilador.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0182",
@@ -4269,7 +4269,7 @@
       "examples": "DECLARE BUF PINNED;",
       "notes": "Útil en operaciones con dispositivos o memoria compartida.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0183",
@@ -4279,7 +4279,7 @@
       "examples": "PLACE RECORD AT ADDRESS(PTR);",
       "notes": "Debe usarse con cuidado para evitar accesos inválidos.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0184",
@@ -4289,7 +4289,7 @@
       "examples": "TOTAL = A PLUS B;",
       "notes": "Puede combinarse con otros operadores para expresiones complejas.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0185",
@@ -4299,15 +4299,15 @@
       "examples": "DIFF = A MINUS B;",
       "notes": "Debe utilizarse con tipos numéricos compatibles.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0186",
       "name": "POSITION",
-      "shortDescription": "Posiciona cursor o índice.",
-      "longDescription": "POSITION establece la ubicación del cursor dentro de un archivo o estructura, permitiendo controlar operaciones de lectura y escritura.",
-      "examples": "POSITION FILE(F) AT 10;",
-      "notes": "Debe ser coherente con el modo de acceso del archivo.",
+      "shortDescription": "Posición inicial de una variable superpuesta.",
+      "longDescription": "POSITION, abreviado POS, se usa con DEFINED. Indica en qué carácter o bit de la variable base empieza la que se define encima.",
+      "examples": "DECLARE FECHA CHAR(8),\n  MES CHAR(2) DEFINED(FECHA) POSITION(5);",
+      "notes": "No mueve el cursor de un fichero.",
       "category": "PL/I",
       "deleted": false
     },
@@ -4319,25 +4319,25 @@
       "examples": "POSTPONE INIT UNTIL READY;",
       "notes": "Útil en flujos que requieren sincronización.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0188",
       "name": "PRECISION",
-      "shortDescription": "Precisión numérica.",
-      "longDescription": "PRECISION especifica la cantidad de dígitos o exactitud de un valor numérico, fundamental en cálculos científicos y financieros.",
-      "examples": "DECLARE X DECIMAL(10,2) PRECISION(12);",
-      "notes": "Debe ser coherente con el tipo numérico declarado.",
+      "shortDescription": "Número de dígitos de un dato numérico.",
+      "longDescription": "La precisión indica cuántos dígitos tiene un número y cuántos son decimales. Se escribe en la declaración, y la función PRECISION(x,p,q) la cambia en una expresión.",
+      "examples": "DECLARE IMPORTE FIXED DECIMAL PRECISION(9,2);\nX = PRECISION(Y, 5, 2);",
+      "notes": "Normalmente se escribe solo FIXED DEC(9,2).",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0189",
       "name": "PRESENT",
-      "shortDescription": "Indica presencia de un parámetro o campo.",
-      "longDescription": "PRESENT permite verificar si un parámetro opcional o campo está disponible, diferenciando entre ausencia y valores nulos.",
-      "examples": "IF PRESENT(ARG(3)) THEN CALL PROCESS;",
-      "notes": "Útil en rutinas con parámetros opcionales.",
+      "shortDescription": "Comprueba si se pasó un parámetro.",
+      "longDescription": "PRESENT(x) devuelve '1'B si el parámetro x se indicó en la llamada.",
+      "examples": "IF PRESENT(PARM2) THEN CALL USAR(PARM2);",
+      "notes": "El parámetro debe estar declarado como OPTIONAL.",
       "category": "PL/I",
       "deleted": false
     },
@@ -4349,15 +4349,15 @@
       "examples": "DECLARE TASK PRIORITY(5);",
       "notes": "Debe ajustarse según las necesidades del sistema.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0191",
       "name": "PROCEDURE",
-      "shortDescription": "Declara un procedimiento.",
-      "longDescription": "PROCEDURE define una rutina que ejecuta un conjunto de instrucciones sin devolver un valor, permitiendo modularizar el programa en unidades funcionales.",
-      "examples": "PROCEDURE PROCESS_DATA; ... END;",
-      "notes": "Puede recibir parámetros mediante LINKAGE o argumentos directos.",
+      "shortDescription": "Define un procedimiento o función.",
+      "longDescription": "PROCEDURE, abreviado PROC, abre un bloque con nombre que se ejecuta al llamarlo. Con RETURNS devuelve un valor y se usa como función.",
+      "examples": "DOBLE: PROCEDURE(N) RETURNS(FIXED BIN(31));\n  DECLARE N FIXED BIN(31);\n  RETURN(N * 2);\nEND DOBLE;",
+      "notes": "El programa principal lleva OPTIONS(MAIN).",
       "category": "PL/I",
       "deleted": false
     },
@@ -4369,7 +4369,7 @@
       "examples": "DECLARE FIELD PROTECTED;",
       "notes": "Disponible en entornos PL/I con soporte OO.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0193",
@@ -4379,25 +4379,25 @@
       "examples": "DECLARE METHOD PUBLIC;",
       "notes": "Debe utilizarse para elementos que forman parte de la interfaz pública.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0194",
       "name": "PUT",
-      "shortDescription": "Sentencias de salida con formatos.",
-      "longDescription": "PUT escribe datos en un archivo, dispositivo o salida estándar. Permite controlar el formato, la estructura y la presentación de la información emitida por el programa.",
-      "examples": "PUT DATA;",
-      "notes": "Puede combinarse con SKIP, LIST o FORMAT para salidas más complejas.",
+      "shortDescription": "Escribe datos en un fichero STREAM.",
+      "longDescription": "PUT convierte los datos a caracteres y los escribe. Admite las formas LIST, DATA y EDIT, y si no se indica FILE usa SYSPRINT.",
+      "examples": "PUT SKIP EDIT('TOTAL:', TOTAL) (A, F(9,2));",
+      "notes": "Para registros completos se usa WRITE.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0195",
       "name": "PUT SKIP",
-      "shortDescription": "Salida con salto de línea.",
-      "longDescription": "PUT SKIP genera una salida seguida de un salto de línea, permitiendo separar registros o mejorar la legibilidad de reportes.",
-      "examples": "PUT SKIP DATA;",
-      "notes": "El número de líneas saltadas puede ajustarse según el formato requerido.",
+      "shortDescription": "Salta de línea antes de escribir.",
+      "longDescription": "PUT SKIP pasa a una línea nueva y después escribe los datos. SKIP(n) avanza n líneas.",
+      "examples": "PUT SKIP(2) LIST('FIN');",
+      "notes": "PUT PAGE pasa a una página nueva.",
       "category": "PL/I",
       "deleted": false
     },
@@ -4419,25 +4419,25 @@
       "examples": "DECLARE MSG_QUEUE QUEUES;",
       "notes": "Su comportamiento depende del sistema de ejecución.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0198",
       "name": "RANGE",
-      "shortDescription": "Rango de valores válido para una variable o índice.",
-      "longDescription": "RANGE especifica los límites mínimo y máximo permitidos para una variable o índice, facilitando validaciones y evitando accesos fuera de rango.",
-      "examples": "DECLARE I FIXED BIN RANGE(1:100);",
-      "notes": "Debe ser coherente con el tipo y uso de la variable.",
+      "shortDescription": "Nombres a los que se aplica DEFAULT.",
+      "longDescription": "RANGE se usa en la sentencia DEFAULT para indicar qué nombres reciben los atributos: los que empiezan por unas letras, un intervalo o todos con *.",
+      "examples": "DEFAULT RANGE(*) STATIC;",
+      "notes": "No limita los valores de una variable; de los índices avisa SUBSCRIPTRANGE.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0199",
       "name": "READ",
-      "shortDescription": "Lee datos desde un archivo o dispositivo.",
-      "longDescription": "READ recupera información desde un archivo o dispositivo de entrada, posicionando el cursor según el modo de acceso definido. Es fundamental para operaciones de entrada estructurada.",
-      "examples": "READ FILE(F) INTO RECORD;",
-      "notes": "Debe combinarse con OPEN y ACCESS adecuados.",
+      "shortDescription": "Lee un registro completo.",
+      "longDescription": "READ lee un registro de un fichero RECORD y lo deja en la variable de INTO. En acceso directo, KEY indica qué registro.",
+      "examples": "READ FILE(CLIENTES) INTO(REG) KEY(COD);",
+      "notes": "El final del fichero se detecta con ON ENDFILE.",
       "category": "PL/I",
       "deleted": false
     },
@@ -4446,7 +4446,7 @@
       "name": "READ FILE",
       "shortDescription": "Lectura explícita desde un archivo.",
       "longDescription": "READ FILE especifica que la operación de lectura se realiza sobre un archivo declarado, permitiendo controlar el flujo de entrada de manera precisa.",
-      "examples": "READ FILE(INPUT) INTO BUFFER;",
+      "examples": "READ FILE(ENTRADA) INTO(REGISTRO);",
       "notes": "El archivo debe estar abierto en modo INPUT.",
       "category": "PL/I",
       "deleted": false
@@ -4459,7 +4459,7 @@
       "examples": "READ DIRECT FILE(F) KEY(10) INTO REC;",
       "notes": "Requiere archivos con soporte de acceso directo.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0202",
@@ -4469,7 +4469,7 @@
       "examples": "READ UPDATE FILE(F) INTO REC;",
       "notes": "Debe combinarse con REWRITE para completar la operación.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0203",
@@ -4479,7 +4479,7 @@
       "examples": "READ ONLY FILE(F) INTO REC;",
       "notes": "Ideal para operaciones de auditoría o análisis.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0204",
@@ -4489,15 +4489,15 @@
       "examples": "READ SKIP(2) FILE(F) INTO REC;",
       "notes": "El número de saltos debe ser válido para el archivo.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0205",
       "name": "RECORD",
-      "shortDescription": "Unidad de datos en archivos.",
-      "longDescription": "RECORD representa una estructura de datos almacenada en un archivo, compuesta por campos definidos por el programador.",
-      "examples": "DECLARE REC RECORD;",
-      "notes": "Puede incluir múltiples campos de distintos tipos.",
+      "shortDescription": "Fichero tratado por registros.",
+      "longDescription": "RECORD es un atributo de fichero. Indica que se lee y escribe por registros completos, sin convertir los datos, con READ, WRITE, REWRITE y DELETE.",
+      "examples": "DECLARE CLIENTES FILE RECORD INPUT;",
+      "notes": "Lo contrario es STREAM.",
       "category": "PL/I",
       "deleted": false
     },
@@ -4509,7 +4509,7 @@
       "examples": "RECORD INPUT FILE(F) INTO REC;",
       "notes": "Debe coincidir con la estructura del archivo.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0207",
@@ -4519,7 +4519,7 @@
       "examples": "RECORD OUTPUT FILE(F) FROM REC;",
       "notes": "El archivo debe estar abierto en modo OUTPUT.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0208",
@@ -4529,7 +4529,7 @@
       "examples": "RECORD KEY IS ID;",
       "notes": "Debe ser único para garantizar búsquedas correctas.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0209",
@@ -4539,7 +4539,7 @@
       "examples": "DECLARE WORK RECORD AREA;",
       "notes": "Debe ser compatible con la estructura del archivo.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0210",
@@ -4549,7 +4549,7 @@
       "examples": "RECORD LENGTH IS 80;",
       "notes": "Debe coincidir con la estructura declarada.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0211",
@@ -4559,7 +4559,7 @@
       "examples": "RECORD NAME IS HEADER;",
       "notes": "Debe ser único dentro del archivo.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0212",
@@ -4569,7 +4569,7 @@
       "examples": "RECORD TYPE IS DETAIL;",
       "notes": "Debe coincidir con el formato del archivo.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0213",
@@ -4579,15 +4579,15 @@
       "examples": "DECLARE RECORDS ARRAY;",
       "notes": "Puede combinarse con OCCURS para estructuras repetitivas.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0214",
       "name": "RECURSIVE",
-      "shortDescription": "Permite llamadas recursivas.",
-      "longDescription": "RECURSIVE habilita que un procedimiento pueda llamarse a sí mismo, útil para algoritmos como búsqueda, ordenación o procesamiento jerárquico.",
-      "examples": "RECURSIVE PROCEDURE FACT(N);",
-      "notes": "Debe declararse explícitamente para evitar errores de compilación.",
+      "shortDescription": "Permite que un procedimiento se llame a sí mismo.",
+      "longDescription": "RECURSIVE se indica en PROCEDURE cuando la rutina puede volver a llamarse antes de terminar.",
+      "examples": "FACT: PROCEDURE(N) RETURNS(FIXED BIN(31)) RECURSIVE;",
+      "notes": "Cada llamada tiene su propia copia de las variables automáticas.",
       "category": "PL/I",
       "deleted": false
     },
@@ -4599,25 +4599,25 @@
       "examples": "DECLARE R REF(A);",
       "notes": "Debe apuntar a una variable válida antes de usarse.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0216",
       "name": "REFER",
-      "shortDescription": "Referencia explícita a otro elemento.",
-      "longDescription": "REFER indica que una variable o estructura depende de otra para su definición o contenido, útil para aliasing controlado.",
-      "examples": "DECLARE B REFER(A);",
-      "notes": "Debe usarse con cuidado para evitar inconsistencias.",
+      "shortDescription": "Tamaño guardado en la propia estructura.",
+      "longDescription": "REFER permite que una estructura BASED contenga el campo que indica su longitud o el número de elementos de una tabla. En el ejemplo, N guarda cuántos DATO hay.",
+      "examples": "DECLARE 1 TABLA BASED(P),\n  2 N FIXED BIN(31),\n  2 DATO(M REFER(N)) CHAR(10);",
+      "notes": "Al reservar la estructura, M da el tamaño inicial y se copia en N.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0217",
       "name": "RELEASE",
-      "shortDescription": "Libera recursos o bloqueos.",
-      "longDescription": "RELEASE elimina bloqueos sobre registros o recursos, permitiendo que otras tareas accedan a ellos.",
-      "examples": "RELEASE FILE(F);",
-      "notes": "Debe usarse después de operaciones READ UPDATE o REWRITE.",
+      "shortDescription": "Libera un módulo cargado con FETCH.",
+      "longDescription": "RELEASE libera la memoria que ocupa un procedimiento cargado con FETCH. RELEASE * libera todos.",
+      "examples": "RELEASE SUBPROG;",
+      "notes": "No desbloquea registros ni ficheros.",
       "category": "PL/I",
       "deleted": false
     },
@@ -4629,7 +4629,7 @@
       "examples": "R = REMAINDER(A, B);",
       "notes": "Debe utilizarse con tipos numéricos compatibles.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0219",
@@ -4639,25 +4639,25 @@
       "examples": "CALL REMOVE(LIST, 3);",
       "notes": "Debe verificarse que el índice sea válido.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0220",
       "name": "REPEAT",
-      "shortDescription": "Repite una operación o bloque.",
-      "longDescription": "REPEAT ejecuta un bloque de instrucciones múltiples veces hasta que se cumpla una condición de salida.",
-      "examples": "REPEAT UNTIL DONE; ... END;",
-      "notes": "Debe incluir una condición clara para evitar bucles infinitos.",
+      "shortDescription": "Repite una cadena o avanza un bucle.",
+      "longDescription": "REPEAT(x, n) devuelve la cadena x repetida n+1 veces: el ejemplo da ABABAB. En un DO, REPEAT calcula el siguiente valor de la variable de control.",
+      "examples": "LINEA = REPEAT('AB', 2);\nDO P = CABEZA REPEAT(P->SIG) WHILE(P ^= NULL());",
+      "notes": "COPY(x, n) la repite exactamente n veces.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0221",
       "name": "REPLACE",
-      "shortDescription": "Sustituye contenido.",
-      "longDescription": "REPLACE permite sustituir el contenido de una variable, campo o registro por un nuevo valor o estructura.",
-      "examples": "REPLACE FIELD WITH NEW_VALUE;",
-      "notes": "Debe respetar el tipo del destino.",
+      "shortDescription": "Sustituye un texto dentro de otro.",
+      "longDescription": "REPLACE(x, f, t) devuelve la cadena x cambiando las apariciones de f por t.",
+      "examples": "T = REPLACE(T, 'ANTES', 'AHORA');",
+      "notes": "Para cambiar carácter por carácter se usa TRANSLATE.",
       "category": "PL/I",
       "deleted": false
     },
@@ -4669,7 +4669,7 @@
       "examples": "CALL REPORT(SUMMARY);",
       "notes": "Puede combinarse con PUT LIST y FORMAT.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0223",
@@ -4679,15 +4679,15 @@
       "examples": "CALL REQUEST(SERVICE);",
       "notes": "Su comportamiento depende del sistema de ejecución.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0224",
       "name": "RESIGNAL",
-      "shortDescription": "Reenvía una condición.",
-      "longDescription": "RESIGNAL permite reenviar una condición previamente capturada, útil para manejo jerárquico de errores.",
-      "examples": "RESIGNAL ERROR;",
-      "notes": "Debe usarse dentro de manejadores de condiciones.",
+      "shortDescription": "Pasa la condición al nivel anterior.",
+      "longDescription": "RESIGNAL termina la unidad ON y deja que la misma condición la trate la unidad ON del procedimiento anterior.",
+      "examples": "ON ERROR BEGIN;\n  CALL REGISTRAR;\n  RESIGNAL;\nEND;",
+      "notes": "Solo se puede usar dentro de una unidad ON.",
       "category": "PL/I",
       "deleted": false
     },
@@ -4704,20 +4704,20 @@
     {
       "id": "PL/I-0226",
       "name": "REWRITE",
-      "shortDescription": "Reescribe un registro previamente leído.",
-      "longDescription": "REWRITE actualiza un registro que fue leído mediante READ UPDATE, reemplazando su contenido en el archivo.",
-      "examples": "REWRITE FILE(F) FROM REC;",
-      "notes": "Debe usarse después de READ UPDATE para garantizar coherencia.",
+      "shortDescription": "Actualiza un registro.",
+      "longDescription": "REWRITE reemplaza un registro de un fichero UPDATE. En acceso secuencial cambia el último registro leído; en acceso directo se indica con KEY.",
+      "examples": "REWRITE FILE(CLIENTES) FROM(REG);",
+      "notes": "En acceso secuencial hay que leer antes el registro.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0227",
       "name": "REAL",
-      "shortDescription": "Tipo de punto flotante de simple precisión.",
-      "longDescription": "REAL declara valores en coma flotante de precisión simple, utilizados para cálculos numéricos que no requieren doble precisión.",
-      "examples": "DECLARE X REAL;",
-      "notes": "Equivalente a SINGLE en algunos compiladores.",
+      "shortDescription": "Número sin parte imaginaria.",
+      "longDescription": "REAL indica que un número es real, frente a COMPLEX, que tiene parte imaginaria. Es el valor por defecto. La función REAL(x) devuelve la parte real de un complejo.",
+      "examples": "DECLARE X FLOAT BINARY REAL;",
+      "notes": "No indica precisión simple; eso lo fija la precisión de FLOAT.",
       "category": "PL/I",
       "deleted": false
     },
@@ -4729,7 +4729,7 @@
       "examples": "RECEIVE QUEUE INTO BUFFER;",
       "notes": "Debe existir un mensaje pendiente para completar la operación.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0229",
@@ -4739,7 +4739,7 @@
       "examples": "RECURSE PROCEDURE FACT(N);",
       "notes": "Debe declararse explícitamente para evitar errores de compilación.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0230",
@@ -4769,7 +4769,7 @@
       "examples": "RENAME OLDNAME TO NEWNAME;",
       "notes": "No altera el contenido, solo la referencia.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0233",
@@ -4799,7 +4799,7 @@
       "examples": "RESERVE AREA(100);",
       "notes": "Debe liberarse cuando ya no sea necesario.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0236",
@@ -4809,7 +4809,7 @@
       "examples": "RESTART PROCESS;",
       "notes": "Debe definirse un punto de reinicio válido.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0237",
@@ -4829,25 +4829,25 @@
       "examples": "DECLARE F RFUNC;",
       "notes": "Su significado exacto depende de la implementación PL/I.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0239",
       "name": "RIGHT",
-      "shortDescription": "Justificación o desplazamiento a la derecha.",
-      "longDescription": "RIGHT permite justificar texto o desplazar valores hacia la derecha en operaciones de formato.",
-      "examples": "PUT NAME RIGHT;",
-      "notes": "Complementa LEFT para alineación.",
+      "shortDescription": "Ajusta un texto a la derecha.",
+      "longDescription": "RIGHT(x, n) devuelve una cadena de longitud n con x a la derecha y relleno a la izquierda.",
+      "examples": "T = RIGHT(NOMBRE, 20);",
+      "notes": "Un tercer argumento opcional indica el carácter de relleno.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0240",
       "name": "LEFT",
-      "shortDescription": "Justificación o desplazamiento a la izquierda.",
-      "longDescription": "LEFT permite alinear texto o valores hacia la izquierda en operaciones de salida.",
-      "examples": "PUT NAME LEFT;",
-      "notes": "Complementa RIGHT para alineación.",
+      "shortDescription": "Ajusta un texto a la izquierda.",
+      "longDescription": "LEFT(x, n) devuelve una cadena de longitud n con x a la izquierda y relleno a la derecha.",
+      "examples": "T = LEFT(NOMBRE, 20, '.');",
+      "notes": "Un tercer argumento opcional indica el carácter de relleno.",
       "category": "PL/I",
       "deleted": false
     },
@@ -4859,7 +4859,7 @@
       "examples": "CALL RUNTIME(INFO);",
       "notes": "Depende del entorno de ejecución PL/I.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0242",
@@ -4869,7 +4869,7 @@
       "examples": "SAY 'Hola mundo';",
       "notes": "No requiere formato complejo.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0243",
@@ -4879,7 +4879,7 @@
       "examples": "SAVE CURRENT_STATE;",
       "notes": "Debe restaurarse cuando sea necesario.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0244",
@@ -4889,7 +4889,7 @@
       "examples": "DECLARE X SCALAR;",
       "notes": "Contrasta con STRUCTURE o ARRAY.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0245",
@@ -4899,25 +4899,25 @@
       "examples": "SCOPE PUBLIC;",
       "notes": "Puede ser LOCAL, PUBLIC o PROTECTED.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0246",
       "name": "SEARCH",
-      "shortDescription": "Busca un valor en colección o archivo.",
-      "longDescription": "SEARCH localiza un elemento dentro de una estructura o archivo según un criterio.",
-      "examples": "SEARCH LIST FOR VALUE;",
-      "notes": "Debe definirse un criterio válido.",
+      "shortDescription": "Busca cualquiera de varios caracteres.",
+      "longDescription": "SEARCH(x, y) devuelve la primera posición de x donde aparece algún carácter de y, o 0 si no hay ninguno. El ejemplo localiza el primer dígito.",
+      "examples": "P = SEARCH(LINEA, '0123456789');",
+      "notes": "Para buscar una cadena completa se usa INDEX.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0247",
       "name": "SELECT",
-      "shortDescription": "Elige rama o registro.",
-      "longDescription": "SELECT permite elegir entre múltiples alternativas, similar a CASE o estructuras SQL.",
-      "examples": "SELECT (X); WHEN(1) ...;",
-      "notes": "Debe incluir WHEN y OTHERWISE.",
+      "shortDescription": "Elige entre varias alternativas.",
+      "longDescription": "SELECT compara una expresión con cada WHEN y ejecuta la primera que coincide. Si ninguna coincide se ejecuta OTHERWISE.",
+      "examples": "SELECT (TIPO);\n  WHEN ('A') CALL ALTA;\n  WHEN ('B') CALL BAJA;\n  OTHERWISE CALL ERROR_TIPO;\nEND;",
+      "notes": "Sin OTHERWISE, si nada coincide se activa la condición ERROR.",
       "category": "PL/I",
       "deleted": false
     },
@@ -4929,7 +4929,7 @@
       "examples": "DECLARE S SEMAPHORE;",
       "notes": "Debe inicializarse antes de usarse.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0249",
@@ -4939,15 +4939,15 @@
       "examples": "DECLARE ID SEQUENCE;",
       "notes": "Puede ser SERIAL según implementación.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0250",
       "name": "SET",
-      "shortDescription": "Asigna valores o configura opciones.",
-      "longDescription": "SET permite asignar valores a variables o configurar atributos del programa.",
-      "examples": "SET FLAG = TRUE;",
-      "notes": "Debe respetar el tipo del destino.",
+      "shortDescription": "Guarda en un puntero la dirección del dato.",
+      "longDescription": "SET se usa en READ, LOCATE, ALLOCATE y FETCH. Deja en un puntero la dirección del registro o de la memoria obtenida.",
+      "examples": "READ FILE(CLIENTES) SET(P);",
+      "notes": "Para asignar valores se usa el signo =, sin SET.",
       "category": "PL/I",
       "deleted": false
     },
@@ -4959,7 +4959,7 @@
       "examples": "DECLARE BUFFER SHARED;",
       "notes": "Debe protegerse con mecanismos de sincronización.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0252",
@@ -4969,7 +4969,7 @@
       "examples": "DECLARE N SHORT;",
       "notes": "Su tamaño depende del compilador.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0253",
@@ -4989,7 +4989,7 @@
       "examples": "DECLARE B SIMILAR A;",
       "notes": "No implica identidad, solo compatibilidad.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0255",
@@ -4999,25 +4999,25 @@
       "examples": "DECLARE X SINGLE;",
       "notes": "Equivalente a REAL en muchos compiladores.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0256",
       "name": "SIZE",
-      "shortDescription": "Tamaño en bytes o longitud.",
-      "longDescription": "SIZE devuelve o especifica el tamaño de un objeto, útil para validaciones y operaciones de memoria.",
-      "examples": "N = SIZE(OBJ);",
-      "notes": "Depende del tipo declarado.",
+      "shortDescription": "Bytes de una variable y condición SIZE.",
+      "longDescription": "SIZE(x) devuelve los bytes que ocupa una variable. Además, la condición SIZE se activa cuando una asignación pierde dígitos por la izquierda.",
+      "examples": "N = SIZE(REGISTRO);\n(SIZE): TOTAL = A * B;",
+      "notes": "La condición está desactivada mientras no se ponga el prefijo (SIZE):.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0257",
       "name": "SKIP",
-      "shortDescription": "Salta registros o posiciones en E/S.",
-      "longDescription": "SKIP permite omitir uno o varios registros o líneas durante operaciones de entrada o salida, útil para navegación secuencial controlada.",
-      "examples": "SKIP(2);",
-      "notes": "Debe usarse con archivos o canales que soporten salto.",
+      "shortDescription": "Pasa a otra línea en E/S STREAM.",
+      "longDescription": "SKIP avanza a una línea nueva antes de leer o escribir. SKIP(n) avanza n líneas. Se usa en GET, en PUT y en las listas de formato.",
+      "examples": "PUT SKIP(2) LIST('TOTAL');\nGET SKIP LIST(A);",
+      "notes": "No es una sentencia independiente.",
       "category": "PL/I",
       "deleted": false
     },
@@ -5029,7 +5029,7 @@
       "examples": "DECLARE ITEMS SLIST;",
       "notes": "Su semántica exacta varía entre implementaciones.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0259",
@@ -5039,7 +5039,7 @@
       "examples": "SOURCE 'MODULEA';",
       "notes": "Útil para diagnósticos y documentación.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0260",
@@ -5049,7 +5049,7 @@
       "examples": "SPACE(10);",
       "notes": "Su significado depende del contexto de uso.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0261",
@@ -5059,7 +5059,7 @@
       "examples": "DECLARE FIELD SPECIFIC;",
       "notes": "Contrasta con GENERAL o DEFAULT.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0262",
@@ -5079,7 +5079,7 @@
       "examples": "START TASK_A;",
       "notes": "Debe existir un contexto válido para iniciar.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0264",
@@ -5089,7 +5089,7 @@
       "examples": "IF STATUS = 'READY' THEN ...;",
       "notes": "Su valor depende del recurso consultado.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0265",
@@ -5099,45 +5099,45 @@
       "examples": "STORE DATA INTO FILE(F);",
       "notes": "Debe respetar el formato del destino.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0266",
       "name": "STREAM",
-      "shortDescription": "Canal de datos continuo.",
-      "longDescription": "STREAM representa un flujo continuo de datos para operaciones de entrada o salida secuencial.",
-      "examples": "DECLARE S STREAM;",
-      "notes": "Útil para dispositivos o canales sin estructura fija.",
+      "shortDescription": "Fichero tratado como flujo de caracteres.",
+      "longDescription": "STREAM es un atributo de fichero. Los datos se leen y escriben con GET y PUT, que los convierten entre caracteres y el tipo de cada variable.",
+      "examples": "DECLARE SALIDA FILE STREAM OUTPUT PRINT;",
+      "notes": "Lo contrario es RECORD. STREAM es el valor por defecto.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0267",
       "name": "STRING",
-      "shortDescription": "Cadena de caracteres.",
-      "longDescription": "STRING declara una secuencia de caracteres, utilizada para texto y datos alfanuméricos.",
-      "examples": "DECLARE NAME STRING;",
-      "notes": "Puede combinarse con VARYING para longitud variable.",
+      "shortDescription": "Une los campos de una estructura.",
+      "longDescription": "STRING(x) devuelve en una sola cadena todos los elementos de una estructura o array. Aparte, la opción STRING de GET y PUT lee o escribe en una variable, no en un fichero.",
+      "examples": "LINEA = STRING(REGISTRO);\nGET STRING(LINEA) EDIT(N) (F(5));",
+      "notes": "No es un tipo de dato; las cadenas se declaran con CHAR.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0268",
       "name": "VARYING",
-      "shortDescription": "Longitud variable para cadenas o arrays.",
-      "longDescription": "VARYING permite que una cadena o arreglo cambie su longitud dinámicamente durante la ejecución.",
-      "examples": "DECLARE TEXT VARYING;",
-      "notes": "Debe especificarse longitud máxima.",
+      "shortDescription": "Cadena de longitud variable.",
+      "longDescription": "VARYING, abreviado VAR, hace que la cadena guarde su longitud actual, hasta el máximo declarado. Un prefijo de dos bytes contiene esa longitud.",
+      "examples": "DECLARE TEXTO CHAR(100) VARYING;",
+      "notes": "Equivale a un VARCHAR de DB2.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0269",
       "name": "STRUCTURE",
-      "shortDescription": "Define registro o estructura compuesta.",
-      "longDescription": "STRUCTURE declara un conjunto de campos agrupados, permitiendo modelar datos complejos.",
-      "examples": "DECLARE PERSON STRUCTURE;",
-      "notes": "Puede contener campos de distintos tipos.",
+      "shortDescription": "Conjunto de campos con niveles.",
+      "longDescription": "Una estructura agrupa campos mediante números de nivel. DEFINE STRUCTURE crea un tipo de estructura que se puede reutilizar.",
+      "examples": "DECLARE 1 CLIENTE,\n  2 CODIGO FIXED DEC(5),\n  2 NOMBRE CHAR(30);",
+      "notes": "En una declaración normal bastan los niveles; no se escribe la palabra STRUCTURE.",
       "category": "PL/I",
       "deleted": false
     },
@@ -5149,7 +5149,7 @@
       "examples": "SUBROUTINE CLEANUP; ... END;",
       "notes": "Similar a PROCEDURE pero sin retorno de valor.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0271",
@@ -5169,7 +5169,7 @@
       "examples": "DECLARE SMALLINT SUBTYPE INTEGER;",
       "notes": "Útil para alias y restricciones.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0273",
@@ -5179,7 +5179,7 @@
       "examples": "SYNC TASKS;",
       "notes": "Complementa SEMAPHORE y MONITOR.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0274",
@@ -5189,15 +5189,15 @@
       "examples": "SYNCHRONIZED SECTION;",
       "notes": "Debe usarse en entornos concurrentes.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0275",
       "name": "SYSTEM",
-      "shortDescription": "Operaciones o llamadas al sistema.",
-      "longDescription": "SYSTEM permite realizar acciones específicas del sistema operativo o entorno de ejecución.",
-      "examples": "CALL SYSTEM('DIR');",
-      "notes": "Dependiente del entorno PL/I.",
+      "shortDescription": "Acción estándar ante una condición.",
+      "longDescription": "SYSTEM en una sentencia ON pide que se aplique la acción normal del lenguaje para esa condición. Como función, SYSTEM(x) ejecuta un comando y devuelve su código.",
+      "examples": "ON ERROR SYSTEM;",
+      "notes": "ON ERROR SYSTEM evita bucles dentro de la propia unidad ON ERROR.",
       "category": "PL/I",
       "deleted": false
     },
@@ -5209,7 +5209,7 @@
       "examples": "PUT TAB;",
       "notes": "Útil para formateo de reportes.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0277",
@@ -5219,15 +5219,15 @@
       "examples": "DECLARE ITEM TAGGED;",
       "notes": "Útil para estructuras heterogéneas.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0278",
       "name": "TASK",
-      "shortDescription": "Unidad de trabajo concurrente.",
-      "longDescription": "TASK representa un hilo o proceso ligero que ejecuta operaciones concurrentes.",
-      "examples": "DECLARE T TASK;",
-      "notes": "Debe sincronizarse si accede a recursos compartidos.",
+      "shortDescription": "Variable que identifica un hilo.",
+      "longDescription": "El atributo TASK declara una variable con la información de un hilo creado con ATTACH. Sirve para esperarlo o cancelarlo.",
+      "examples": "DECLARE T1 TASK;\nATTACH PROCESO THREAD(T1);",
+      "notes": "WAIT THREAD(T1) espera a que termine.",
       "category": "PL/I",
       "deleted": false
     },
@@ -5239,7 +5239,7 @@
       "examples": "DECLARE BUF TEMPORARY;",
       "notes": "Se destruye al finalizar el bloque.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0280",
@@ -5254,10 +5254,10 @@
     {
       "id": "PL/I-0281",
       "name": "THREAD",
-      "shortDescription": "Hebra ligera de ejecución.",
-      "longDescription": "THREAD representa una unidad de ejecución concurrente, similar a TASK.",
-      "examples": "DECLARE WORKER THREAD;",
-      "notes": "Disponible solo en compiladores con soporte de concurrencia.",
+      "shortDescription": "Indica el hilo que se maneja.",
+      "longDescription": "THREAD señala la variable TASK asociada a un hilo. Se usa en ATTACH para crearlo, en WAIT para esperarlo, en CANCEL para cancelarlo y en DETACH para liberarlo.",
+      "examples": "ATTACH PROCESO THREAD(T1);\nWAIT THREAD(T1);",
+      "notes": "No es un atributo de variable.",
       "category": "PL/I",
       "deleted": false
     },
@@ -5279,7 +5279,7 @@
       "examples": "TRACE ON;",
       "notes": "Puede afectar rendimiento si se usa extensivamente.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0284",
@@ -5289,7 +5289,7 @@
       "examples": "BEGIN TRANSACTION; ... END;",
       "notes": "Debe finalizarse con COMMIT o ROLLBACK.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0285",
@@ -5299,7 +5299,7 @@
       "examples": "TRANSFER TO MODULE_B;",
       "notes": "Debe existir un destino válido.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0286",
@@ -5309,7 +5309,7 @@
       "examples": "DECLARE TMP TRANSIENT;",
       "notes": "Se destruye automáticamente al finalizar el contexto.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0287",
@@ -5319,25 +5319,25 @@
       "examples": "TRUNCATE TEXT TO 10;",
       "notes": "Debe usarse con cuidado para evitar pérdida de información.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0288",
       "name": "TYPE",
-      "shortDescription": "Declara o referencia un tipo de dato.",
-      "longDescription": "TYPE permite definir o referenciar tipos de datos, facilitando la creación de estructuras y alias.",
-      "examples": "DECLARE T TYPE INTEGER;",
-      "notes": "Puede combinarse con SUBTYPE para especialización.",
+      "shortDescription": "Declara con un tipo definido.",
+      "longDescription": "TYPE declara una variable con un tipo creado antes con DEFINE ALIAS, DEFINE STRUCTURE o DEFINE ORDINAL.",
+      "examples": "DEFINE ALIAS NOMBRE CHAR(30) VARYING;\nDECLARE CLIENTE TYPE NOMBRE;",
+      "notes": "El tipo debe estar definido antes de usarlo.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0289",
       "name": "UNION",
-      "shortDescription": "Tipo que comparte almacenamiento entre alternativas.",
-      "longDescription": "UNION declara un tipo cuyos campos comparten la misma área de memoria, permitiendo representar variantes de datos.",
-      "examples": "DECLARE U UNION;",
-      "notes": "Solo un campo es válido en cada momento.",
+      "shortDescription": "Campos que comparten memoria.",
+      "longDescription": "UNION hace que los miembros de una estructura ocupen la misma memoria, para ver un mismo dato con distintos formatos.",
+      "examples": "DECLARE 1 DATO UNION,\n  2 NUMERO FIXED BIN(31),\n  2 BYTES CHAR(4);",
+      "notes": "Equivale a REDEFINES en COBOL.",
       "category": "PL/I",
       "deleted": false
     },
@@ -5349,7 +5349,7 @@
       "examples": "DECLARE ID UNIQUE;",
       "notes": "Útil para índices y validaciones de integridad.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0291",
@@ -5359,25 +5359,25 @@
       "examples": "UNLOCK RESOURCE;",
       "notes": "Debe corresponder a un LOCK previo.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0292",
       "name": "UNSIGNED",
-      "shortDescription": "Tipo numérico sin signo.",
-      "longDescription": "UNSIGNED declara valores numéricos que no pueden ser negativos, ampliando el rango positivo disponible.",
-      "examples": "DECLARE N UNSIGNED;",
-      "notes": "Útil para contadores y tamaños.",
+      "shortDescription": "Número que no admite negativos.",
+      "longDescription": "UNSIGNED se aplica a datos FIXED BINARY. No guarda signo, así que permite valores positivos más altos en los mismos bytes.",
+      "examples": "DECLARE N FIXED BIN(32) UNSIGNED;",
+      "notes": "El valor por defecto es SIGNED.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0293",
       "name": "UPDATE",
-      "shortDescription": "Actualiza registros o estructuras.",
-      "longDescription": "UPDATE modifica el contenido de un registro o estructura previamente leído.",
-      "examples": "UPDATE FILE(F) FROM REC;",
-      "notes": "Debe combinarse con READ UPDATE para coherencia.",
+      "shortDescription": "Fichero de lectura y escritura.",
+      "longDescription": "UPDATE es un atributo de fichero RECORD. Permite leer registros y también modificarlos o borrarlos con REWRITE y DELETE.",
+      "examples": "OPEN FILE(CLIENTES) UPDATE;",
+      "notes": "No es una sentencia; la que modifica es REWRITE.",
       "category": "PL/I",
       "deleted": false
     },
@@ -5389,7 +5389,7 @@
       "examples": "USE MODULE_A;",
       "notes": "Similar a USING pero más general.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0295",
@@ -5399,7 +5399,7 @@
       "examples": "PROCEDURE P USING(A, B);",
       "notes": "Debe coincidir con la definición del llamador.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0296",
@@ -5409,25 +5409,25 @@
       "examples": "CALL VALIDATE(INPUT);",
       "notes": "Útil para evitar errores en tiempo de ejecución.",
       "category": "PL/I",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "PL/I-0297",
       "name": "VALUE",
-      "shortDescription": "Especifica valor constante.",
-      "longDescription": "VALUE asigna un valor constante a una variable o parámetro en su declaración.",
-      "examples": "DECLARE PI VALUE(3.14);",
-      "notes": "No puede modificarse en tiempo de ejecución.",
+      "shortDescription": "Constante con nombre.",
+      "longDescription": "VALUE en una declaración define una constante con nombre. Su valor no puede cambiar durante la ejecución.",
+      "examples": "DECLARE IVA FIXED DEC(3,2) VALUE(0.21);",
+      "notes": "Para un valor inicial modificable se usa INITIAL.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0298",
       "name": "VARIABLE",
-      "shortDescription": "Identificador que contiene datos cambiantes.",
-      "longDescription": "VARIABLE declara un elemento cuyo valor puede cambiar durante la ejecución del programa.",
-      "examples": "DECLARE X VARIABLE;",
-      "notes": "Contrasta con VALUE o CONSTANT.",
+      "shortDescription": "Variable de tipo fichero, entrada o etiqueta.",
+      "longDescription": "VARIABLE se usa con FILE, ENTRY o LABEL. Indica que el nombre no es un fichero, entrada o etiqueta concretos, sino una variable a la que se asignan.",
+      "examples": "DECLARE F FILE VARIABLE;\nF = ENTRADA;",
+      "notes": "En el resto de declaraciones no hace falta y se ignora.",
       "category": "PL/I",
       "deleted": false
     },
@@ -5444,30 +5444,30 @@
     {
       "id": "PL/I-0300",
       "name": "WHEN",
-      "shortDescription": "Rama dentro de CASE o condiciones.",
-      "longDescription": "WHEN define una rama dentro de SELECT o CASE, ejecutándose cuando la condición coincide.",
-      "examples": "WHEN(1) PUT('UNO');",
-      "notes": "Debe acompañarse de OTHERWISE.",
+      "shortDescription": "Alternativa de un SELECT.",
+      "longDescription": "WHEN indica un valor o una condición dentro de SELECT y la acción que se ejecuta si coincide. Admite varios valores separados por comas.",
+      "examples": "SELECT;\n  WHEN (N < 0) CALL NEGATIVO;\n  OTHERWISE CALL RESTO;\nEND;",
+      "notes": "Solo se ejecuta el primer WHEN que coincide.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0301",
       "name": "WHILE",
-      "shortDescription": "Bucle que se repite mientras la condición sea verdadera.",
-      "longDescription": "WHILE ejecuta un bloque repetidamente mientras la condición especificada sea verdadera.",
-      "examples": "WHILE X < 10 DO X = X + 1;",
-      "notes": "Debe evitar condiciones que nunca cambian.",
+      "shortDescription": "Repite mientras se cumpla una condición.",
+      "longDescription": "WHILE se usa en DO. La condición se comprueba antes de cada vuelta, así que el grupo puede no ejecutarse nunca.",
+      "examples": "DO WHILE(X < 10);\n  X = X + 1;\nEND;",
+      "notes": "UNTIL comprueba la condición al final de cada vuelta.",
       "category": "PL/I",
       "deleted": false
     },
     {
       "id": "PL/I-0302",
       "name": "WRITE",
-      "shortDescription": "Escribe datos en archivo o dispositivo.",
-      "longDescription": "WRITE envía datos a un archivo, dispositivo o salida estándar, respetando el formato declarado.",
-      "examples": "WRITE FILE(F) FROM REC;",
-      "notes": "Debe abrirse el archivo en modo OUTPUT.",
+      "shortDescription": "Graba un registro completo.",
+      "longDescription": "WRITE escribe en un fichero RECORD el contenido de la variable indicada en FROM, sin convertir los datos.",
+      "examples": "WRITE FILE(SALIDA) FROM(REGISTRO);",
+      "notes": "En ficheros con clave se añade KEYFROM.",
       "category": "PL/I",
       "deleted": false
     },
@@ -6699,6 +6699,736 @@
       "examples": "IF (val < 0) ERROR STOP 'Error: valor negativo no permitido'",
       "notes": "A diferencia de STOP, comunica un código de salida distinto de cero a los scripts del sistema o JCL.",
       "category": "FORTRAN",
+      "deleted": false
+    },
+    {
+      "id": "COBOL-0108",
+      "name": "COPY",
+      "shortDescription": "Incluye código de una librería.",
+      "longDescription": "COPY inserta en el programa, al compilar, un miembro de una librería. Se usa para compartir descripciones de registros y rutinas. REPLACING cambia textos al insertarlo.",
+      "examples": "COPY CLIENTE.\nCOPY CLIENTE REPLACING ==:PRE:== BY ==WS==.",
+      "notes": "La librería se indica en la DD SYSLIB de la compilación.",
+      "category": "COBOL",
+      "deleted": false
+    },
+    {
+      "id": "COBOL-0109",
+      "name": "FILLER",
+      "shortDescription": "Campo sin nombre.",
+      "longDescription": "FILLER reserva espacio en un registro para datos que el programa no necesita nombrar, como separadores o zonas sin usar.",
+      "examples": "01 WS-LINEA.\n   05 FILLER    PIC X(10) VALUE SPACES.\n   05 WS-NOMBRE PIC X(30).",
+      "notes": "Se puede omitir la palabra FILLER y dejar solo el nivel.",
+      "category": "COBOL",
+      "deleted": false
+    },
+    {
+      "id": "COBOL-0110",
+      "name": "LOCAL-STORAGE",
+      "shortDescription": "Datos que se crean en cada llamada.",
+      "longDescription": "LOCAL-STORAGE SECTION define variables que se reservan e inicializan de nuevo en cada llamada al programa y se liberan al terminar.",
+      "examples": "LOCAL-STORAGE SECTION.\n01 LS-CONTADOR PIC 9(4) COMP VALUE 0.",
+      "notes": "En WORKING-STORAGE los valores se conservan entre llamadas.",
+      "category": "COBOL",
+      "deleted": false
+    },
+    {
+      "id": "COBOL-0111",
+      "name": "ROUNDED",
+      "shortDescription": "Redondea el resultado de un cálculo.",
+      "longDescription": "ROUNDED redondea la última cifra cuando el resultado tiene más decimales que el campo receptor. Se usa en COMPUTE, ADD, SUBTRACT, MULTIPLY y DIVIDE.",
+      "examples": "COMPUTE WS-IVA ROUNDED = WS-BASE * 0.21",
+      "notes": "Sin ROUNDED, los decimales sobrantes se cortan.",
+      "category": "COBOL",
+      "deleted": false
+    },
+    {
+      "id": "COBOL-0112",
+      "name": "ON SIZE ERROR",
+      "shortDescription": "Trata un resultado que no cabe.",
+      "longDescription": "ON SIZE ERROR se ejecuta cuando el resultado de una operación no cabe en el campo o cuando se divide por cero. En ese caso el campo receptor no cambia.",
+      "examples": "COMPUTE WS-TOTAL = WS-A / WS-B\n   ON SIZE ERROR DISPLAY 'ERROR EN CALCULO'\nEND-COMPUTE",
+      "notes": "Sin esta frase, el resultado puede quedar truncado sin aviso.",
+      "category": "COBOL",
+      "deleted": false
+    },
+    {
+      "id": "COBOL-0113",
+      "name": "INVALID KEY",
+      "shortDescription": "Trata un error de clave.",
+      "longDescription": "INVALID KEY se ejecuta cuando READ, WRITE, REWRITE, DELETE o START fallan por la clave en ficheros indexados o relativos, por ejemplo si no existe o está duplicada.",
+      "examples": "READ CLIENTES\n   INVALID KEY DISPLAY 'CLIENTE NO EXISTE'\nEND-READ",
+      "notes": "El FILE STATUS indica el motivo exacto.",
+      "category": "COBOL",
+      "deleted": false
+    },
+    {
+      "id": "COBOL-0114",
+      "name": "AT END",
+      "shortDescription": "Detecta el final de un fichero.",
+      "longDescription": "AT END se ejecuta cuando un READ secuencial ya no encuentra más registros. También se usa en SEARCH cuando se acaba la tabla.",
+      "examples": "READ ENTRADA\n   AT END MOVE 'S' TO WS-FIN\nEND-READ",
+      "notes": "Equivale a un FILE STATUS 10.",
+      "category": "COBOL",
+      "deleted": false
+    },
+    {
+      "id": "COBOL-0115",
+      "name": "66 LEVEL",
+      "shortDescription": "Agrupa campos con otro nombre.",
+      "longDescription": "El nivel 66 se usa con RENAMES para dar un nombre adicional a varios campos seguidos de un registro.",
+      "examples": "01 WS-FECHA.\n   05 WS-ANO PIC 9(4).\n   05 WS-MES PIC 99.\n   05 WS-DIA PIC 99.\n66 WS-ANO-MES RENAMES WS-ANO THRU WS-MES.",
+      "notes": "Debe ir justo después de la última descripción del registro.",
+      "category": "COBOL",
+      "deleted": false
+    },
+    {
+      "id": "COBOL-0116",
+      "name": "77 LEVEL",
+      "shortDescription": "Variable independiente.",
+      "longDescription": "El nivel 77 define un dato elemental que no pertenece a ningún grupo y no se puede subdividir.",
+      "examples": "77 WS-CONTADOR PIC 9(5) COMP-3 VALUE 0.",
+      "notes": "Un nivel 01 elemental cumple la misma función.",
+      "category": "COBOL",
+      "deleted": false
+    },
+    {
+      "id": "COBOL-0117",
+      "name": "COMP-5",
+      "shortDescription": "Binario nativo.",
+      "longDescription": "COMP-5 guarda el número en binario y permite todos los valores que caben en sus bytes, sin limitarse a los dígitos de la PICTURE.",
+      "examples": "05 WS-LONGITUD PIC S9(9) COMP-5.",
+      "notes": "Es útil para datos que se intercambian con C, CICS o servicios del sistema.",
+      "category": "COBOL",
+      "deleted": false
+    },
+    {
+      "id": "COBOL-0118",
+      "name": "CONTINUE",
+      "shortDescription": "Sentencia que no hace nada.",
+      "longDescription": "CONTINUE se escribe donde hace falta una sentencia pero no hay nada que ejecutar.",
+      "examples": "IF WS-COD = SPACES\n   CONTINUE\nELSE\n   PERFORM PROCESAR\nEND-IF",
+      "notes": "A diferencia de NEXT SENTENCE, no salta al siguiente punto.",
+      "category": "COBOL",
+      "deleted": false
+    },
+    {
+      "id": "COBOL-0119",
+      "name": "FUNCTION",
+      "shortDescription": "Llama a una función intrínseca.",
+      "longDescription": "FUNCTION usa una función incluida en COBOL. Las hay matemáticas, de texto y de fechas, como UPPER-CASE, NUMVAL o INTEGER-OF-DATE.",
+      "examples": "MOVE FUNCTION UPPER-CASE(WS-NOMBRE) TO WS-NOMBRE\nCOMPUTE WS-LARGO = FUNCTION LENGTH(WS-TEXTO)",
+      "notes": "El resultado es temporal y no se puede usar como campo receptor.",
+      "category": "COBOL",
+      "deleted": false
+    },
+    {
+      "id": "COBOL-0120",
+      "name": "JUSTIFIED",
+      "shortDescription": "Alinea un texto a la derecha.",
+      "longDescription": "JUSTIFIED RIGHT, abreviado JUST, hace que un campo de texto se rellene desde la derecha al recibir un MOVE.",
+      "examples": "05 WS-TITULO PIC X(20) JUSTIFIED RIGHT.",
+      "notes": "No se puede usar en campos numéricos ni editados.",
+      "category": "COBOL",
+      "deleted": false
+    },
+    {
+      "id": "COBOL-0121",
+      "name": "DECLARATIVES",
+      "shortDescription": "Rutinas para tratar excepciones.",
+      "longDescription": "DECLARATIVES agrupa al inicio de la PROCEDURE DIVISION las secciones que se ejecutan solas cuando ocurre un error, por ejemplo de E/S. Cada una empieza con USE.",
+      "examples": "PROCEDURE DIVISION.\nDECLARATIVES.\nERR-ENT SECTION.\n    USE AFTER ERROR PROCEDURE ON ENTRADA.\nERR-ENT-1.\n    DISPLAY 'ERROR ' WS-STATUS.\nEND DECLARATIVES.",
+      "notes": "Si se usan, el resto de la división también debe organizarse en secciones.",
+      "category": "COBOL",
+      "deleted": false
+    },
+    {
+      "id": "JCL-0051",
+      "name": "IF/THEN/ELSE/ENDIF",
+      "shortDescription": "Ejecuta pasos según una condición.",
+      "longDescription": "Permite decidir qué pasos se ejecutan según el código de retorno o el abend de pasos anteriores.",
+      "examples": "//COMP   IF (STEP1.RC = 0) THEN\n//STEP2  EXEC PGM=PROG2\n//       ELSE\n//STEP3  EXEC PGM=PROG3\n//       ENDIF",
+      "notes": "Es más fácil de leer que COND, porque la condición indica cuándo se ejecuta el paso.",
+      "category": "JCL",
+      "deleted": false
+    },
+    {
+      "id": "JCL-0052",
+      "name": "GDG",
+      "shortDescription": "Grupo de generaciones de un fichero.",
+      "longDescription": "Un GDG conserva varias versiones de un fichero con el mismo nombre. (0) es la actual, (-1) la anterior y (+1) una nueva.",
+      "examples": "//SALIDA DD DSN=MI.GDG(+1),DISP=(NEW,CATLG),\n//          UNIT=SYSDA,SPACE=(TRK,(5,5))\n//ENTRADA DD DSN=MI.GDG(0),DISP=SHR",
+      "notes": "La base se crea antes con DEFINE GDG de IDCAMS.",
+      "category": "JCL",
+      "deleted": false
+    },
+    {
+      "id": "JCL-0053",
+      "name": "RESTART",
+      "shortDescription": "Reinicia el job en un paso.",
+      "longDescription": "RESTART se indica en la sentencia JOB para empezar la ejecución en un paso concreto. Si el paso está dentro de un procedimiento se escribe paso.pasoproc.",
+      "examples": "//JOB1 JOB (CTA),'PRUEBA',CLASS=A,RESTART=STEP3\n//JOB2 JOB (CTA),'PRUEBA',CLASS=A,RESTART=STEP2.PASO1",
+      "notes": "Conviene revisar los ficheros temporales y los GDG creados en los pasos que se saltan.",
+      "category": "JCL",
+      "deleted": false
+    },
+    {
+      "id": "JCL-0054",
+      "name": "JCLLIB",
+      "shortDescription": "Librerías de procedimientos del job.",
+      "longDescription": "JCLLIB indica en qué librerías propias se buscan los PROC y los INCLUDE, y en qué orden, antes de mirar en las del sistema.",
+      "examples": "//LIBS JCLLIB ORDER=(MI.PROCLIB,OTRA.PROCLIB)",
+      "notes": "Va después de la sentencia JOB y antes del primer EXEC.",
+      "category": "JCL",
+      "deleted": false
+    },
+    {
+      "id": "JCL-0055",
+      "name": "IKJEFT01",
+      "shortDescription": "Ejecuta comandos TSO en batch.",
+      "longDescription": "IKJEFT01 es el programa monitor de TSO. En un job permite ejecutar comandos TSO, programas DB2 y REXX.",
+      "examples": "//STEP1    EXEC PGM=IKJEFT01\n//SYSTSPRT DD SYSOUT=*\n//SYSTSIN  DD *\n  DSN SYSTEM(DB2A)\n  RUN PROGRAM(PGM001) PLAN(PLAN01)\n  END\n/*",
+      "notes": "Los comandos se escriben en SYSTSIN y la salida aparece en SYSTSPRT.",
+      "category": "JCL",
+      "deleted": false
+    },
+    {
+      "id": "JCL-0056",
+      "name": "DUMMY",
+      "shortDescription": "Fichero ficticio.",
+      "longDescription": "DUMMY hace que la DD no use ningún dataset real. Lo que se escribe se descarta y al leer se obtiene fin de fichero.",
+      "examples": "//SALIDA DD DUMMY\n//SYSIN  DD DUMMY",
+      "notes": "DSN=NULLFILE tiene el mismo efecto.",
+      "category": "JCL",
+      "deleted": false
+    },
+    {
+      "id": "CICS-0051",
+      "name": "RESP",
+      "shortDescription": "Resultado de un comando CICS.",
+      "longDescription": "RESP guarda en una variable el resultado del comando. Se compara con DFHRESP(NORMAL), DFHRESP(NOTFND) y otras condiciones.",
+      "examples": "EXEC CICS READ FILE('CLIENTES') INTO(WS-REG)\n     RIDFLD(WS-COD) RESP(WS-RESP)\nEND-EXEC\nIF WS-RESP = DFHRESP(NOTFND) ...",
+      "notes": "La variable se define como PIC S9(8) COMP.",
+      "category": "CICS",
+      "deleted": false
+    },
+    {
+      "id": "CICS-0052",
+      "name": "RESP2",
+      "shortDescription": "Detalle del resultado de un comando.",
+      "longDescription": "RESP2 acompaña a RESP y da un código adicional que indica el motivo exacto cuando una condición puede tener varias causas.",
+      "examples": "EXEC CICS LINK PROGRAM('PGM002')\n     RESP(WS-RESP) RESP2(WS-RESP2)\nEND-EXEC",
+      "notes": "Su significado depende del comando; se consulta en el manual de cada uno.",
+      "category": "CICS",
+      "deleted": false
+    },
+    {
+      "id": "CICS-0053",
+      "name": "CHANNEL",
+      "shortDescription": "Conjunto de containers.",
+      "longDescription": "Un canal agrupa varios containers para pasar datos entre programas o transacciones. Se usa en LINK, XCTL, START y RETURN TRANSID.",
+      "examples": "EXEC CICS LINK PROGRAM('PGM002')\n     CHANNEL('CANAL1')\nEND-EXEC",
+      "notes": "Evita el límite de 32 KB de la COMMAREA.",
+      "category": "CICS",
+      "deleted": false
+    },
+    {
+      "id": "CICS-0054",
+      "name": "CONTAINER",
+      "shortDescription": "Bloque de datos con nombre.",
+      "longDescription": "Un container guarda datos dentro de un canal. Se escribe con PUT CONTAINER y se lee con GET CONTAINER.",
+      "examples": "EXEC CICS PUT CONTAINER('CLIENTE')\n     CHANNEL('CANAL1') FROM(WS-CLIENTE)\nEND-EXEC\nEXEC CICS GET CONTAINER('CLIENTE')\n     CHANNEL('CANAL1') INTO(WS-CLIENTE)\nEND-EXEC",
+      "notes": "Un canal puede tener tantos containers como haga falta.",
+      "category": "CICS",
+      "deleted": false
+    },
+    {
+      "id": "CICS-0055",
+      "name": "EXEC CICS ASSIGN",
+      "shortDescription": "Obtiene datos del entorno.",
+      "longDescription": "ASSIGN devuelve valores del entorno de la tarea, como el usuario, el nombre de la región CICS o el programa que la llamó.",
+      "examples": "EXEC CICS ASSIGN USERID(WS-USUARIO)\n     APPLID(WS-APPLID)\nEND-EXEC",
+      "notes": "Se pueden pedir varios valores en el mismo comando.",
+      "category": "CICS",
+      "deleted": false
+    },
+    {
+      "id": "CICS-0056",
+      "name": "EXEC CICS STARTBR",
+      "shortDescription": "Inicia la lectura secuencial de un fichero.",
+      "longDescription": "STARTBR sitúa la lectura en una clave para recorrer un fichero VSAM. No devuelve ningún registro; se leen después con READNEXT o READPREV.",
+      "examples": "EXEC CICS STARTBR FILE('CLIENTES')\n     RIDFLD(WS-COD) GTEQ RESP(WS-RESP)\nEND-EXEC",
+      "notes": "El recorrido se cierra con ENDBR.",
+      "category": "CICS",
+      "deleted": false
+    },
+    {
+      "id": "CICS-0057",
+      "name": "EXEC CICS READNEXT",
+      "shortDescription": "Lee el siguiente registro.",
+      "longDescription": "READNEXT lee en orden el siguiente registro de un recorrido abierto con STARTBR y actualiza la clave en RIDFLD.",
+      "examples": "EXEC CICS READNEXT FILE('CLIENTES')\n     INTO(WS-REG) RIDFLD(WS-COD) RESP(WS-RESP)\nEND-EXEC",
+      "notes": "Al terminar el fichero devuelve la condición ENDFILE.",
+      "category": "CICS",
+      "deleted": false
+    },
+    {
+      "id": "CICS-0058",
+      "name": "EXEC CICS ABEND",
+      "shortDescription": "Termina la tarea con error.",
+      "longDescription": "ABEND finaliza la transacción de forma anormal con el código de cuatro caracteres indicado en ABCODE. CICS deshace los cambios pendientes.",
+      "examples": "EXEC CICS ABEND ABCODE('E001') END-EXEC",
+      "notes": "Con NODUMP no se genera volcado.",
+      "category": "CICS",
+      "deleted": false
+    },
+    {
+      "id": "PL/I-0304",
+      "name": "PICTURE",
+      "shortDescription": "Formato de un campo carácter a carácter.",
+      "longDescription": "PICTURE, abreviado PIC, describe cada posición de un dato: 9 es un dígito, X cualquier carácter, Z un dígito sin ceros a la izquierda y V el punto decimal supuesto.",
+      "examples": "DECLARE IMPORTE PIC 'ZZZ.ZZ9V,99';\nDECLARE CODIGO PIC '99999';",
+      "notes": "Se usa para leer datos numéricos en formato texto y para editar informes.",
+      "category": "PL/I",
+      "deleted": false
+    },
+    {
+      "id": "PL/I-0305",
+      "name": "SUBSTR",
+      "shortDescription": "Extrae parte de una cadena.",
+      "longDescription": "SUBSTR(x, inicio, longitud) devuelve un trozo de la cadena x. A la izquierda del igual sirve para cambiar solo esa parte.",
+      "examples": "MES = SUBSTR(FECHA, 5, 2);\nSUBSTR(FECHA, 5, 2) = '12';",
+      "notes": "Si se omite la longitud, llega hasta el final.",
+      "category": "PL/I",
+      "deleted": false
+    },
+    {
+      "id": "PL/I-0306",
+      "name": "ONCODE",
+      "shortDescription": "Código de la última condición.",
+      "longDescription": "ONCODE() devuelve el número que identifica el error o la condición que se ha producido. Se consulta dentro de una unidad ON.",
+      "examples": "ON ERROR BEGIN;\n  ON ERROR SYSTEM;\n  PUT SKIP LIST('ONCODE =', ONCODE());\nEND;",
+      "notes": "Los códigos se explican en el manual de mensajes de PL/I.",
+      "category": "PL/I",
+      "deleted": false
+    },
+    {
+      "id": "PL/I-0307",
+      "name": "ENDFILE",
+      "shortDescription": "Condición de fin de fichero.",
+      "longDescription": "ENDFILE se activa cuando un GET o READ intenta leer después del último dato. Se trata con ON ENDFILE(fichero).",
+      "examples": "ON ENDFILE(ENTRADA) FIN = '1'B;\nREAD FILE(ENTRADA) INTO(REG);\nDO WHILE(^FIN);\n  READ FILE(ENTRADA) INTO(REG);\nEND;",
+      "notes": "Si no hay unidad ON, se activa la condición ERROR.",
+      "category": "PL/I",
+      "deleted": false
+    },
+    {
+      "id": "PL/I-0308",
+      "name": "BEGIN",
+      "shortDescription": "Abre un bloque con variables propias.",
+      "longDescription": "BEGIN inicia un bloque que termina con END y puede tener sus propias variables. Se usa mucho en las unidades ON.",
+      "examples": "BEGIN;\n  DECLARE TABLA(N) CHAR(10);\n  CALL PROCESAR(TABLA);\nEND;",
+      "notes": "Un grupo DO solo agrupa sentencias, sin crear un ámbito nuevo.",
+      "category": "PL/I",
+      "deleted": false
+    },
+    {
+      "id": "PL/I-0309",
+      "name": "POINTER",
+      "shortDescription": "Variable que contiene una dirección.",
+      "longDescription": "POINTER, abreviado PTR, guarda la dirección de un dato. Junto con BASED permite acceder a una zona de memoria con el formato que se quiera.",
+      "examples": "DECLARE P POINTER;\nDECLARE NODO CHAR(80) BASED(P);\nP = ADDR(BUFFER);",
+      "notes": "NULL() indica que el puntero no señala a nada.",
+      "category": "PL/I",
+      "deleted": false
+    },
+    {
+      "id": "DB2-0051",
+      "name": "SQLCA",
+      "shortDescription": "Área de comunicación de SQL.",
+      "longDescription": "La SQLCA es la estructura que DB2 rellena tras cada sentencia SQL. Contiene SQLCODE, SQLSTATE, SQLERRMC y SQLERRD.",
+      "examples": "EXEC SQL INCLUDE SQLCA END-EXEC.\nIF SQLCODE < 0 DISPLAY SQLERRMC",
+      "notes": "SQLERRD(3) indica las filas afectadas por INSERT, UPDATE o DELETE.",
+      "category": "DB2",
+      "deleted": false
+    },
+    {
+      "id": "DB2-0052",
+      "name": "DBRM",
+      "shortDescription": "Módulo con las sentencias SQL.",
+      "longDescription": "El DBRM contiene las sentencias SQL extraídas del programa al precompilar o compilar. Es la entrada del BIND, que crea el package.",
+      "examples": "//DBRMLIB DD DSN=MI.DBRMLIB(PGM001),DISP=SHR",
+      "notes": "Si el DBRM y el módulo de carga no son de la misma compilación se produce un -805 o un -818.",
+      "category": "DB2",
+      "deleted": false
+    },
+    {
+      "id": "DB2-0053",
+      "name": "NULL",
+      "shortDescription": "Ausencia de valor.",
+      "longDescription": "NULL indica que una columna no tiene valor. No es cero ni espacios. Se consulta con IS NULL o IS NOT NULL, nunca con el signo igual.",
+      "examples": "SELECT * FROM CLIENTES WHERE FECHA_BAJA IS NULL;\nFETCH C1 INTO :WS-FECHA :IND-FECHA",
+      "notes": "En el programa hace falta una variable indicadora; si falta se produce un -305.",
+      "category": "DB2",
+      "deleted": false
+    },
+    {
+      "id": "DB2-0054",
+      "name": "TRIGGER",
+      "shortDescription": "Acción automática sobre una tabla.",
+      "longDescription": "Un trigger ejecuta SQL automáticamente cuando se inserta, modifica o borra en una tabla o vista. Puede actuar antes o después del cambio.",
+      "examples": "CREATE TRIGGER TR_STOCK\n  AFTER INSERT ON PEDIDOS\n  REFERENCING NEW AS N\n  FOR EACH ROW MODE DB2SQL\n  UPDATE STOCK SET CANT = CANT - N.CANT\n   WHERE COD = N.COD",
+      "notes": "Se ejecuta en la misma unidad de trabajo que la sentencia que lo activa.",
+      "category": "DB2",
+      "deleted": false
+    },
+    {
+      "id": "DB2-0055",
+      "name": "STORED PROCEDURE",
+      "shortDescription": "Programa guardado en el servidor DB2.",
+      "longDescription": "Un procedimiento almacenado es un programa que se ejecuta en DB2 y se llama con CALL. Puede estar escrito en SQL o en lenguajes como COBOL.",
+      "examples": "EXEC SQL\n  CALL ALTA_CLIENTE(:WS-COD, :WS-NOMBRE, :WS-RC)\nEND-EXEC",
+      "notes": "Reduce el tráfico de red, porque una sola llamada ejecuta varias sentencias.",
+      "category": "DB2",
+      "deleted": false
+    },
+    {
+      "id": "IMS-0001",
+      "name": "PCB",
+      "shortDescription": "Bloque de comunicación del programa.",
+      "longDescription": "La PCB indica al programa qué base de datos o terminal puede usar. Después de cada llamada DL/I contiene el código de estado, el nivel y el segmento leído.",
+      "examples": "LINKAGE SECTION.\n01 DB-PCB.\n   05 PCB-DBD     PIC X(8).\n   05 PCB-NIVEL   PIC XX.\n   05 PCB-STATUS  PIC XX.",
+      "notes": "El código de estado en blanco significa que la llamada fue correcta.",
+      "category": "IMS",
+      "deleted": false
+    },
+    {
+      "id": "IMS-0002",
+      "name": "PSB",
+      "shortDescription": "Bloque de especificación del programa.",
+      "longDescription": "El PSB describe lo que un programa puede usar en IMS. Contiene una o más PCB, con sus segmentos y permisos.",
+      "examples": "PCB    TYPE=DB,DBDNAME=CLIDBD,PROCOPT=A,KEYLEN=10\nSENSEG NAME=CLIENTE,PARENT=0\nPSBGEN LANG=COBOL,PSBNAME=PGM001\nEND",
+      "notes": "Se genera con la utilidad PSBGEN.",
+      "category": "IMS",
+      "deleted": false
+    },
+    {
+      "id": "IMS-0003",
+      "name": "DBD",
+      "shortDescription": "Descripción de una base de datos IMS.",
+      "longDescription": "La DBD define la base de datos: su organización, los segmentos, su jerarquía y los campos clave.",
+      "examples": "DBD   NAME=CLIDBD,ACCESS=(HIDAM,VSAM)\nSEGM  NAME=CLIENTE,PARENT=0,BYTES=80\nFIELD NAME=(CODCLI,SEQ,U),BYTES=5,START=1",
+      "notes": "Se genera con la utilidad DBDGEN.",
+      "category": "IMS",
+      "deleted": false
+    },
+    {
+      "id": "IMS-0004",
+      "name": "SSA",
+      "shortDescription": "Argumento de búsqueda de segmento.",
+      "longDescription": "La SSA indica qué segmento se busca. Sin calificar lleva solo el nombre; calificada añade un campo, un operador y un valor.",
+      "examples": "Sin calificar:  'CLIENTE  '\nCalificada:     'CLIENTE (CODCLI   =00001)'",
+      "notes": "El nombre del segmento y el del campo ocupan siempre 8 caracteres.",
+      "category": "IMS",
+      "deleted": false
+    },
+    {
+      "id": "IMS-0005",
+      "name": "GU",
+      "shortDescription": "Lee un segmento concreto.",
+      "longDescription": "GU (Get Unique) lee directamente el segmento que cumple las SSA y deja ahí la posición para seguir leyendo.",
+      "examples": "CALL 'CBLTDLI' USING GU DB-PCB IO-AREA SSA-CLIENTE",
+      "notes": "Si no existe, devuelve el estado GE.",
+      "category": "IMS",
+      "deleted": false
+    },
+    {
+      "id": "IMS-0006",
+      "name": "GN",
+      "shortDescription": "Lee el siguiente segmento.",
+      "longDescription": "GN (Get Next) avanza en orden jerárquico desde la posición actual. Con SSA salta al siguiente segmento de ese tipo.",
+      "examples": "CALL 'CBLTDLI' USING GN DB-PCB IO-AREA",
+      "notes": "Al llegar al final devuelve el estado GB.",
+      "category": "IMS",
+      "deleted": false
+    },
+    {
+      "id": "IMS-0007",
+      "name": "GNP",
+      "shortDescription": "Lee el siguiente segmento del mismo padre.",
+      "longDescription": "GNP (Get Next in Parent) lee solo los segmentos que dependen del padre leído antes con GU o GN.",
+      "examples": "CALL 'CBLTDLI' USING GNP DB-PCB IO-AREA SSA-PEDIDO",
+      "notes": "Cuando no quedan más hijos devuelve GE.",
+      "category": "IMS",
+      "deleted": false
+    },
+    {
+      "id": "IMS-0008",
+      "name": "GHU",
+      "shortDescription": "Lee un segmento para modificarlo.",
+      "longDescription": "GHU (Get Hold Unique) hace lo mismo que GU y además retiene el segmento para poder cambiarlo con REPL o borrarlo con DLET.",
+      "examples": "CALL 'CBLTDLI' USING GHU DB-PCB IO-AREA SSA-CLIENTE",
+      "notes": "GHN y GHNP son las formas equivalentes de GN y GNP.",
+      "category": "IMS",
+      "deleted": false
+    },
+    {
+      "id": "IMS-0009",
+      "name": "ISRT",
+      "shortDescription": "Inserta un segmento.",
+      "longDescription": "ISRT añade un segmento nuevo o carga una base de datos. Las SSA indican el padre, y la última, sin calificar, el segmento que se inserta.",
+      "examples": "CALL 'CBLTDLI' USING ISRT DB-PCB IO-AREA\n     SSA-CLIENTE SSA-PEDIDO-SIN-CALIF",
+      "notes": "Si ya existe devuelve el estado II.",
+      "category": "IMS",
+      "deleted": false
+    },
+    {
+      "id": "IMS-0010",
+      "name": "REPL",
+      "shortDescription": "Modifica un segmento.",
+      "longDescription": "REPL reemplaza el contenido del segmento leído antes con una llamada Get Hold.",
+      "examples": "CALL 'CBLTDLI' USING GHU DB-PCB IO-AREA SSA-CLIENTE\nMOVE WS-NOMBRE TO CLI-NOMBRE\nCALL 'CBLTDLI' USING REPL DB-PCB IO-AREA",
+      "notes": "No se puede cambiar el campo clave del segmento.",
+      "category": "IMS",
+      "deleted": false
+    },
+    {
+      "id": "IMS-0011",
+      "name": "DLET",
+      "shortDescription": "Borra un segmento.",
+      "longDescription": "DLET elimina el segmento leído antes con una llamada Get Hold.",
+      "examples": "CALL 'CBLTDLI' USING GHU DB-PCB IO-AREA SSA-CLIENTE\nCALL 'CBLTDLI' USING DLET DB-PCB IO-AREA",
+      "notes": "También se borran todos los segmentos que dependen de él.",
+      "category": "IMS",
+      "deleted": false
+    },
+    {
+      "id": "IMS-0012",
+      "name": "CHKP",
+      "shortDescription": "Punto de control.",
+      "longDescription": "CHKP confirma los cambios realizados y guarda un punto desde el que se puede reiniciar el programa. La forma simbólica guarda además áreas de datos.",
+      "examples": "CALL 'CBLTDLI' USING CHKP IO-PCB LONG-IO CHKP-ID\n     LONG-AREA1 AREA1",
+      "notes": "Tras un CHKP se pierde la posición en la base de datos.",
+      "category": "IMS",
+      "deleted": false
+    },
+    {
+      "id": "IMS-0013",
+      "name": "XRST",
+      "shortDescription": "Reinicio desde un punto de control.",
+      "longDescription": "XRST se llama al empezar el programa. En una ejecución normal no hace nada; en un reinicio recupera las áreas guardadas por el CHKP simbólico.",
+      "examples": "CALL 'CBLTDLI' USING XRST IO-PCB LONG-IO WS-REINICIO\n     LONG-AREA1 AREA1",
+      "notes": "Es obligatorio si se usa CHKP simbólico.",
+      "category": "IMS",
+      "deleted": false
+    },
+    {
+      "id": "IMS-0014",
+      "name": "SEGMENT",
+      "shortDescription": "Unidad de datos de IMS.",
+      "longDescription": "Un segmento es la unidad mínima que se lee o escribe en una base IMS. Los segmentos se organizan en forma de árbol, con un segmento raíz y sus dependientes.",
+      "examples": "CLIENTE            (raíz)\n  PEDIDO           (hijo)\n    LINEA          (nieto)\n  DIRECCION        (hijo)",
+      "notes": "Equivale, de forma aproximada, a una fila de una tabla.",
+      "category": "IMS",
+      "deleted": false
+    },
+    {
+      "id": "REXX-0001",
+      "name": "SAY",
+      "shortDescription": "Muestra un texto.",
+      "longDescription": "SAY escribe una línea en la pantalla. En batch con IKJEFT01, la salida va a SYSTSPRT.",
+      "examples": "SAY 'Hola,' nombre\nSAY 'Total:' a + b",
+      "notes": "Dos valores separados por un espacio se unen con un espacio.",
+      "category": "REXX",
+      "deleted": false
+    },
+    {
+      "id": "REXX-0002",
+      "name": "PARSE",
+      "shortDescription": "Divide un texto en variables.",
+      "longDescription": "PARSE reparte un dato entre varias variables según una plantilla. El dato puede venir de ARG, PULL, VAR, VALUE o SOURCE.",
+      "examples": "PARSE VAR linea codigo nombre resto\nPARSE UPPER ARG dsn .",
+      "notes": "Con UPPER lo pasa antes a mayúsculas. Un punto descarta esa parte.",
+      "category": "REXX",
+      "deleted": false
+    },
+    {
+      "id": "REXX-0003",
+      "name": "ARG",
+      "shortDescription": "Recoge los parámetros.",
+      "longDescription": "ARG guarda en variables los argumentos que recibe el programa o la rutina, en mayúsculas.",
+      "examples": "ARG dsn opcion .\nIF dsn = '' THEN SAY 'Falta el dataset'",
+      "notes": "Equivale a PARSE UPPER ARG. Para respetar las minúsculas se usa PARSE ARG.",
+      "category": "REXX",
+      "deleted": false
+    },
+    {
+      "id": "REXX-0004",
+      "name": "PULL",
+      "shortDescription": "Lee de la cola o del teclado.",
+      "longDescription": "PULL toma la primera línea de la pila de datos y la pasa a mayúsculas. Si la pila está vacía, espera lo que escriba el usuario.",
+      "examples": "SAY '¿Continuar? (S/N)'\nPULL respuesta",
+      "notes": "PARSE PULL conserva las minúsculas.",
+      "category": "REXX",
+      "deleted": false
+    },
+    {
+      "id": "REXX-0005",
+      "name": "PUSH",
+      "shortDescription": "Añade al principio de la cola.",
+      "longDescription": "PUSH pone una línea al principio de la pila de datos, de modo que es la primera que se leerá con PULL.",
+      "examples": "PUSH 'primero'\nPUSH 'segundo'\nPULL x      /* x = SEGUNDO */",
+      "notes": "El orden es LIFO: el último en entrar es el primero en salir.",
+      "category": "REXX",
+      "deleted": false
+    },
+    {
+      "id": "REXX-0006",
+      "name": "QUEUE",
+      "shortDescription": "Añade al final de la cola.",
+      "longDescription": "QUEUE pone una línea al final de la pila de datos. Se lee en el mismo orden en que se añadió.",
+      "examples": "QUEUE 'linea 1'\nQUEUE 'linea 2'\n\"EXECIO\" QUEUED() \"DISKW SALIDA (FINIS\"",
+      "notes": "La función QUEUED() indica cuántas líneas hay.",
+      "category": "REXX",
+      "deleted": false
+    },
+    {
+      "id": "REXX-0007",
+      "name": "DO",
+      "shortDescription": "Agrupa instrucciones o repite un bucle.",
+      "longDescription": "DO agrupa instrucciones hasta END. Puede repetirse con un contador, un número de veces, WHILE, UNTIL o FOREVER.",
+      "examples": "DO i = 1 TO 10\n  SAY i\nEND\nDO WHILE x < 5\n  x = x + 1\nEND",
+      "notes": "LEAVE sale del bucle e ITERATE pasa a la siguiente vuelta.",
+      "category": "REXX",
+      "deleted": false
+    },
+    {
+      "id": "REXX-0008",
+      "name": "IF",
+      "shortDescription": "Ejecuta según una condición.",
+      "longDescription": "IF ejecuta la parte THEN cuando la condición es verdadera y la parte ELSE cuando es falsa.",
+      "examples": "IF rc = 0 THEN SAY 'Correcto'\nELSE DO\n  SAY 'Error' rc\n  EXIT 8\nEND",
+      "notes": "Para varias instrucciones hay que usar DO y END.",
+      "category": "REXX",
+      "deleted": false
+    },
+    {
+      "id": "REXX-0009",
+      "name": "SELECT",
+      "shortDescription": "Elige entre varias opciones.",
+      "longDescription": "SELECT evalúa cada WHEN en orden y ejecuta el primero que se cumple. Si ninguno se cumple, ejecuta OTHERWISE.",
+      "examples": "SELECT\n  WHEN op = 'A' THEN CALL alta\n  WHEN op = 'B' THEN CALL baja\n  OTHERWISE SAY 'Opcion no valida'\nEND",
+      "notes": "Si no se cumple ninguno y falta OTHERWISE, se produce un error.",
+      "category": "REXX",
+      "deleted": false
+    },
+    {
+      "id": "REXX-0010",
+      "name": "CALL",
+      "shortDescription": "Llama a una rutina.",
+      "longDescription": "CALL ejecuta una rutina interna, una función o un programa externo. El valor devuelto queda en la variable RESULT.",
+      "examples": "CALL calcular 5, 10\nSAY RESULT\nEXIT\ncalcular: ARG a, b\nRETURN a + b",
+      "notes": "CALL ON activa el tratamiento de condiciones como ERROR.",
+      "category": "REXX",
+      "deleted": false
+    },
+    {
+      "id": "REXX-0011",
+      "name": "SIGNAL",
+      "shortDescription": "Salta a una etiqueta o captura errores.",
+      "longDescription": "SIGNAL ON activa la captura de errores como SYNTAX, ERROR o NOVALUE, y salta a la etiqueta con ese nombre. SIGNAL etiqueta salta directamente.",
+      "examples": "SIGNAL ON SYNTAX\n...\nsyntax:\n  SAY 'Error' rc 'en la linea' SIGL\n  EXIT 12",
+      "notes": "Al saltar se abandonan los bucles activos.",
+      "category": "REXX",
+      "deleted": false
+    },
+    {
+      "id": "REXX-0012",
+      "name": "EXIT",
+      "shortDescription": "Termina el programa.",
+      "longDescription": "EXIT finaliza el programa completo, aunque se esté dentro de una rutina, y puede devolver un valor.",
+      "examples": "IF error THEN EXIT 8\nEXIT 0",
+      "notes": "En batch ese valor llega al JCL como código de retorno.",
+      "category": "REXX",
+      "deleted": false
+    },
+    {
+      "id": "REXX-0013",
+      "name": "RETURN",
+      "shortDescription": "Vuelve de una rutina.",
+      "longDescription": "RETURN termina una rutina interna y vuelve al punto de llamada. Puede devolver un valor.",
+      "examples": "SAY doble(4)\nEXIT\ndoble:\n  ARG n\n  RETURN n * 2",
+      "notes": "Si no hay ninguna rutina activa, actúa como EXIT.",
+      "category": "REXX",
+      "deleted": false
+    },
+    {
+      "id": "REXX-0014",
+      "name": "EXECIO",
+      "shortDescription": "Lee y escribe ficheros.",
+      "longDescription": "EXECIO lee (DISKR) o escribe (DISKW) líneas de un fichero asignado a una DD. Con STEM los datos van a variables; sin él, a la pila.",
+      "examples": "\"ALLOC F(ENTRADA) DA('MI.FICHERO') SHR REUSE\"\n\"EXECIO * DISKR ENTRADA (STEM lin. FINIS\"\nSAY 'Lineas:' lin.0",
+      "notes": "FINIS cierra el fichero. Con STEM, el elemento 0 indica las líneas leídas.",
+      "category": "REXX",
+      "deleted": false
+    },
+    {
+      "id": "REXX-0015",
+      "name": "OUTTRAP",
+      "shortDescription": "Captura la salida de comandos TSO.",
+      "longDescription": "OUTTRAP guarda en variables las líneas que escriben los comandos TSO, en lugar de mostrarlas en pantalla.",
+      "examples": "x = OUTTRAP('sal.')\n\"LISTCAT LEVEL(MI)\"\nx = OUTTRAP('OFF')\nDO i = 1 TO sal.0; SAY sal.i; END",
+      "notes": "Se desactiva con OUTTRAP('OFF').",
+      "category": "REXX",
+      "deleted": false
+    },
+    {
+      "id": "REXX-0016",
+      "name": "SYSDSN",
+      "shortDescription": "Comprueba si existe un dataset.",
+      "longDescription": "SYSDSN devuelve OK si el dataset o el miembro existe y está disponible. Si no, devuelve un mensaje como DATASET NOT FOUND.",
+      "examples": "IF SYSDSN(\"'MI.FICHERO'\") = 'OK' THEN SAY 'Existe'\nELSE SAY 'No existe'",
+      "notes": "Si el nombre no va entre comillas simples, TSO le añade el prefijo del usuario.",
+      "category": "REXX",
+      "deleted": false
+    },
+    {
+      "id": "REXX-0017",
+      "name": "LISTDSI",
+      "shortDescription": "Obtiene los atributos de un dataset.",
+      "longDescription": "LISTDSI rellena variables como SYSRECFM, SYSLRECL, SYSBLKSIZE y SYSVOLUME con los datos del dataset.",
+      "examples": "x = LISTDSI(\"'MI.FICHERO'\")\nIF x = 0 THEN SAY SYSRECFM SYSLRECL SYSBLKSIZE",
+      "notes": "Un resultado distinto de 0 indica un aviso o error; SYSREASON da el motivo.",
+      "category": "REXX",
+      "deleted": false
+    },
+    {
+      "id": "REXX-0018",
+      "name": "ADDRESS",
+      "shortDescription": "Elige el entorno de los comandos.",
+      "longDescription": "ADDRESS indica a qué entorno se envían los comandos, como TSO, ISPEXEC, ISREDIT o MVS. Con un comando afecta solo a ese comando.",
+      "examples": "ADDRESS TSO \"LISTCAT\"\nADDRESS ISPEXEC \"DISPLAY PANEL(MIPANEL)\"\nADDRESS ISREDIT \"MACRO\"",
+      "notes": "La función ADDRESS() devuelve el entorno actual.",
+      "category": "REXX",
+      "deleted": false
+    },
+    {
+      "id": "REXX-0019",
+      "name": "TRACE",
+      "shortDescription": "Muestra la ejecución paso a paso.",
+      "longDescription": "TRACE enseña las instrucciones a medida que se ejecutan. Se usa para depurar.",
+      "examples": "TRACE R      /* resultados */\nTRACE I      /* pasos intermedios */\nTRACE O      /* desactivado */",
+      "notes": "Con ? delante, como TRACE ?R, el programa se detiene en cada instrucción.",
+      "category": "REXX",
+      "deleted": false
+    },
+    {
+      "id": "REXX-0020",
+      "name": "WORDS",
+      "shortDescription": "Cuenta las palabras de un texto.",
+      "longDescription": "WORDS devuelve cuántas palabras separadas por espacios hay en una cadena.",
+      "examples": "n = WORDS('uno dos tres')   /* 3 */\nDO i = 1 TO WORDS(lista)\n  SAY WORD(lista, i)\nEND",
+      "notes": "WORD(texto, n) devuelve la palabra número n.",
+      "category": "REXX",
       "deleted": false
     }
   ]

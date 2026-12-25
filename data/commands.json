@@ -1,5 +1,5 @@
 {
-  "versionDate": "2026-12-23",
+  "versionDate": "2026-12-26",
   "commands": [
     {
       "id": "CMD-TSO-0001",
@@ -181,7 +181,7 @@
       "category": "TSO",
       "deleted": false
     },
- {
+    {
       "id": "CMD-TSO-0021",
       "name": "ATTRIB",
       "shortDescription": "Define atributos de un dataset",
@@ -289,7 +289,6 @@
       "category": "TSO",
       "deleted": false
     },
-    
     {
       "id": "CMD-ISPF-0001",
       "name": "3.4",
@@ -713,231 +712,231 @@
       "category": "ISPF",
       "deleted": false
     },
-{
-    "id": "CMD-ISPF-0048",
-    "name": "R",
-    "shortDescription": "Repite líneas",
-    "longDescription": "Comando de línea para repetir una línea un número determinado de veces en el editor ISPF.",
-    "examples": "R3 (escrito en el área de secuencia de la línea a repetir)",
-    "category": "ISPF",
-    "deleted": false
-  },
-  {
-    "id": "CMD-ISPF-0049",
-    "name": "RR",
-    "shortDescription": "Repite un bloque de líneas",
-    "longDescription": "Comando de línea para repetir un bloque delimitado de líneas en el editor ISPF.",
-    "examples": "RR (en la primera y última línea del bloque a repetir)",
-    "category": "ISPF",
-    "deleted": false
-  },
-  {
-    "id": "CMD-ISPF-0050",
-    "name": "C A",
-    "shortDescription": "Copia líneas después de otra",
-    "longDescription": "Comando de línea que combina la copia de líneas (C) con el destino posterior (A) en el editor ISPF.",
-    "examples": "C3 en la fuente y A en la línea destino",
-    "category": "ISPF",
-    "deleted": false
-  },
-  {
-    "id": "CMD-ISPF-0051",
-    "name": "C B",
-    "shortDescription": "Copia líneas antes de otra",
-    "longDescription": "Comando de línea que combina la copia de líneas (C) con el destino anterior (B) en el editor ISPF.",
-    "examples": "C en la fuente y B en la línea destino",
-    "category": "ISPF",
-    "deleted": false
-  },
-  {
-    "id": "CMD-ISPF-0052",
-    "name": "M",
-    "shortDescription": "Mueve líneas",
-    "longDescription": "Comando de línea para mover una o más líneas de su posición actual a otra dentro del editor ISPF.",
-    "examples": "M5 (escrito en la primera línea a mover)",
-    "category": "ISPF",
-    "deleted": false
-  },
-  {
-    "id": "CMD-ISPF-0053",
-    "name": "M A",
-    "shortDescription": "Mueve líneas después de otra",
-    "longDescription": "Comando de línea que mueve líneas (M) insertándolas inmediatamente después de la línea marcada con A.",
-    "examples": "M en la línea origen y A en la línea de destino",
-    "category": "ISPF",
-    "deleted": false
-  },
-  {
-    "id": "CMD-ISPF-0054",
-    "name": "M B",
-    "shortDescription": "Mueve líneas antes de otra",
-    "longDescription": "Comando de línea que mueve líneas (M) insertándolas inmediatamente antes de la línea marcada con B.",
-    "examples": "M en la línea origen y B en la línea de destino",
-    "category": "ISPF",
-    "deleted": false
-  },
-  {
-    "id": "CMD-ISPF-0055",
-    "name": "I",
-    "shortDescription": "Inserta líneas en blanco",
-    "longDescription": "Comando de línea para insertar una o más líneas vacías a continuación de la línea actual.",
-    "examples": "I4 (inserta 4 líneas en blanco)",
-    "category": "ISPF",
-    "deleted": false
-  },
-  {
-    "id": "CMD-ISPF-0056",
-    "name": "D",
-    "shortDescription": "Borra líneas",
-    "longDescription": "Comando de línea para eliminar una o un grupo de líneas del editor ISPF.",
-    "examples": "D10 (borra 10 líneas consecutivas)",
-    "category": "ISPF",
-    "deleted": false
-  },
-  {
-    "id": "CMD-ISPF-0057",
-    "name": "X",
-    "shortDescription": "Excluye líneas de la pantalla",
-    "longDescription": "Comando de línea para ocultar o excluir líneas de la vista del editor sin borrarlas.",
-    "examples": "X5 (excluye 5 líneas de la visualización)",
-    "category": "ISPF",
-    "deleted": false
-  },
-  {
-    "id": "CMD-ISPF-0058",
-    "name": "S",
-    "shortDescription": "Muestra líneas excluidas",
-    "longDescription": "Comando de línea para anular el efecto del comando X y volver a mostrar las líneas previamente excluidas.",
-    "examples": "S (escrito en la línea de resumen de líneas excluidas)",
-    "category": "ISPF",
-    "deleted": false
-  },
-  {
-    "id": "CMD-ISPF-0059",
-    "name": "A",
-    "shortDescription": "Marca destino posterior",
-    "longDescription": "Comando de línea de destino que indica que el contenido copiado o movido se situará después de esta línea.",
-    "examples": "A (escrito en la línea donde se quiere colocar el contenido justo debajo)",
-    "category": "ISPF",
-    "deleted": false
-  },
-  {
-    "id": "CMD-ISPF-0060",
-    "name": "B",
-    "shortDescription": "Marca destino anterior",
-    "longDescription": "Comando de línea de destino que indica que el contenido copiado o movido se situará antes de esta línea.",
-    "examples": "B (escrito en la línea donde se quiere colocar el contenido justo encima)",
-    "category": "ISPF",
-    "deleted": false
-  },
-  {
-    "id": "CMD-ISPF-0061",
-    "name": "UC",
-    "shortDescription": "Convierte línea a mayúsculas",
-    "longDescription": "Comando de línea para transformar todos los caracteres de una línea a mayúsculas.",
-    "examples": "UC (o UCC para un bloque de líneas)",
-    "category": "ISPF",
-    "deleted": false
-  },
-  {
-    "id": "CMD-ISPF-0062",
-    "name": "LC",
-    "shortDescription": "Convierte línea a minúsculas",
-    "longDescription": "Comando de línea para transformar todos los caracteres de una línea a minúsculas.",
-    "examples": "LC (o LCC para un bloque de líneas)",
-    "category": "ISPF",
-    "deleted": false
-  },
-  {
-    "id": "CMD-ISPF-0063",
-    "name": ")",
-    "shortDescription": "Desplaza una línea a la derecha",
-    "longDescription": "Comando de línea para sangrar o desplazar el texto de una línea hacia la derecha un número especificado de espacios.",
-    "examples": ")4 (desplaza la línea 4 espacios a la derecha)",
-    "category": "ISPF",
-    "deleted": false
-  },
-  {
-    "id": "CMD-ISPF-0064",
-    "name": "))",
-    "shortDescription": "Desplaza un bloque a la derecha",
-    "longDescription": "Comando de línea para desplazar horizontalmente hacia la derecha un bloque completo de líneas.",
-    "examples": "))2 en el inicio y fin del bloque (desplaza 2 espacios a la derecha)",
-    "category": "ISPF",
-    "deleted": false
-  },
-  {
-    "id": "CMD-ISPF-0065",
-    "name": "(",
-    "shortDescription": "Desplaza una línea a la izquierda",
-    "longDescription": "Comando de línea para desplazar el texto de una línea hacia la izquierda un número especificado de espacios.",
-    "examples": "(2 (desplaza la línea 2 espacios a la izquierda)",
-    "category": "ISPF",
-    "deleted": false
-  },
-  {
-    "id": "CMD-ISPF-0066",
-    "name": "((",
-    "shortDescription": "Desplaza un bloque a la izquierda",
-    "longDescription": "Comando de línea para desplazar horizontalmente hacia la izquierda un bloque completo de líneas.",
-    "examples": "((3 en el inicio y fin del bloque (desplaza 3 espacios a la izquierda)",
-    "category": "ISPF",
-    "deleted": false
-  },
-  {
-    "id": "CMD-ISPF-0067",
-    "name": "F",
-    "shortDescription": "Busca una cadena de caracteres",
-    "longDescription": "Comando primario (FIND) para localizar la siguiente ocurrencia de una cadena de caracteres dentro del archivo.",
-    "examples": "F 'CADENA'",
-    "category": "ISPF",
-    "deleted": false
-  },
-  {
-    "id": "CMD-ISPF-0068",
-    "name": "F ALL",
-    "shortDescription": "Busca todas las ocurrencias de una cadena",
-    "longDescription": "Comando primario para encontrar e indicar cuántas veces aparece una cadena de caracteres en todo el documento.",
-    "examples": "F ALL 'CADENA'",
-    "category": "ISPF",
-    "deleted": false
-  },
-  {
-    "id": "CMD-ISPF-0069",
-    "name": "C",
-    "shortDescription": "Sustituye una cadena por otra",
-    "longDescription": "Comando primario (CHANGE) para reemplazar la siguiente ocurrencia de un texto por uno nuevo.",
-    "examples": "C 'VIEJO' 'NUEVO'",
-    "category": "ISPF",
-    "deleted": false
-  },
-  {
-    "id": "CMD-ISPF-0070",
-    "name": "C ALL",
-    "shortDescription": "Sustituye todas las ocurrencias de una cadena",
-    "longDescription": "Comando primario para reemplazar globalmente todas las apariciones de un texto por uno nuevo dentro del archivo.",
-    "examples": "C 'VIEJO' 'NUEVO' ALL",
-    "category": "ISPF",
-    "deleted": false
-  },
-  {
-    "id": "CMD-ISPF-0071",
-    "name": "COLS",
-    "shortDescription": "Visualiza la regla de columnas",
-    "longDescription": "Comando primario o de línea que inserta una línea informativa mostrando la escala graduada de columnas del editor.",
-    "examples": "COLS",
-    "category": "ISPF",
-    "deleted": false
-  },
-  {
-    "id": "CMD-ISPF-0072",
-    "name": "CREATE",
-    "shortDescription": "Crea un nuevo miembro o dataset",
-    "longDescription": "Comando primario para guardar las líneas seleccionadas o todo el archivo actual en un nuevo miembro o dataset.",
-    "examples": "CREATE MIEMBRO2",
-    "category": "ISPF",
-    "deleted": false
-  },    
+    {
+      "id": "CMD-ISPF-0048",
+      "name": "R",
+      "shortDescription": "Repite líneas",
+      "longDescription": "Comando de línea para repetir una línea un número determinado de veces en el editor ISPF.",
+      "examples": "R3 (escrito en el área de secuencia de la línea a repetir)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0049",
+      "name": "RR",
+      "shortDescription": "Repite un bloque de líneas",
+      "longDescription": "Comando de línea para repetir un bloque delimitado de líneas en el editor ISPF.",
+      "examples": "RR (en la primera y última línea del bloque a repetir)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0050",
+      "name": "C A",
+      "shortDescription": "Copia líneas después de otra",
+      "longDescription": "Comando de línea que combina la copia de líneas (C) con el destino posterior (A) en el editor ISPF.",
+      "examples": "C3 en la fuente y A en la línea destino",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0051",
+      "name": "C B",
+      "shortDescription": "Copia líneas antes de otra",
+      "longDescription": "Comando de línea que combina la copia de líneas (C) con el destino anterior (B) en el editor ISPF.",
+      "examples": "C en la fuente y B en la línea destino",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0052",
+      "name": "M",
+      "shortDescription": "Mueve líneas",
+      "longDescription": "Comando de línea para mover una o más líneas de su posición actual a otra dentro del editor ISPF.",
+      "examples": "M5 (escrito en la primera línea a mover)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0053",
+      "name": "M A",
+      "shortDescription": "Mueve líneas después de otra",
+      "longDescription": "Comando de línea que mueve líneas (M) insertándolas inmediatamente después de la línea marcada con A.",
+      "examples": "M en la línea origen y A en la línea de destino",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0054",
+      "name": "M B",
+      "shortDescription": "Mueve líneas antes de otra",
+      "longDescription": "Comando de línea que mueve líneas (M) insertándolas inmediatamente antes de la línea marcada con B.",
+      "examples": "M en la línea origen y B en la línea de destino",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0055",
+      "name": "I",
+      "shortDescription": "Inserta líneas en blanco",
+      "longDescription": "Comando de línea para insertar una o más líneas vacías a continuación de la línea actual.",
+      "examples": "I4 (inserta 4 líneas en blanco)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0056",
+      "name": "D",
+      "shortDescription": "Borra líneas",
+      "longDescription": "Comando de línea para eliminar una o un grupo de líneas del editor ISPF.",
+      "examples": "D10 (borra 10 líneas consecutivas)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0057",
+      "name": "X",
+      "shortDescription": "Excluye líneas de la pantalla",
+      "longDescription": "Comando de línea para ocultar o excluir líneas de la vista del editor sin borrarlas.",
+      "examples": "X5 (excluye 5 líneas de la visualización)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0058",
+      "name": "S",
+      "shortDescription": "Muestra líneas excluidas",
+      "longDescription": "Comando de línea para anular el efecto del comando X y volver a mostrar las líneas previamente excluidas.",
+      "examples": "S (escrito en la línea de resumen de líneas excluidas)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0059",
+      "name": "A",
+      "shortDescription": "Marca destino posterior",
+      "longDescription": "Comando de línea de destino que indica que el contenido copiado o movido se situará después de esta línea.",
+      "examples": "A (escrito en la línea donde se quiere colocar el contenido justo debajo)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0060",
+      "name": "B",
+      "shortDescription": "Marca destino anterior",
+      "longDescription": "Comando de línea de destino que indica que el contenido copiado o movido se situará antes de esta línea.",
+      "examples": "B (escrito en la línea donde se quiere colocar el contenido justo encima)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0061",
+      "name": "UC",
+      "shortDescription": "Convierte línea a mayúsculas",
+      "longDescription": "Comando de línea para transformar todos los caracteres de una línea a mayúsculas.",
+      "examples": "UC (o UCC para un bloque de líneas)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0062",
+      "name": "LC",
+      "shortDescription": "Convierte línea a minúsculas",
+      "longDescription": "Comando de línea para transformar todos los caracteres de una línea a minúsculas.",
+      "examples": "LC (o LCC para un bloque de líneas)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0063",
+      "name": ")",
+      "shortDescription": "Desplaza una línea a la derecha",
+      "longDescription": "Comando de línea para sangrar o desplazar el texto de una línea hacia la derecha un número especificado de espacios.",
+      "examples": ")4 (desplaza la línea 4 espacios a la derecha)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0064",
+      "name": "))",
+      "shortDescription": "Desplaza un bloque a la derecha",
+      "longDescription": "Comando de línea para desplazar horizontalmente hacia la derecha un bloque completo de líneas.",
+      "examples": "))2 en el inicio y fin del bloque (desplaza 2 espacios a la derecha)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0065",
+      "name": "(",
+      "shortDescription": "Desplaza una línea a la izquierda",
+      "longDescription": "Comando de línea para desplazar el texto de una línea hacia la izquierda un número especificado de espacios.",
+      "examples": "(2 (desplaza la línea 2 espacios a la izquierda)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0066",
+      "name": "((",
+      "shortDescription": "Desplaza un bloque a la izquierda",
+      "longDescription": "Comando de línea para desplazar horizontalmente hacia la izquierda un bloque completo de líneas.",
+      "examples": "((3 en el inicio y fin del bloque (desplaza 3 espacios a la izquierda)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0067",
+      "name": "F",
+      "shortDescription": "Busca una cadena de caracteres",
+      "longDescription": "Comando primario (FIND) para localizar la siguiente ocurrencia de una cadena de caracteres dentro del archivo.",
+      "examples": "F 'CADENA'",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0068",
+      "name": "F ALL",
+      "shortDescription": "Busca todas las ocurrencias de una cadena",
+      "longDescription": "Comando primario para encontrar e indicar cuántas veces aparece una cadena de caracteres en todo el documento.",
+      "examples": "F ALL 'CADENA'",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0069",
+      "name": "C",
+      "shortDescription": "Sustituye una cadena por otra",
+      "longDescription": "Comando primario (CHANGE) para reemplazar la siguiente ocurrencia de un texto por uno nuevo.",
+      "examples": "C 'VIEJO' 'NUEVO'",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0070",
+      "name": "C ALL",
+      "shortDescription": "Sustituye todas las ocurrencias de una cadena",
+      "longDescription": "Comando primario para reemplazar globalmente todas las apariciones de un texto por uno nuevo dentro del archivo.",
+      "examples": "C 'VIEJO' 'NUEVO' ALL",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0071",
+      "name": "COLS",
+      "shortDescription": "Visualiza la regla de columnas",
+      "longDescription": "Comando primario o de línea que inserta una línea informativa mostrando la escala graduada de columnas del editor.",
+      "examples": "COLS",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0072",
+      "name": "CREATE",
+      "shortDescription": "Crea un nuevo miembro o dataset",
+      "longDescription": "Comando primario para guardar las líneas seleccionadas o todo el archivo actual en un nuevo miembro o dataset.",
+      "examples": "CREATE MIEMBRO2",
+      "category": "ISPF",
+      "deleted": false
+    },
     {
       "id": "CMD-SDSF-0001",
       "name": "DA",
@@ -1118,7 +1117,7 @@
       "category": "SDSF",
       "deleted": false
     },
-{
+    {
       "id": "CMD-SDSF-0022",
       "name": "O",
       "shortDescription": "Output Queue",
@@ -1325,7 +1324,6 @@
       "category": "SDSF",
       "deleted": false
     },
-    
     {
       "id": "CMD-RACF-0001",
       "name": "ADDUSER",
@@ -1429,8 +1427,8 @@
       "id": "CMD-RACF-0012",
       "name": "RDEFINE",
       "shortDescription": "Define un recurso RACF",
-      "longDescription": "RDEFINE permite crear un nuevo recurso protegido por RACF, especificando clase, permisos, propietario y atributos de seguridad.",
-      "examples": "RDEFINE DATASET MI.DATASET.SECURO UACC(NONE)",
+      "longDescription": "RDEFINE crea un perfil para un recurso general, como los de las clases FACILITY o TCICSTRN, con su acceso por defecto y su propietario. Los datasets se protegen con ADDSD.",
+      "examples": "RDEFINE FACILITY MI.RECURSO UACC(NONE)",
       "category": "RACF",
       "deleted": false
     },
@@ -1438,8 +1436,8 @@
       "id": "CMD-RACF-0013",
       "name": "RALTER",
       "shortDescription": "Modifica un recurso RACF",
-      "longDescription": "RALTER permite modificar atributos de un recurso RACF existente, como permisos, propietario, auditoría o accesos.",
-      "examples": "RALTER DATASET MI.DATASET.SECURO UACC(READ)",
+      "longDescription": "RALTER cambia el perfil de un recurso general, por ejemplo su acceso por defecto, su propietario o la auditoría. Para datasets se usa ALTDSD.",
+      "examples": "RALTER FACILITY MI.RECURSO UACC(READ)",
       "category": "RACF",
       "deleted": false
     },
@@ -1447,8 +1445,8 @@
       "id": "CMD-RACF-0014",
       "name": "RDELETE",
       "shortDescription": "Elimina un recurso RACF",
-      "longDescription": "RDELETE elimina un recurso protegido por RACF, retirándolo del catálogo de seguridad.",
-      "examples": "RDELETE DATASET MI.DATASET.SECURO",
+      "longDescription": "RDELETE borra el perfil de un recurso general de la base de datos de RACF. Para datasets se usa DELDSD.",
+      "examples": "RDELETE FACILITY MI.RECURSO",
       "category": "RACF",
       "deleted": false
     },
@@ -1468,7 +1466,7 @@
       "longDescription": "REVOKE elimina permisos previamente otorgados a un usuario o grupo sobre un recurso RACF.",
       "examples": "REVOKE MI.DATASET.SECURO CLASS(DATASET) ID(MIUSUARIO)",
       "category": "RACF",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "CMD-RACF-0017",
@@ -1491,9 +1489,9 @@
     {
       "id": "CMD-RACF-0019",
       "name": "RVARY",
-      "shortDescription": "Activa o desactiva clases RACF",
-      "longDescription": "RVARY permite activar o desactivar clases de recursos RACF dinámicamente, sin reiniciar el sistema.",
-      "examples": "RVARY ACTIVE DATASET",
+      "shortDescription": "Gestiona la base de datos de RACF",
+      "longDescription": "RVARY cambia el estado de la base de datos de RACF. Con ACTIVE o INACTIVE activa o desactiva sus datasets, con SWITCH pasa a la copia de respaldo y con LIST muestra la situación.",
+      "examples": "RVARY LIST\nRVARY SWITCH",
       "category": "RACF",
       "deleted": false
     },
@@ -1504,9 +1502,9 @@
       "longDescription": "PWDCHANGE permite cambiar la contraseña de un usuario RACF, ya sea por el propio usuario o por un administrador autorizado.",
       "examples": "ALTUSER MIUSUARIO PASSWORD(NUEVA123)",
       "category": "RACF",
-      "deleted": false
+      "deleted": true
     },
- {
+    {
       "id": "CMD-RACF-0021",
       "name": "ADDSD",
       "shortDescription": "Define un perfil DATASET",
@@ -1590,9 +1588,9 @@
     {
       "id": "CMD-RACF-0030",
       "name": "RACPRIV",
-      "shortDescription": "Gestiona privilegios de UNIX System Services",
-      "longDescription": "RACPRIV administra determinados privilegios y atributos relacionados con z/OS UNIX cuando la función está disponible.",
-      "examples": "RACPRIV",
+      "shortDescription": "Gestiona el privilegio de escritura descendente",
+      "longDescription": "RACPRIV activa, desactiva o consulta el privilegio de write-down del usuario en sistemas con seguridad multinivel. Ese privilegio permite escribir datos en un nivel de seguridad inferior.",
+      "examples": "RACPRIV\nRACPRIV WRITEDOWN(ACTIVE)",
       "category": "RACF",
       "deleted": false
     },
@@ -1612,7 +1610,7 @@
       "longDescription": "VERIFY permite verificar información de autenticación de un usuario según las funciones RACF disponibles.",
       "examples": "VERIFY",
       "category": "RACF",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "CMD-RACF-0033",
@@ -1686,10 +1684,6 @@
       "category": "RACF",
       "deleted": false
     },
-    
-   
-    
-   
     {
       "id": "CMD-UNIX-0001",
       "name": "cd",
@@ -2057,7 +2051,7 @@
       "longDescription": "DISPLAY R muestra información de recursos JES2.",
       "examples": "$DR",
       "category": "JES2",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "CMD-JES2-0007",
@@ -2075,7 +2069,7 @@
       "longDescription": "DISPLAY S muestra información del estado de JES2.",
       "examples": "$DS",
       "category": "JES2",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "CMD-JES2-0009",
@@ -2084,7 +2078,7 @@
       "longDescription": "El comando FORCE de JES2 permite forzar determinadas acciones sobre un job según su estado y autorización.",
       "examples": "$F JOB12345",
       "category": "JES2",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "CMD-JES2-0010",
@@ -2381,6 +2375,276 @@
       "longDescription": "EXPLAIN guarda en la tabla PLAN_TABLE cómo accederá DB2 a los datos de una consulta: índices, orden de las uniones y ordenaciones. No ejecuta la consulta y sirve para detectar accesos lentos.",
       "examples": "EXPLAIN PLAN SET QUERYNO = 1 FOR SELECT NOMBRE FROM CLIENTES WHERE COD_CLIENTE = 100",
       "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-CICS-0001",
+      "name": "CEMT",
+      "shortDescription": "Consulta y cambia recursos CICS",
+      "longDescription": "CEMT es la transacción de operación de CICS. Con INQUIRE muestra el estado de tareas, programas o ficheros y con SET lo cambia. NEWCOPY carga la nueva versión de un programa.",
+      "examples": "CEMT INQUIRE TASK\nCEMT SET PROGRAM(PGM001) NEWCOPY\nCEMT SET FILE(CLIENTES) CLOSED",
+      "category": "CICS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-CICS-0002",
+      "name": "CEDA",
+      "shortDescription": "Define e instala recursos CICS",
+      "longDescription": "CEDA permite definir, modificar e instalar recursos como transacciones, programas y ficheros mientras CICS está activo. Las definiciones se guardan en el CSD.",
+      "examples": "CEDA DEFINE PROGRAM(PGM001) GROUP(GRUPO1)\nCEDA INSTALL GROUP(GRUPO1)",
+      "category": "CICS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-CICS-0003",
+      "name": "CECI",
+      "shortDescription": "Ejecuta comandos CICS desde la pantalla",
+      "longDescription": "CECI es el intérprete de comandos. Comprueba la sintaxis de un comando EXEC CICS y lo ejecuta de verdad, sin necesidad de un programa. CECS solo comprueba la sintaxis.",
+      "examples": "CECI READ FILE(CLIENTES) RIDFLD(00001)",
+      "category": "CICS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-CICS-0004",
+      "name": "CEDF",
+      "shortDescription": "Depura una transacción paso a paso",
+      "longDescription": "CEDF activa el facilitador de diagnóstico EDF. Detiene la transacción antes y después de cada comando EXEC CICS para ver y cambiar datos. Se desactiva con CEDF ,OFF.",
+      "examples": "CEDF\nCEDF T001,ON",
+      "category": "CICS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-CICS-0005",
+      "name": "CESN",
+      "shortDescription": "Inicia sesión en CICS",
+      "longDescription": "CESN muestra la pantalla de identificación para entrar en CICS con usuario y contraseña. Para salir se usa CESF.",
+      "examples": "CESN",
+      "category": "CICS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DB2-0001",
+      "name": "-DISPLAY THREAD",
+      "shortDescription": "Muestra los hilos de DB2",
+      "longDescription": "Muestra las conexiones de los programas con DB2 y su estado: activas, inactivas, dudosas o aplazadas. Sirve para ver quién está trabajando en DB2.",
+      "examples": "-DISPLAY THREAD(*) TYPE(ACTIVE)\n-DIS THD(*)",
+      "category": "DB2",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DB2-0002",
+      "name": "-DISPLAY DATABASE",
+      "shortDescription": "Muestra el estado de una base de datos",
+      "longDescription": "Muestra el estado de bases de datos, tablespaces e índices. RESTRICT enseña solo los que tienen alguna restricción, como COPY PENDING o CHECK PENDING.",
+      "examples": "-DISPLAY DATABASE(BD1) SPACENAM(*) RESTRICT\n-DIS DB(BD1) SPACENAM(TS1) LOCKS",
+      "category": "DB2",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DB2-0003",
+      "name": "-START DATABASE",
+      "shortDescription": "Activa una base de datos",
+      "longDescription": "Pone disponible una base de datos, un tablespace o un índice. ACCESS indica si se permite leer y escribir (RW), solo leer (RO) o solo utilidades (UT).",
+      "examples": "-START DATABASE(BD1) SPACENAM(TS1) ACCESS(RW)",
+      "category": "DB2",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DB2-0004",
+      "name": "-TERM UTILITY",
+      "shortDescription": "Termina una utilidad de DB2",
+      "longDescription": "Finaliza una utilidad y libera sus recursos. Se usa cuando una utilidad ha fallado y no se va a reiniciar. Después puede ser necesario recuperar el tablespace.",
+      "examples": "-TERM UTILITY(REORG01)\n-TER UTIL(*)",
+      "category": "DB2",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DB2-0005",
+      "name": "BIND",
+      "shortDescription": "Crea un package o un plan",
+      "longDescription": "BIND PACKAGE toma el DBRM de un programa, comprueba el SQL, elige las rutas de acceso y guarda el package. BIND PLAN crea el plan que indica qué packages se usan.",
+      "examples": "DSN SYSTEM(DB2A)\nBIND PACKAGE(COLEC1) MEMBER(PGM001) ACTION(REPLACE) ISOLATION(CS)\nEND",
+      "category": "DB2",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DB2-0006",
+      "name": "REBIND",
+      "shortDescription": "Vuelve a generar un package",
+      "longDescription": "REBIND recalcula las rutas de acceso de un package que ya existe, sin necesidad del DBRM. Se usa tras un RUNSTATS o al crear un índice, si el SQL no ha cambiado.",
+      "examples": "DSN SYSTEM(DB2A)\nREBIND PACKAGE(COLEC1.PGM001)\nEND",
+      "category": "DB2",
+      "deleted": false
+    },
+    {
+      "id": "CMD-JES2-0011",
+      "name": "T job",
+      "shortDescription": "Cambia los atributos de un job",
+      "longDescription": "El comando JES2 $T Job cambia la clase, la prioridad o la afinidad de sistema de un job.",
+      "examples": "$T J12345,CLASS=A\n$T J12345,PRIORITY=10",
+      "category": "JES2",
+      "deleted": false
+    },
+    {
+      "id": "CMD-JES2-0012",
+      "name": "S I",
+      "shortDescription": "Arranca iniciadores",
+      "longDescription": "El comando JES2 $S I arranca uno o varios iniciadores para que puedan ejecutar jobs. Se detienen con $P I.",
+      "examples": "$S I1\n$S I1-5",
+      "category": "JES2",
+      "deleted": false
+    },
+    {
+      "id": "CMD-JES2-0013",
+      "name": "E job",
+      "shortDescription": "Reinicia un job",
+      "longDescription": "El comando JES2 $E Job marca un job para que vuelva a la cola y se ejecute de nuevo al terminar. Para interrumpir la ejecución en curso hay que añadir después $C.",
+      "examples": "$E J12345\n$C J12345",
+      "category": "JES2",
+      "deleted": false
+    },
+    {
+      "id": "CMD-JES2-0014",
+      "name": "L job",
+      "shortDescription": "Lista la salida de un job",
+      "longDescription": "El comando JES2 $L Job muestra cuánta salida tiene un job, tanto retenida como lista para imprimir. LONG añade el número de registros y páginas.",
+      "examples": "$L J12345\n$L J12345,LONG",
+      "category": "JES2",
+      "deleted": false
+    },
+    {
+      "id": "CMD-MVS-0001",
+      "name": "D A,L",
+      "shortDescription": "Muestra los trabajos activos",
+      "longDescription": "DISPLAY ACTIVE muestra los jobs, las tareas arrancadas y los usuarios TSO que se están ejecutando. Con un nombre da el detalle de ese trabajo.",
+      "examples": "D A,L\nD A,JOB1",
+      "category": "MVS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-MVS-0002",
+      "name": "D GRS,C",
+      "shortDescription": "Muestra los bloqueos de recursos",
+      "longDescription": "DISPLAY GRS,C muestra los recursos con conflicto: quién los tiene y quién espera. Con RES se consulta un recurso concreto, por ejemplo un dataset.",
+      "examples": "D GRS,C\nD GRS,RES=(SYSDSN,MI.FICHERO)",
+      "category": "MVS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-MVS-0003",
+      "name": "V",
+      "shortDescription": "Cambia el estado de un dispositivo",
+      "longDescription": "VARY pone un dispositivo en línea (ONLINE) o fuera de línea (OFFLINE). Con NET actúa sobre recursos de VTAM.",
+      "examples": "V 0A80,ONLINE\nV 0A80,OFFLINE\nV NET,ACT,ID=TERM01",
+      "category": "MVS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-MVS-0004",
+      "name": "S",
+      "shortDescription": "Arranca una tarea",
+      "longDescription": "START arranca una tarea del sistema a partir de un procedimiento guardado en una PROCLIB.",
+      "examples": "S MITAREA\nS DB2UTIL,PARM='A'",
+      "category": "MVS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-MVS-0005",
+      "name": "P",
+      "shortDescription": "Detiene una tarea",
+      "longDescription": "STOP pide a una tarea arrancada que termine de forma ordenada. Si no responde se puede usar CANCEL (C).",
+      "examples": "P MITAREA",
+      "category": "MVS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-MVS-0006",
+      "name": "F",
+      "shortDescription": "Envía una orden a una tarea",
+      "longDescription": "MODIFY pasa un texto a una tarea que se está ejecutando. Cada programa decide qué órdenes acepta. En el ejemplo se envía un CEMT a CICS desde la consola.",
+      "examples": "F CICSA,CEMT I TASK\nF MITAREA,REFRESH",
+      "category": "MVS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DFSMS-0016",
+      "name": "DEFINE GDG",
+      "shortDescription": "Crea la base de un GDG",
+      "longDescription": "DEFINE GENERATIONDATAGROUP crea en el catálogo la base de un grupo de generaciones. LIMIT indica cuántas se conservan y SCRATCH borra del disco las que salen.",
+      "examples": "DEFINE GDG (NAME(MI.GDG) LIMIT(10) NOEMPTY SCRATCH)",
+      "category": "DFSMS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DFSMS-0017",
+      "name": "DEFINE AIX",
+      "shortDescription": "Crea un índice alternativo VSAM",
+      "longDescription": "DEFINE ALTERNATEINDEX crea un índice para leer un fichero VSAM por una clave distinta de la principal. Después hay que cargarlo con BLDINDEX y definir un PATH.",
+      "examples": "DEFINE AIX (NAME(MI.CLIENTES.AIX) -\n  RELATE(MI.CLIENTES.KSDS) -\n  KEYS(30 5) NONUNIQUEKEY UPGRADE -\n  RECORDSIZE(80 200) CYLINDERS(5 1))",
+      "category": "DFSMS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DFSMS-0018",
+      "name": "DEFINE PATH",
+      "shortDescription": "Crea el acceso a un índice alternativo",
+      "longDescription": "DEFINE PATH crea el nombre que usan los programas para leer un fichero VSAM a través de un índice alternativo. En el JCL se indica el nombre del PATH.",
+      "examples": "DEFINE PATH (NAME(MI.CLIENTES.PATH) -\n  PATHENTRY(MI.CLIENTES.AIX))",
+      "category": "DFSMS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0021",
+      "name": "chown",
+      "shortDescription": "Cambia el propietario de un archivo",
+      "longDescription": "Cambia el usuario propietario de archivos y directorios y, si se indica, también el grupo. Con -R incluye todo el contenido de un directorio.",
+      "examples": "chown USER01 informe.txt\nchown -R USER01:GRUPO1 /u/user01/datos",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0022",
+      "name": "ln",
+      "shortDescription": "Crea un enlace a un archivo",
+      "longDescription": "Crea otro nombre para un archivo. Con -s crea un enlace simbólico, que guarda la ruta y puede apuntar a un directorio.",
+      "examples": "ln -s /u/user01/datos /u/user01/enlace",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0023",
+      "name": "sed",
+      "shortDescription": "Edita texto sin abrir un editor",
+      "longDescription": "Aplica cambios a un texto línea a línea, como sustituir o borrar, y escribe el resultado en la salida. El archivo original no cambia.",
+      "examples": "sed 's/ANTES/AHORA/g' entrada.txt > salida.txt\nsed -n '10,20p' entrada.txt",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0024",
+      "name": "awk",
+      "shortDescription": "Procesa archivos por columnas",
+      "longDescription": "Lee un archivo línea a línea, lo divide en campos ($1, $2...) y ejecuta acciones. Es útil para extraer columnas, filtrar y sumar.",
+      "examples": "awk '{print $1, $3}' datos.txt\nawk -F: '{s += $2} END {print s}' datos.txt",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0025",
+      "name": "tar",
+      "shortDescription": "Agrupa archivos en uno solo",
+      "longDescription": "Guarda varios archivos y directorios en un único archivo. Con -c lo crea, con -t muestra el contenido y con -x lo extrae.",
+      "examples": "tar -cf copia.tar datos\ntar -tf copia.tar\ntar -xf copia.tar",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0026",
+      "name": "iconv",
+      "shortDescription": "Convierte el juego de caracteres",
+      "longDescription": "Convierte un archivo de un juego de caracteres a otro, por ejemplo de EBCDIC a ASCII. -f indica el de origen y -t el de destino.",
+      "examples": "iconv -f IBM-1047 -t ISO8859-1 ebcdic.txt > ascii.txt",
+      "category": "UNIX",
       "deleted": false
     }
   ]
