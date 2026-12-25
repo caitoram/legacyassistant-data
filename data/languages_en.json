@@ -1,5 +1,5 @@
 {
-  "versionDate": "2026-10-02",
+  "versionDate": "2026-12-27",
   "languages": [
     {
       "id": "COBOL",
@@ -342,31 +342,46 @@
       "longDescription": "VSAM (Virtual Storage Access Method) is a data access method developed by IBM for mainframe operating systems. Introduced in the 1970s as part of OS/VS, it provides a more advanced and flexible way to store and retrieve data compared to traditional sequential and indexed file systems. VSAM is widely used in banking, insurance, government, and large enterprise environments where reliability, performance, and efficient data access are critical.\nVSAM datasets are organized into structures known as clusters. A cluster consists of a data component, which stores the records, and an index component, which helps locate records quickly when indexed access is required. Unlike traditional files, VSAM manages free space, indexing, and record organization automatically.\nVSAM supports several dataset types. Key Sequenced Data Set (KSDS) is the most commonly used type and allows records to be accessed either sequentially or directly through a unique key. Entry Sequenced Data Set (ESDS) stores records in the order they are added and is often used for transaction logs or historical data. Relative Record Data Set (RRDS) stores records according to a relative record number, enabling direct access by position. Linear Data Set (LDS) is used primarily by system applications such as DB2 and does not contain record-oriented structures.\nA VSAM file is typically defined using IDCAMS utility commands. Parameters such as record size, key length, key position, and space allocation are specified during dataset creation. The DEFINE CLUSTER statement is commonly used to create a VSAM dataset.\nApplications written in COBOL, PL/I, Assembler, and other mainframe languages frequently access VSAM files. In COBOL, VSAM datasets are defined through FILE-CONTROL and FD entries, allowing record operations such as READ, WRITE, REWRITE, and DELETE. Indexed access using keys is particularly common in online transaction processing systems.\nVSAM supports both sequential and direct access methods. Sequential access processes records in order, while random access retrieves specific records using a key or record number. This flexibility makes VSAM suitable for applications that require both batch processing and real-time transaction handling.\nAn important feature of VSAM is its indexing capability. In KSDS datasets, the index component enables rapid retrieval of records without scanning the entire file. VSAM also manages free space within control intervals and control areas to support efficient insertion of new records while minimizing dataset reorganization.\nVSAM datasets are frequently used in conjunction with CICS, IMS, and batch JCL jobs. Many legacy business applications rely on VSAM as their primary persistent storage mechanism because of its reliability, high performance, and tight integration with IBM mainframe environments.\nVSAM remains an essential technology in modern mainframe computing. Although many organizations have adopted relational databases, VSAM continues to be widely used for core business applications that require fast, reliable, and scalable access to large volumes of transactional data.",
       "category": "Data Storage",
       "related": [
-          "COBOL",
-          "JCL",
-          "CICS",
-          "DB2",
-          "IMS"
+        "COBOL",
+        "JCL",
+        "CICS",
+        "DB2",
+        "IMS"
       ],
-     "examples": " //DEFINE JOB\n //STEP1 EXEC PGM=IDCAMS\n //SYSPRINT DD SYSOUT=*\n //SYSIN DD *\n DEFINE CLUSTER (\n NAME(CUSTOMER.KSDS)\n INDEXED\n KEYS(10 0)\n RECORDSIZE(100 100)\n )\n /*",
-     "image": "vsam",
-     "deleted": false
-   },
-   {
-     "id": "ADABAS",
-     "name": "ADABAS",
-     "shortDescription": "A high-performance database management system (DBMS) designed for transaction processing and the storage of large volumes of enterprise data.",
-     "longDescription": "The name ADABAS stands for Adaptable DAta BAse System. It is a database management system originally developed by Software AG and designed to provide fast, reliable, and efficient access to large amounts of information.\nADABAS is known for its non-relational database model, traditionally described as an inverted-list database. It organizes information into files, records, and fields, and uses indexing structures that enable efficient data retrieval, particularly in enterprise applications that process large volumes of transactions.\nIt was designed for enterprise environments that require high availability, performance, and the ability to process numerous concurrent operations. For this reason, it has been widely used in banking, insurance, public administration, telecommunications, and other organizations that handle critical information.\nADABAS provides mechanisms for transaction management, concurrency control, and data integrity. Its architecture supports large databases and enables queries and updates to be processed efficiently.\nIn IBM z/OS environments, ADABAS is commonly integrated with applications developed in COBOL and other mainframe system components. Applications can access data through ADABAS-specific interfaces and calls, using tools such as Natural, Software AG's programming language, depending on the environment configuration.\nUnlike a traditional relational database, ADABAS was not originally based on tables linked through foreign keys. Its data structures and access mechanisms reflect a design focused on delivering performance and flexibility for enterprise data-processing applications.\nDeveloped by Software AG and commercially available since the 1970s, ADABAS became an important technology in many corporate systems and mainframe environments. Its longevity is largely due to its ability to support mission-critical applications that must process large volumes of information reliably and with low response times.",
-     "category": "Database",
-     "related": [
+      "examples": " //DEFINE JOB\n //STEP1 EXEC PGM=IDCAMS\n //SYSPRINT DD SYSOUT=*\n //SYSIN DD *\n DEFINE CLUSTER (\n NAME(CUSTOMER.KSDS)\n INDEXED\n KEYS(10 0)\n RECORDSIZE(100 100)\n )\n /*",
+      "image": "vsam",
+      "deleted": false
+    },
+    {
+      "id": "ADABAS",
+      "name": "ADABAS",
+      "shortDescription": "A high-performance database management system (DBMS) designed for transaction processing and the storage of large volumes of enterprise data.",
+      "longDescription": "The name ADABAS stands for Adaptable DAta BAse System. It is a database management system originally developed by Software AG and designed to provide fast, reliable, and efficient access to large amounts of information.\nADABAS is known for its non-relational database model, traditionally described as an inverted-list database. It organizes information into files, records, and fields, and uses indexing structures that enable efficient data retrieval, particularly in enterprise applications that process large volumes of transactions.\nIt was designed for enterprise environments that require high availability, performance, and the ability to process numerous concurrent operations. For this reason, it has been widely used in banking, insurance, public administration, telecommunications, and other organizations that handle critical information.\nADABAS provides mechanisms for transaction management, concurrency control, and data integrity. Its architecture supports large databases and enables queries and updates to be processed efficiently.\nIn IBM z/OS environments, ADABAS is commonly integrated with applications developed in COBOL and other mainframe system components. Applications can access data through ADABAS-specific interfaces and calls, using tools such as Natural, Software AG's programming language, depending on the environment configuration.\nUnlike a traditional relational database, ADABAS was not originally based on tables linked through foreign keys. Its data structures and access mechanisms reflect a design focused on delivering performance and flexibility for enterprise data-processing applications.\nDeveloped by Software AG and commercially available since the 1970s, ADABAS became an important technology in many corporate systems and mainframe environments. Its longevity is largely due to its ability to support mission-critical applications that must process large volumes of information reliably and with low response times.",
+      "category": "Database",
+      "related": [
         "COBOL",
         "NATURAL",
         "JCL",
         "IBM z/OS"
-       ],
-     "examples": "ADABAS does not use SQL as a universal native interface in every environment. Data access depends on the programming language, interfaces, and tools installed. A conceptual example of accessing ADABAS from a COBOL application may include calls specific to the ADABAS environment:\n\nIDENTIFICATION DIVISION.\nPROGRAM-ID. ADABAS01.\nDATA DIVISION.\nWORKING-STORAGE SECTION.\n01 WS-EMPLOYEE-ID PIC 9(8).\n01 WS-EMPLOYEE-NAME PIC X(30).\nPROCEDURE DIVISION.\n DISPLAY 'Conceptual example of ADABAS access'.\n DISPLAY 'Actual data retrieval requires the appropriate interfaces'.\n DISPLAY 'and configured data structures'.\n STOP RUN.",
-     "image": "adabas",
-     "deleted": false
-   }    
+      ],
+      "examples": "ADABAS does not use SQL as a universal native interface in every environment. Data access depends on the programming language, interfaces, and tools installed. A conceptual example of accessing ADABAS from a COBOL application may include calls specific to the ADABAS environment:\n\nIDENTIFICATION DIVISION.\nPROGRAM-ID. ADABAS01.\nDATA DIVISION.\nWORKING-STORAGE SECTION.\n01 WS-EMPLOYEE-ID PIC 9(8).\n01 WS-EMPLOYEE-NAME PIC X(30).\nPROCEDURE DIVISION.\n DISPLAY 'Conceptual example of ADABAS access'.\n DISPLAY 'Actual data retrieval requires the appropriate interfaces'.\n DISPLAY 'and configured data structures'.\n STOP RUN.",
+      "image": "adabas",
+      "deleted": false
+    },
+    {
+      "id": "PL/SQL",
+      "name": "PL/SQL",
+      "shortDescription": "Oracle programming language that combines SQL with variables, conditions, loops and error handling.",
+      "longDescription": "PL/SQL (Procedural Language/SQL) is the programming language of Oracle Database. It joins the ability of SQL to work with data and the statements of a programming language: variables, conditions, loops, procedures and error handling.\nOracle introduced it in the late 1980s, with version 6 of its database. Its syntax is inspired by the Ada language. It should not be confused with PL/I, the IBM language: the names are similar, but they are different languages.\nThe basic unit is the block, which can have three parts. DECLARE contains the variables and other declarations, BEGIN the statements to be run and EXCEPTION the error handling. Only the executable part is required. A block without a name is called anonymous and is not stored in the database.\nCode can also be stored in the database. Procedures perform a task, functions return a result, packages group related programs, and triggers run automatically when an event occurs, such as an INSERT into a table.\nStatements such as SELECT INTO, INSERT, UPDATE, DELETE, MERGE, COMMIT and ROLLBACK can be written directly in a PL/SQL program. Variables can take the type of a column with %TYPE, or of a whole row with %ROWTYPE. Cursors are used to read several rows, and BULK COLLECT and FORALL allow many rows to be processed at once.\nWhen an error occurs, PL/SQL raises an exception and control passes to the EXCEPTION part. Some exceptions have names, such as NO_DATA_FOUND, when the query finds no rows, or TOO_MANY_ROWS, when it finds more than one. Programmers can also define their own.\nOne of its advantages is that it sends complete blocks to the database instead of single statements, which reduces network traffic. In addition, programs run on any operating system where Oracle Database runs.\nFor people with a mainframe background, its role is similar to that of DB2 stored procedures written in SQL PL. COBOL programs can work with Oracle through the Pro*COBOL precompiler, which accepts SQL statements and PL/SQL blocks inside the code.",
+      "category": "Language",
+      "related": [
+        "SQL",
+        "DB2",
+        "COBOL"
+      ],
+      "examples": "SET SERVEROUTPUT ON\nDECLARE\n  v_name customers.name%TYPE;\nBEGIN\n  SELECT name INTO v_name\n    FROM customers\n   WHERE id = 100;\n  DBMS_OUTPUT.PUT_LINE('Customer: ' || v_name);\nEXCEPTION\n  WHEN NO_DATA_FOUND THEN\n    DBMS_OUTPUT.PUT_LINE('Customer not found');\nEND;\n/",
+      "image": "plsql",
+      "deleted": false
+    }
   ]
 }
