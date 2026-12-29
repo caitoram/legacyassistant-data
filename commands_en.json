@@ -1,0 +1,2984 @@
+{
+  "versionDate": "2026-12-29",
+  "commands": [
+    {
+      "id": "CMD-TSO-0001",
+      "name": "ALLOC",
+      "shortDescription": "Allocates a dataset or resource",
+      "longDescription": "The ALLOC command allows allocating datasets, files, or devices for use within the TSO session. It is used to create new datasets, allocate existing datasets, and define attributes such as space, organization, storage unit, and access parameters.",
+      "examples": "ALLOC DSN(MY.DATASET.TEST) NEW SPACE(5,5) TRACKS RECFM(FB) LRECL(80) BLKSIZE(8000)",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0002",
+      "name": "FREE",
+      "shortDescription": "Frees an allocated dataset",
+      "longDescription": "The FREE command removes the previous allocation of a dataset or resource made with ALLOC. It is useful for freeing resources that are no longer needed during the TSO session.",
+      "examples": "FREE DSN(MY.DATASET.TEST)",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0003",
+      "name": "LISTALC",
+      "shortDescription": "Lists allocated datasets",
+      "longDescription": "Displays all datasets and resources currently allocated in the TSO session, including information about their status, allocation type, and attributes.",
+      "examples": "LISTALC STATUS",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0004",
+      "name": "LISTCAT",
+      "shortDescription": "Displays catalog information",
+      "longDescription": "LISTCAT queries the system catalog and displays detailed information about datasets, including location, attributes, associated volumes, and usage statistics.",
+      "examples": "LISTCAT ENT(MY.DATASET.TEST) ALL",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0005",
+      "name": "DELETE",
+      "shortDescription": "Deletes a dataset",
+      "longDescription": "DELETE removes a dataset from the system. It can delete sequential datasets, partitioned datasets, or specific members within a PDS.",
+      "examples": "DELETE MY.DATASET.TEST",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0006",
+      "name": "RENAME",
+      "shortDescription": "Renames a dataset",
+      "longDescription": "RENAME changes the name of an existing dataset in the catalog. It is useful for reorganizing datasets or applying naming conventions.",
+      "examples": "RENAME MY.DATASET.TEST MY.DATASET.NEW",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0007",
+      "name": "COPY",
+      "shortDescription": "Copies datasets or members",
+      "longDescription": "COPY allows copying entire datasets or individual members within a PDS. It is common for duplicating configurations, scripts, or data.",
+      "examples": "COPY FROM(MY.PDS(MEMBER1)) TO(MY.PDS(MEMBER2))",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0008",
+      "name": "EDIT",
+      "shortDescription": "Edits a dataset online",
+      "longDescription": "EDIT opens a dataset in the TSO line editor, allowing its content to be modified directly without the need for ISPF.",
+      "examples": "EDIT MY.DATASET.TEST",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0009",
+      "name": "BROWSE",
+      "shortDescription": "Views a dataset without modifying it",
+      "longDescription": "BROWSE displays the content of a dataset in read-only mode. It is useful for reviewing data without the risk of altering it.",
+      "examples": "BROWSE MY.DATASET.TEST",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0010",
+      "name": "PROFILE",
+      "shortDescription": "Displays or changes user parameters",
+      "longDescription": "PROFILE displays and allows modifying TSO session parameters for the user, such as prefixes, edit options, notifications, and job configurations.",
+      "examples": "PROFILE PREFIX(MY.USER)",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0011",
+      "name": "SEND",
+      "shortDescription": "Sends messages to other users",
+      "longDescription": "SEND allows sending interactive messages to other users logged onto the system. It is useful for quick communication between operators or developers.",
+      "examples": "SEND 'Check job 1234' USER(JSMITH)",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0012",
+      "name": "RECEIVE",
+      "shortDescription": "Receives data sent by another user",
+      "longDescription": "RECEIVE allows accepting datasets or data sent by another user via TSO. It is used for simple transfers between users.",
+      "examples": "RECEIVE INDATASET(MY.DATASET.RECEIVED)",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0013",
+      "name": "SUBMIT",
+      "shortDescription": "Submits a JCL for execution",
+      "longDescription": "SUBMIT sends a dataset containing JCL to the JES system for execution. It is one of the most commonly used commands to submit batch jobs.",
+      "examples": "SUBMIT 'MY.JCL(JOBTEST)'",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0014",
+      "name": "STATUS",
+      "shortDescription": "Displays the status of a job",
+      "longDescription": "STATUS queries the status of jobs submitted by the user, showing whether they are queued, executing, finished, or in error.",
+      "examples": "STATUS JOB1234",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0015",
+      "name": "TSO LOGON",
+      "shortDescription": "Logs on to TSO",
+      "longDescription": "TSO LOGON starts an interactive session in the TSO/E environment, allowing the user to access system resources, execute commands, and work with datasets.",
+      "examples": "TSO LOGON USERID(MYUSER)",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0016",
+      "name": "TSO LOGOFF",
+      "shortDescription": "Logs off from TSO",
+      "longDescription": "TSO LOGOFF closes the user's TSO session, freeing resources and terminating associated processes.",
+      "examples": "TSO LOGOFF",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0017",
+      "name": "ISPF",
+      "shortDescription": "Starts the ISPF environment",
+      "longDescription": "ISPF opens the interactive environment of system panels, menus, and utilities. It is the primary interface for editing, navigation, and advanced tools.",
+      "examples": "ISPF",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0018",
+      "name": "HELP",
+      "shortDescription": "Displays system help",
+      "longDescription": "HELP displays detailed information about TSO commands, syntax, parameters, and available system utilities.",
+      "examples": "HELP ALLOC",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0019",
+      "name": "EXEC",
+      "shortDescription": "Executes a REXX or CLIST",
+      "longDescription": "EXEC executes scripts written in REXX or CLIST directly from TSO. It is fundamental for automating tasks and creating custom utilities.",
+      "examples": "EXEC 'MY.REXX(SCRIPT1)'",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0020",
+      "name": "TIME",
+      "shortDescription": "Displays the system time",
+      "longDescription": "TIME displays the current system time and date, along with optional information about the CPU time used in the session.",
+      "examples": "TIME",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0021",
+      "name": "ATTRIB",
+      "shortDescription": "Defines dataset attributes",
+      "longDescription": "ATTRIB defines or modifies temporary attributes associated with a dataset during a TSO session.",
+      "examples": "ATTRIB DATASET(MY.DATASET.TEST)",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0022",
+      "name": "CALL",
+      "shortDescription": "Executes a program",
+      "longDescription": "CALL executes a program or procedure from TSO and allows passing parameters to the program.",
+      "examples": "CALL 'MY.LOADLIB(PROG1)'",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0023",
+      "name": "CANCEL",
+      "shortDescription": "Cancels a job or session",
+      "longDescription": "CANCEL requests the cancellation of a job or process associated with the TSO session when authorized.",
+      "examples": "CANCEL JOB12345",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0024",
+      "name": "CONSOLE",
+      "shortDescription": "Accesses console functions",
+      "longDescription": "CONSOLE allows executing console functions from TSO when the user has the required authorizations.",
+      "examples": "CONSOLE",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0025",
+      "name": "LISTDSD",
+      "shortDescription": "Queries RACF dataset information",
+      "longDescription": "LISTDSD displays RACF security information associated with one or more datasets.",
+      "examples": "LISTDSD DATASET('MY.DATASET.TEST') ALL",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0026",
+      "name": "LISTBC",
+      "shortDescription": "Displays broadcast messages",
+      "longDescription": "LISTBC queries broadcast messages available for the user.",
+      "examples": "LISTBC",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0027",
+      "name": "OPUT",
+      "shortDescription": "Uploads a UNIX file to a dataset",
+      "longDescription": "OPUT copies a file from the z/OS UNIX file system to an MVS dataset.",
+      "examples": "OPUT '/u/myuser/file.txt' 'MY.DATASET.TXT'",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0028",
+      "name": "OTSO",
+      "shortDescription": "Executes TSO from UNIX",
+      "longDescription": "OTSO invokes TSO/E commands from the z/OS UNIX environment.",
+      "examples": "OTSO LISTDS MY.DATASET.TEST",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0030",
+      "name": "TRANSMIT",
+      "shortDescription": "Transmits datasets to another user",
+      "longDescription": "TRANSMIT packages information or datasets to send them to another TSO user.",
+      "examples": "TRANSMIT USER(JSMITH) DA('MY.DATASET.TEST')",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0031",
+      "name": "TEST",
+      "shortDescription": "Executes test functions",
+      "longDescription": "TEST provides testing and diagnostic functions available within the TSO/E environment.",
+      "examples": "TEST",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0032",
+      "name": "RUN",
+      "shortDescription": "Executes a program or command",
+      "longDescription": "RUN allows executing specific functions or programs from TSO/E depending on the installation.",
+      "examples": "RUN 'MY.LOADLIB(PROG1)'",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-TSO-0033",
+      "name": "OUTPUT",
+      "shortDescription": "Queries job output",
+      "longDescription": "OUTPUT allows working with job output from TSO functions available in the system.",
+      "examples": "OUTPUT JOB12345",
+      "category": "TSO",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0001",
+      "name": "3.4",
+      "shortDescription": "Dataset management",
+      "longDescription": "Option 3.4 of the ISPF menu allows searching, listing, and managing system datasets. From this screen, you can view attributes, open datasets in EDIT or BROWSE mode, rename, delete, copy members, and perform administrative actions on them.",
+      "examples": "In ISPF: Option 3 → Option 4 → Enter pattern: MY.USERID.",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0002",
+      "name": "3.3",
+      "shortDescription": "Copy datasets",
+      "longDescription": "Option 3.3 allows copying entire datasets or individual members between PDSs. It is useful for duplicating configurations, scripts, or data without the need for TSO commands.",
+      "examples": "In ISPF: Option 3 → Option 3 → FROM: MY.PDS1 → TO: MY.PDS2",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0003",
+      "name": "3.2",
+      "shortDescription": "Create or delete datasets",
+      "longDescription": "Option 3.2 allows creating new datasets by specifying attributes such as organization, size, unit, and format. It also allows safely deleting existing datasets.",
+      "examples": "In ISPF: Option 3 → Option 2 → Create dataset: MY.DATASET.NEW",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0004",
+      "name": "2",
+      "shortDescription": "ISPF Editor",
+      "longDescription": "Option 2 opens the ISPF editor, one of the most widely used editors on the mainframe. It allows editing sequential datasets and PDS members, applying line commands, macros, and advanced editing tools.",
+      "examples": "In ISPF: Option 2 → Dataset: MY.PDS(MEMBER1)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0005",
+      "name": "1",
+      "shortDescription": "Dataset viewing",
+      "longDescription": "Option 1 allows viewing datasets in BROWSE mode without modifying their content. It is ideal for reviewing JCL, logs, configurations, or data without the risk of alteration.",
+      "examples": "In ISPF: Option 1 → Dataset: MY.DATASET.LOG",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0006",
+      "name": "TSO ISRDDN",
+      "shortDescription": "Displays active DDs",
+      "longDescription": "ISRDDN displays all DDNAMEs allocated in the current session, including associated datasets, volumes, and attributes. It is useful for debugging and allocation analysis.",
+      "examples": "TSO ISRDDN",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0007",
+      "name": "TSO ISPF",
+      "shortDescription": "Starts ISPF from TSO",
+      "longDescription": "The ISPF command starts the interactive ISPF environment from the TSO command line, allowing access to menus, panels, and utilities.",
+      "examples": "TSO ISPF",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0008",
+      "name": "TSO ISPSTART",
+      "shortDescription": "Starts a specific ISPF panel",
+      "longDescription": "ISPSTART allows starting ISPF directly in a specific panel, application, or utility. It is useful for automating quick access.",
+      "examples": "TSO ISPSTART PGM(ISRSUPC)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0009",
+      "name": "TSO DSLIST",
+      "shortDescription": "Lists user datasets",
+      "longDescription": "DSLIST displays a list of datasets based on a pattern. It is equivalent to option 3.4 but from the command line.",
+      "examples": "TSO DSLIST MY.USERID.",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0010",
+      "name": "TSO EDIT",
+      "shortDescription": "Edits a dataset from the command line",
+      "longDescription": "EDIT opens a dataset directly in the ISPF editor without navigating through menus. It allows quick editing of members or sequential datasets.",
+      "examples": "TSO EDIT MY.PDS(MEMBER1)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0011",
+      "name": "TSO BROWSE",
+      "shortDescription": "Views a dataset from the command line",
+      "longDescription": "BROWSE allows viewing datasets in read-only mode from the TSO command line.",
+      "examples": "TSO BROWSE MY.DATASET.LOG",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0012",
+      "name": "TSO VIEW",
+      "shortDescription": "Views a dataset with formatting",
+      "longDescription": "VIEW displays datasets with special formatting, useful for JCL, reports, and structured data. It allows advanced viewing commands.",
+      "examples": "TSO VIEW MY.JCL(JOB1)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0013",
+      "name": "TSO LISTBC",
+      "shortDescription": "Displays the system broadcast",
+      "longDescription": "LISTBC displays the broadcast messages sent by the system, normally used for important notices, maintenance, or alerts.",
+      "examples": "TSO LISTBC",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0014",
+      "name": "TSO LISTA",
+      "shortDescription": "Lists user attributes",
+      "longDescription": "LISTA displays user attributes, including prefixes, session configurations, and job parameters.",
+      "examples": "TSO LISTA",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0015",
+      "name": "TSO LISTC",
+      "shortDescription": "Lists catalogs",
+      "longDescription": "LISTC queries the system catalog and displays information about datasets, volumes, and attributes.",
+      "examples": "TSO LISTC ENT(MY.DATASET.TEST) ALL",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0016",
+      "name": "TSO LISTDS",
+      "shortDescription": "Lists specific datasets",
+      "longDescription": "LISTDS displays detailed information about a dataset, including attributes, organization, size, and associated volumes.",
+      "examples": "TSO LISTDS MY.DATASET.TEST",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0017",
+      "name": "TSO LISTGRP",
+      "shortDescription": "Lists RACF groups",
+      "longDescription": "LISTGRP displays the RACF groups associated with the user, including roles, permissions, and memberships.",
+      "examples": "TSO LISTGRP MYUSER",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0018",
+      "name": "TSO LISTUSER",
+      "shortDescription": "Lists user information",
+      "longDescription": "LISTUSER displays detailed information about the RACF user, including attributes, permissions, groups, and security configurations.",
+      "examples": "TSO LISTUSER MYUSER",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0019",
+      "name": "TSO LU",
+      "shortDescription": "Alias of LISTUSER",
+      "longDescription": "LU is an abbreviated alias for the LISTUSER command, used to quickly query user information.",
+      "examples": "TSO LU MYUSER",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0020",
+      "name": "TSO OGET",
+      "shortDescription": "Downloads files via OMVS",
+      "longDescription": "OGET allows downloading files from the UNIX System Services (OMVS) environment to traditional datasets. It is useful for moving files between z/OS UNIX and MVS.",
+      "examples": "TSO OGET '/u/myuser/file.txt' 'MY.DATASET.TXT'",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0021",
+      "name": "0",
+      "shortDescription": "ISPF Settings",
+      "longDescription": "Option 0 opens Settings and configures general parameters, function keys, colors, log, and list options.",
+      "examples": "ISPF → 0",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0022",
+      "name": "3.1",
+      "shortDescription": "Library Utility",
+      "longDescription": "Option 3.1 allows working with libraries and members, including copy, move, delete, and selection operations.",
+      "examples": "ISPF → 3 → 1",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0023",
+      "name": "3.5",
+      "shortDescription": "Hardcopy Utility",
+      "longDescription": "Option 3.5 provides printing and list generation functions for datasets or listings.",
+      "examples": "ISPF → 3 → 5",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0024",
+      "name": "3.6",
+      "shortDescription": "Data Set Information",
+      "longDescription": "Option 3.6 displays information and attributes of datasets using ISPF utilities.",
+      "examples": "ISPF → 3 → 6",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0025",
+      "name": "3.7",
+      "shortDescription": "Search-For Utility",
+      "longDescription": "Option 3.7 searches for text strings within datasets and libraries.",
+      "examples": "ISPF → 3 → 7",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0026",
+      "name": "3.8",
+      "shortDescription": "Outlist Utility",
+      "longDescription": "Option 3.8 manages output lists and results generated by ISPF and TSO.",
+      "examples": "ISPF → 3 → 8",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0027",
+      "name": "3.9",
+      "shortDescription": "Command Table Utility",
+      "longDescription": "Option 3.9 allows working with ISPF command tables.",
+      "examples": "ISPF → 3 → 9",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0028",
+      "name": "3.11",
+      "shortDescription": "Format Utility",
+      "longDescription": "Option 3.11 provides dataset formatting functions.",
+      "examples": "ISPF → 3 → 11",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0029",
+      "name": "3.17",
+      "shortDescription": "UDL Utility",
+      "longDescription": "Option 3.17 provides dataset listing and management utilities according to ISPF configuration.",
+      "examples": "ISPF → 3 → 17",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0030",
+      "name": "4",
+      "shortDescription": "Foreground",
+      "longDescription": "Option 4 allows executing specific language processors in the foreground.",
+      "examples": "ISPF → 4",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0031",
+      "name": "5",
+      "shortDescription": "Batch",
+      "longDescription": "Option 5 generates and submits JCL to execute batch processes.",
+      "examples": "ISPF → 5",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0032",
+      "name": "6",
+      "shortDescription": "Command",
+      "longDescription": "Option 6 allows executing TSO commands, CLISTs, or REXX scripts from ISPF.",
+      "examples": "ISPF → 6",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0033",
+      "name": "7",
+      "shortDescription": "Dialog Test",
+      "longDescription": "Option 7 allows testing ISPF dialog components such as panels, messages, and functions.",
+      "examples": "ISPF → 7",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0034",
+      "name": "10",
+      "shortDescription": "SCLM",
+      "longDescription": "Option 10 provides access to Software Configuration and Library Manager when installed.",
+      "examples": "ISPF → 10",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0035",
+      "name": "11",
+      "shortDescription": "Workplace",
+      "longDescription": "Option 11 provides the ISPF Workplace environment to access functions through actions on objects.",
+      "examples": "ISPF → 11",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0036",
+      "name": "12",
+      "shortDescription": "z/OS System",
+      "longDescription": "Option 12 provides access to tools oriented toward z/OS system administration and programming.",
+      "examples": "ISPF → 12",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0037",
+      "name": "13",
+      "shortDescription": "z/OS User",
+      "longDescription": "Option 13 provides access to z/OS user applications and utilities.",
+      "examples": "ISPF → 13",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0038",
+      "name": "FIND",
+      "shortDescription": "Finds text in editor",
+      "longDescription": "FIND locates a text string within the dataset opened in the ISPF editor.",
+      "examples": "FIND 'ERROR'",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0039",
+      "name": "CHANGE",
+      "shortDescription": "Replaces text",
+      "longDescription": "CHANGE finds and replaces a text string in the edited dataset.",
+      "examples": "CHANGE 'ERROR' 'WARNING' ALL",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0040",
+      "name": "RFIND",
+      "shortDescription": "Repeats a search",
+      "longDescription": "RFIND repeats the last search performed in the ISPF editor.",
+      "examples": "RFIND",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0041",
+      "name": "RCHANGE",
+      "shortDescription": "Repeats a change",
+      "longDescription": "RCHANGE repeats the last CHANGE operation in the editor.",
+      "examples": "RCHANGE",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0042",
+      "name": "EXCLUDE",
+      "shortDescription": "Hides lines",
+      "longDescription": "EXCLUDE temporarily excludes lines matching a pattern in the editor.",
+      "examples": "EXCLUDE ALL 'DEBUG'",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0043",
+      "name": "RESET",
+      "shortDescription": "Resets exclusions and messages",
+      "longDescription": "RESET restores line display and editor status indicators.",
+      "examples": "RESET",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0044",
+      "name": "SORT",
+      "shortDescription": "Sorts records",
+      "longDescription": "SORT sorts dataset records based on one or more specified columns.",
+      "examples": "SORT 1 20",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0045",
+      "name": "COPY",
+      "shortDescription": "Copies lines or members",
+      "longDescription": "COPY allows copying editor lines or members from ISPF utilities.",
+      "examples": "COPY",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0046",
+      "name": "MOVE",
+      "shortDescription": "Moves lines or members",
+      "longDescription": "MOVE allows moving lines or members within editor or library management functions.",
+      "examples": "MOVE",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0047",
+      "name": "SUBMIT",
+      "shortDescription": "Submits JCL",
+      "longDescription": "SUBMIT submits the selected JCL member or dataset for batch execution.",
+      "examples": "SUBMIT",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0048",
+      "name": "R",
+      "shortDescription": "Repeats lines",
+      "longDescription": "Line command to repeat a line a specified number of times in the ISPF editor.",
+      "examples": "R3 (written in the line sequence area of the line to be repeated)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0049",
+      "name": "RR",
+      "shortDescription": "Repeats a block of lines",
+      "longDescription": "Line command to repeat a delimited block of lines in the ISPF editor.",
+      "examples": "RR (on the first and last lines of the block to be repeated)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0050",
+      "name": "C A",
+      "shortDescription": "Copies lines after another line",
+      "longDescription": "Line command that combines copying lines (C) with the destination after (A) in the ISPF editor.",
+      "examples": "C3 on the source line and A on the target line",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0051",
+      "name": "C B",
+      "shortDescription": "Copies lines before another line",
+      "longDescription": "Line command that combines copying lines (C) with the destination before (B) in the ISPF editor.",
+      "examples": "C on the source line and B on the target line",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0052",
+      "name": "M",
+      "shortDescription": "Moves lines",
+      "longDescription": "Line command to move one or more lines from their current position to another location in the ISPF editor.",
+      "examples": "M5 (written on the first line to be moved)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0053",
+      "name": "M A",
+      "shortDescription": "Moves lines after another line",
+      "longDescription": "Line command that moves lines (M) and inserts them immediately after the line marked with A.",
+      "examples": "M on the source line and A on the target line",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0054",
+      "name": "M B",
+      "shortDescription": "Moves lines before another line",
+      "longDescription": "Line command that moves lines (M) and inserts them immediately before the line marked with B.",
+      "examples": "M on the source line and B on the target line",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0055",
+      "name": "I",
+      "shortDescription": "Inserts blank lines",
+      "longDescription": "Line command to insert one or more empty lines immediately following the current line.",
+      "examples": "I4 (inserts 4 blank lines)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0056",
+      "name": "D",
+      "shortDescription": "Deletes lines",
+      "longDescription": "Line command to delete a single line or a group of lines in the ISPF editor.",
+      "examples": "D10 (deletes 10 consecutive lines)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0057",
+      "name": "X",
+      "shortDescription": "Excludes lines from display",
+      "longDescription": "Line command to hide or exclude lines from the editor view without deleting them.",
+      "examples": "X5 (excludes 5 lines from view)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0058",
+      "name": "S",
+      "shortDescription": "Shows excluded lines",
+      "longDescription": "Line command to undo the effect of the X command and redisplay previously excluded lines.",
+      "examples": "S (written on the excluded lines summary line)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0059",
+      "name": "A",
+      "shortDescription": "Marks target destination after",
+      "longDescription": "Destination line command indicating that the copied or moved content will be placed after this line.",
+      "examples": "A (written on the line directly above where content should be placed)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0060",
+      "name": "B",
+      "shortDescription": "Marks target destination before",
+      "longDescription": "Destination line command indicating that the copied or moved content will be placed before this line.",
+      "examples": "B (written on the line directly below where content should be placed)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0061",
+      "name": "UC",
+      "shortDescription": "Converts line to uppercase",
+      "longDescription": "Line command to transform all characters in a line to uppercase.",
+      "examples": "UC (or UCC for a block of lines)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0062",
+      "name": "LC",
+      "shortDescription": "Converts line to lowercase",
+      "longDescription": "Line command to transform all characters in a line to lowercase.",
+      "examples": "LC (or LCC for a block of lines)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0063",
+      "name": ")",
+      "shortDescription": "Shifts a line to the right",
+      "longDescription": "Line command to indent or shift the text of a line to the right by a specified number of spaces.",
+      "examples": ")4 (shifts the line 4 spaces to the right)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0064",
+      "name": "))",
+      "shortDescription": "Shifts a block of lines to the right",
+      "longDescription": "Line command to horizontally shift an entire block of lines to the right.",
+      "examples": "))2 at the start and end of the block (shifts 2 spaces to the right)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0065",
+      "name": "(",
+      "shortDescription": "Shifts a line to the left",
+      "longDescription": "Line command to shift the text of a line to the left by a specified number of spaces.",
+      "examples": "(2 (shifts the line 2 spaces to the left)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0066",
+      "name": "((",
+      "shortDescription": "Shifts a block of lines to the left",
+      "longDescription": "Line command to horizontally shift an entire block of lines to the left.",
+      "examples": "((3 at the start and end of the block (shifts 3 spaces to the left)",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0067",
+      "name": "F",
+      "shortDescription": "Finds a character string",
+      "longDescription": "Primary command (FIND) to locate the next occurrence of a character string within the file.",
+      "examples": "F 'STRING'",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0068",
+      "name": "F ALL",
+      "shortDescription": "Finds all occurrences of a string",
+      "longDescription": "Primary command to locate and report the total number of times a character string appears in the document.",
+      "examples": "F ALL 'STRING'",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0069",
+      "name": "C",
+      "shortDescription": "Replaces a string with another",
+      "longDescription": "Primary command (CHANGE) to replace the next occurrence of a specified text string with a new one.",
+      "examples": "C 'OLD' 'NEW'",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0070",
+      "name": "C ALL",
+      "shortDescription": "Replaces all occurrences of a string",
+      "longDescription": "Primary command to globally replace all occurrences of a text string with a new one throughout the file.",
+      "examples": "C 'OLD' 'NEW' ALL",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0071",
+      "name": "COLS",
+      "shortDescription": "Displays the column ruler",
+      "longDescription": "Primary or line command that inserts an informative line displaying the editor's column scale.",
+      "examples": "COLS",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ISPF-0072",
+      "name": "CREATE",
+      "shortDescription": "Creates a new member or dataset",
+      "longDescription": "Primary command to save selected lines or the entire current file into a new member or dataset.",
+      "examples": "CREATE MEMBER2",
+      "category": "ISPF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0001",
+      "name": "DA",
+      "shortDescription": "Lists active datasets",
+      "longDescription": "The DA panel displays all active datasets associated with the session, including dynamic allocations, DDNAMEs, and datasets used by executing jobs. It is useful for diagnosing allocation issues or dependencies.",
+      "examples": "In SDSF: DA command",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0002",
+      "name": "ST",
+      "shortDescription": "Lists active jobs",
+      "longDescription": "The ST panel displays the active jobs in the JES2/JES3 system, including executing, queued, held, or resource-waiting jobs. It allows viewing status, owner, class, priority, and control commands.",
+      "examples": "In SDSF: ST command",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0003",
+      "name": "H",
+      "shortDescription": "Job history",
+      "longDescription": "The H panel displays the history of recently completed jobs, including return code, execution time, class, and owner. It is useful for reviewing previous executions.",
+      "examples": "In SDSF: H command",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0004",
+      "name": "I",
+      "shortDescription": "System information",
+      "longDescription": "The I panel displays general JES system information, including queue status, number of active jobs, available resources, and performance statistics.",
+      "examples": "In SDSF: I command",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0005",
+      "name": "LOG",
+      "shortDescription": "Displays the system log",
+      "longDescription": "The LOG panel displays the JES system log, including operator messages, system events, warnings, and errors. It is fundamental for diagnostics.",
+      "examples": "In SDSF: LOG command",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0006",
+      "name": "OWNER",
+      "shortDescription": "Filters jobs by user",
+      "longDescription": "OWNER allows filtering the job view by owner, displaying only the jobs belonging to the specified user.",
+      "examples": "OWNER MYUSER",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0007",
+      "name": "PREFIX",
+      "shortDescription": "Filters jobs by prefix",
+      "longDescription": "PREFIX filters the jobs whose name begins with a specific prefix. It is useful for locating jobs for a project or application.",
+      "examples": "PREFIX MIJOB",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0008",
+      "name": "FIND",
+      "shortDescription": "Searches for text in the spool",
+      "longDescription": "FIND allows searching for text within the spool of the selected job. It is useful for locating errors, specific messages, or results.",
+      "examples": "FIND 'ERROR'",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0009",
+      "name": "SORT",
+      "shortDescription": "Sorts spool columns",
+      "longDescription": "SORT orders the list of jobs or datasets according to a specific column, such as JOBNAME, OWNER, CLASS, or RC. It facilitates the organization of the view.",
+      "examples": "SORT JOBNAME",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0010",
+      "name": "PRINT",
+      "shortDescription": "Prints the spool content",
+      "longDescription": "PRINT sends the spool content of the selected job to a printer or output dataset. It is useful for archiving or external analysis.",
+      "examples": "PRINT",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0011",
+      "name": "PURGE",
+      "shortDescription": "Purges a job from the spool",
+      "longDescription": "PURGE completely removes a job from the spool, including its output, logs, and associated data. Only available to authorized users.",
+      "examples": "PURGE JOB12345",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0012",
+      "name": "CANCEL",
+      "shortDescription": "Cancels an active job",
+      "longDescription": "CANCEL stops the execution of an active job in the system. It is useful when a job is hung, consumes too many resources, or needs to be stopped for maintenance.",
+      "examples": "CANCEL JOB12345",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0013",
+      "name": "RELEASE",
+      "shortDescription": "Releases a held job",
+      "longDescription": "RELEASE frees a job that is held (HELD), allowing it to continue its normal processing in JES.",
+      "examples": "RELEASE JOB12345",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0014",
+      "name": "HELD",
+      "shortDescription": "Lists held jobs",
+      "longDescription": "HELD displays all jobs that are held in the system, whether by the user, by policies, or by execution conditions.",
+      "examples": "In SDSF: HELD command",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0015",
+      "name": "OUTPUT",
+      "shortDescription": "Displays the job output",
+      "longDescription": "OUTPUT displays the complete spool of the selected job, including SYSOUT, compilation messages, execution, and logs.",
+      "examples": "OUTPUT JOB12345",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0016",
+      "name": "XDC",
+      "shortDescription": "Copies spool to dataset",
+      "longDescription": "XDC copies the job's spool content to an MVS dataset. It is useful for analysis, archiving, or sending to other users.",
+      "examples": "XDC → Select destination dataset",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0017",
+      "name": "TRACE",
+      "shortDescription": "Activates system traces",
+      "longDescription": "TRACE activates or displays JES system traces, useful for advanced diagnostics, performance analysis, and debugging.",
+      "examples": "TRACE ON",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0018",
+      "name": "WHO",
+      "shortDescription": "Displays connected users",
+      "longDescription": "WHO displays all users currently connected to the system, along with session, terminal, and activity information.",
+      "examples": "WHO",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0019",
+      "name": "DA-D",
+      "shortDescription": "Active datasets detail",
+      "longDescription": "DA-D displays detailed information for each active dataset, including attributes, volumes, DDNAMEs, and allocation status.",
+      "examples": "In SDSF DA → D command",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0020",
+      "name": "ST-D",
+      "shortDescription": "Active jobs detail",
+      "longDescription": "ST-D displays complete details of the selected active job, including executed steps, used resources, messages, and statistics.",
+      "examples": "In SDSF ST → D command",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0022",
+      "name": "O",
+      "shortDescription": "Output Queue",
+      "longDescription": "The O panel displays non-held job output in the JES2 output queue.",
+      "examples": "In SDSF: O",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0023",
+      "name": "JDS",
+      "shortDescription": "Job Data Sets",
+      "longDescription": "JDS displays output data sets associated with a job.",
+      "examples": "In SDSF: JDS",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0024",
+      "name": "JG",
+      "shortDescription": "Job Groups",
+      "longDescription": "JG displays job group information when the feature is available.",
+      "examples": "In SDSF: JG",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0025",
+      "name": "JS",
+      "shortDescription": "Job Step",
+      "longDescription": "JS displays detailed information about job steps.",
+      "examples": "In SDSF: JS",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0026",
+      "name": "AS",
+      "shortDescription": "Address Spaces",
+      "longDescription": "AS displays information about address spaces and system activity.",
+      "examples": "In SDSF: AS",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0027",
+      "name": "INIT",
+      "shortDescription": "Initiators",
+      "longDescription": "INIT displays information about JES initiators and their status.",
+      "examples": "In SDSF: INIT",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0028",
+      "name": "NS",
+      "shortDescription": "Nodes",
+      "longDescription": "NS displays information related to JES nodes.",
+      "examples": "In SDSF: NS",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0029",
+      "name": "APF",
+      "shortDescription": "APF Authorized Libraries",
+      "longDescription": "APF displays information about APF-authorized libraries when the feature is available.",
+      "examples": "In SDSF: APF",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0030",
+      "name": "CK",
+      "shortDescription": "Health Checker",
+      "longDescription": "CK displays Health Checker results available for SDSF.",
+      "examples": "In SDSF: CK",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0031",
+      "name": "CKH",
+      "shortDescription": "Health Checker History",
+      "longDescription": "CKH allows viewing historical Health Checker results.",
+      "examples": "In SDSF: CKH",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0032",
+      "name": "LNK",
+      "shortDescription": "Link List",
+      "longDescription": "LNK displays information about Link List libraries.",
+      "examples": "In SDSF: LNK",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0033",
+      "name": "LPA",
+      "shortDescription": "Link Pack Area",
+      "longDescription": "LPA displays information about Link Pack Area libraries.",
+      "examples": "In SDSF: LPA",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0034",
+      "name": "PARM",
+      "shortDescription": "System Parameters",
+      "longDescription": "PARM displays system parameters available to SDSF.",
+      "examples": "In SDSF: PARM",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0035",
+      "name": "SE",
+      "shortDescription": "Scheduling Environments",
+      "longDescription": "SE displays information about WLM scheduling environments.",
+      "examples": "In SDSF: SE",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0036",
+      "name": "RM",
+      "shortDescription": "Resource Monitor",
+      "longDescription": "RM provides resource and performance information when RMF is available.",
+      "examples": "In SDSF: RM",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0037",
+      "name": "SP",
+      "shortDescription": "Spool Volumes",
+      "longDescription": "SP displays information about spool volumes.",
+      "examples": "In SDSF: SP",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0038",
+      "name": "SO",
+      "shortDescription": "Spool Offload",
+      "longDescription": "SO displays information about spool offload configuration when enabled.",
+      "examples": "In SDSF: SO",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0039",
+      "name": "SYS",
+      "shortDescription": "System",
+      "longDescription": "SYS displays system information and options available in SDSF.",
+      "examples": "In SDSF: SYS",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0040",
+      "name": "SYM",
+      "shortDescription": "System Symbols",
+      "longDescription": "SYM displays system symbols and their current values.",
+      "examples": "In SDSF: SYM",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0041",
+      "name": "SRCH",
+      "shortDescription": "Search",
+      "longDescription": "SRCH allows searching for information across specific SDSF views.",
+      "examples": "In SDSF: SRCH",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0042",
+      "name": "JD",
+      "shortDescription": "Job Devices",
+      "longDescription": "JD displays devices associated with a job.",
+      "examples": "In SDSF: ST → JD",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0043",
+      "name": "JM",
+      "shortDescription": "Job Memory",
+      "longDescription": "JM displays memory information associated with a job.",
+      "examples": "In SDSF: ST → JM",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SDSF-0044",
+      "name": "JP",
+      "shortDescription": "Job Dependencies",
+      "longDescription": "JP displays job dependencies when available.",
+      "examples": "In SDSF: ST → JP",
+      "category": "SDSF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0001",
+      "name": "ADDUSER",
+      "shortDescription": "Creates a new RACF user",
+      "longDescription": "ADDUSER allows creating a new user profile in RACF, defining basic attributes such as name, default group, initial password, and access permissions. It is one of the fundamental commands for security administration.",
+      "examples": "ADDUSER MYUSER DFLTGRP(MYGROUP) PASSWORD(INITIAL1)",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0002",
+      "name": "DELUSER",
+      "shortDescription": "Deletes a RACF user",
+      "longDescription": "DELUSER removes a user profile from the RACF system, including their associations with groups and permissions. It can only be executed by administrators with sufficient authority.",
+      "examples": "DELUSER MYUSER",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0003",
+      "name": "ALTUSER",
+      "shortDescription": "Modifies user attributes",
+      "longDescription": "ALTUSER allows modifying attributes of a RACF user, such as password, groups, special permissions, expiration, and security configurations.",
+      "examples": "ALTUSER MYUSER PASSWORD(NEW12345) REVOKE",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0004",
+      "name": "LISTUSER",
+      "shortDescription": "Displays user information",
+      "longDescription": "LISTUSER displays detailed information of a user's RACF profile, including groups, permissions, security attributes, associated resources, and special configurations.",
+      "examples": "LISTUSER MYUSER",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0005",
+      "name": "LU",
+      "shortDescription": "Alias of LISTUSER",
+      "longDescription": "LU is an abbreviated alias for the LISTUSER command, used to quickly query user information.",
+      "examples": "LU MYUSER",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0006",
+      "name": "ADDGROUP",
+      "shortDescription": "Creates a RACF group",
+      "longDescription": "ADDGROUP allows creating a new RACF group, defining its owner, associated users, and security attributes.",
+      "examples": "ADDGROUP MYGROUP OWNER(ADMIN)",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0007",
+      "name": "DELGROUP",
+      "shortDescription": "Deletes a RACF group",
+      "longDescription": "DELGROUP removes a RACF group from the system, provided it has no associated users or active dependencies.",
+      "examples": "DELGROUP MYGROUP",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0008",
+      "name": "ALTGROUP",
+      "shortDescription": "Modifies group attributes",
+      "longDescription": "ALTGROUP allows modifying attributes of a RACF group, such as owner, associated users, permissions, and security configurations.",
+      "examples": "ALTGROUP MYGROUP OWNER(SECADMIN)",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0009",
+      "name": "LISTGRP",
+      "shortDescription": "Lists group information",
+      "longDescription": "LISTGRP displays detailed information about a RACF group, including associated users, permissions, attributes, and dependencies.",
+      "examples": "LISTGRP MYGROUP",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0010",
+      "name": "CONNECT",
+      "shortDescription": "Connects user to group",
+      "longDescription": "CONNECT allows associating a user to a RACF group, granting them permissions and attributes defined by that group.",
+      "examples": "CONNECT MYUSER GROUP(MYGROUP)",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0011",
+      "name": "REMOVE",
+      "shortDescription": "Removes user from group",
+      "longDescription": "REMOVE deletes the association between a user and a RACF group, withdrawing the permissions inherited from the group.",
+      "examples": "REMOVE MYUSER GROUP(MYGROUP)",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0012",
+      "name": "RDEFINE",
+      "shortDescription": "Defines a RACF resource",
+      "longDescription": "RDEFINE creates a profile for a general resource, such as those in the FACILITY or TCICSTRN classes, with its default access and owner. Data sets are protected with ADDSD.",
+      "examples": "RDEFINE FACILITY MY.RESOURCE UACC(NONE)",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0013",
+      "name": "RALTER",
+      "shortDescription": "Modifies a RACF resource",
+      "longDescription": "RALTER changes the profile of a general resource, for example its default access, owner or auditing. ALTDSD is used for data sets.",
+      "examples": "RALTER FACILITY MY.RESOURCE UACC(READ)",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0014",
+      "name": "RDELETE",
+      "shortDescription": "Deletes a RACF resource",
+      "longDescription": "RDELETE removes the profile of a general resource from the RACF database. DELDSD is used for data sets.",
+      "examples": "RDELETE FACILITY MY.RESOURCE",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0015",
+      "name": "PERMIT",
+      "shortDescription": "Grants permissions to a resource",
+      "longDescription": "PERMIT grants access permissions for a RACF resource to specific users or groups. It is one of the most widely used commands in security administration.",
+      "examples": "PERMIT MY.DATASET.SECURE CLASS(DATASET) ID(MYUSER) ACCESS(READ)",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0016",
+      "name": "REVOKE",
+      "shortDescription": "Revokes permissions from a resource",
+      "longDescription": "REVOKE removes permissions previously granted to a user or group on a RACF resource.",
+      "examples": "REVOKE MI.DATASET.SECURO CLASS(DATASET) ID(MIUSUARIO)",
+      "category": "RACF",
+      "deleted": true
+    },
+    {
+      "id": "CMD-RACF-0017",
+      "name": "SEARCH",
+      "shortDescription": "Searches for RACF resources",
+      "longDescription": "SEARCH allows searching for resources defined in RACF based on patterns, classes, or attributes. It is useful for security audits and reviews.",
+      "examples": "SEARCH CLASS(DATASET) MASK(MY.*)",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0018",
+      "name": "SETROPTS",
+      "shortDescription": "Configures RACF global options",
+      "longDescription": "SETROPTS configures global RACF system options, such as auditing, active classes, resource protection, and security policies.",
+      "examples": "SETROPTS CLASSACT(DATASET)",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0019",
+      "name": "RVARY",
+      "shortDescription": "Manages the RACF database",
+      "longDescription": "RVARY changes the status of the RACF database. ACTIVE or INACTIVE activates or deactivates its data sets, SWITCH changes to the backup copy, and LIST shows the current status.",
+      "examples": "RVARY LIST\nRVARY SWITCH",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0020",
+      "name": "PWDCHANGE",
+      "shortDescription": "Changes user password",
+      "longDescription": "PWDCHANGE allows changing a RACF user's password, either by the user or by an authorized administrator.",
+      "examples": "ALTUSER MIUSUARIO PASSWORD(NUEVA123)",
+      "category": "RACF",
+      "deleted": true
+    },
+    {
+      "id": "CMD-RACF-0021",
+      "name": "ADDSD",
+      "shortDescription": "Defines a DATASET profile",
+      "longDescription": "ADDSD creates a RACF profile to protect a dataset or set of datasets.",
+      "examples": "ADDSD 'MY.DATASET.*' UACC(NONE)",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0022",
+      "name": "ALTDSD",
+      "shortDescription": "Modifies a DATASET profile",
+      "longDescription": "ALTDSD modifies attributes of a RACF profile in the DATASET class.",
+      "examples": "ALTDSD 'MY.DATASET.*' UACC(READ)",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0023",
+      "name": "DELDSD",
+      "shortDescription": "Deletes a DATASET profile",
+      "longDescription": "DELDSD removes a RACF profile from the DATASET class.",
+      "examples": "DELDSD 'MY.DATASET.*'",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0024",
+      "name": "LISTDSD",
+      "shortDescription": "Lists a DATASET profile",
+      "longDescription": "LISTDSD displays information for a RACF dataset profile and its access list.",
+      "examples": "LISTDSD DATASET('MY.DATASET.TEST') ALL",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0025",
+      "name": "RLIST",
+      "shortDescription": "Lists resource profiles",
+      "longDescription": "RLIST displays profile information for resources in a RACF class.",
+      "examples": "RLIST FACILITY IRR.DIGTCERT.LIST ALL",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0026",
+      "name": "PASSWORD",
+      "shortDescription": "Manages password",
+      "longDescription": "PASSWORD allows changing a RACF password according to configured rules and authorizations.",
+      "examples": "PASSWORD",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0027",
+      "name": "RACDCERT",
+      "shortDescription": "Manages digital certificates",
+      "longDescription": "RACDCERT manages profiles and digital certificates used by RACF and integrated services.",
+      "examples": "RACDCERT ID(MYUSER) LIST",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0028",
+      "name": "RACMAP",
+      "shortDescription": "Manages identity mappings",
+      "longDescription": "RACMAP manages mappings between identities and digital certificates in RACF.",
+      "examples": "RACMAP ID(MYUSER) LIST",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0029",
+      "name": "RACLINK",
+      "shortDescription": "Manages RRSF connections",
+      "longDescription": "RACLINK manages relationships and connections for RACF Remote Sharing Facility.",
+      "examples": "RACLINK LIST",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0030",
+      "name": "RACPRIV",
+      "shortDescription": "Manages the write-down privilege",
+      "longDescription": "RACPRIV sets, resets or queries the user's write-down privilege on systems with multilevel security. That privilege allows data to be written to a lower security level.",
+      "examples": "RACPRIV\nRACPRIV WRITEDOWN(ACTIVE)",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0031",
+      "name": "BLKUPD",
+      "shortDescription": "Updates profile blocks",
+      "longDescription": "BLKUPD provides profile block update capabilities for specific RACF administrative scenarios.",
+      "examples": "BLKUPD",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0032",
+      "name": "VERIFY",
+      "shortDescription": "Verifies credentials",
+      "longDescription": "VERIFY enables checking user authentication information according to available RACF features.",
+      "examples": "VERIFY",
+      "category": "RACF",
+      "deleted": true
+    },
+    {
+      "id": "CMD-RACF-0033",
+      "name": "SET",
+      "shortDescription": "Configures RACF options",
+      "longDescription": "SET is used for specific RACF administrative functions and their associated operands.",
+      "examples": "SET",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0034",
+      "name": "STOP",
+      "shortDescription": "Stops RACF functions",
+      "longDescription": "STOP stops specific RACF or RRSF functions depending on context and authorization.",
+      "examples": "STOP",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0035",
+      "name": "RESTART",
+      "shortDescription": "Restarts RACF functions",
+      "longDescription": "RESTART restarts specific RACF or RRSF functions without restarting the entire system.",
+      "examples": "RESTART",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0036",
+      "name": "TARGET",
+      "shortDescription": "Manages RRSF targets",
+      "longDescription": "TARGET manages target node information for Remote Sharing Facility.",
+      "examples": "TARGET",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0037",
+      "name": "SIGNOFF",
+      "shortDescription": "Ends RRSF session",
+      "longDescription": "SIGNOFF terminates or manages an RRSF session depending on the context.",
+      "examples": "SIGNOFF",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0038",
+      "name": "DISPLAY",
+      "shortDescription": "Displays RACF information",
+      "longDescription": "DISPLAY shows RACF administrative information and its components.",
+      "examples": "DISPLAY",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0039",
+      "name": "HELP",
+      "shortDescription": "Displays RACF help",
+      "longDescription": "HELP displays syntax and help for available RACF commands.",
+      "examples": "HELP RDEFINE",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-RACF-0040",
+      "name": "SETROPTS RACLIST",
+      "shortDescription": "Manages RACLIST profiles",
+      "longDescription": "SETROPTS RACLIST controls RACLIST processing for RACF classes and allows actions like REFRESH when authorized.",
+      "examples": "SETROPTS RACLIST(FACILITY) REFRESH",
+      "category": "RACF",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0001",
+      "name": "cd",
+      "shortDescription": "Changes working directory",
+      "longDescription": "cd changes the current working directory in z/OS UNIX.",
+      "examples": "cd /u/myuser",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0002",
+      "name": "pwd",
+      "shortDescription": "Displays current directory",
+      "longDescription": "pwd prints the current working directory.",
+      "examples": "pwd",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0003",
+      "name": "ls",
+      "shortDescription": "Lists files",
+      "longDescription": "ls displays files and directories in the z/OS UNIX file system.",
+      "examples": "ls -la /u/myuser",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0004",
+      "name": "cp",
+      "shortDescription": "Copies files",
+      "longDescription": "cp copies files or directories within the z/OS UNIX file system.",
+      "examples": "cp archivo1.txt archivo2.txt",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0005",
+      "name": "mv",
+      "shortDescription": "Moves or renames files",
+      "longDescription": "mv moves or renames files and directories.",
+      "examples": "mv archivo1.txt archivo2.txt",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0006",
+      "name": "rm",
+      "shortDescription": "Removes files",
+      "longDescription": "rm deletes files and, with appropriate options, directories.",
+      "examples": "rm file.txt",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0007",
+      "name": "mkdir",
+      "shortDescription": "Creates directories",
+      "longDescription": "mkdir creates one or more directories.",
+      "examples": "mkdir /u/myuser/logs",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0008",
+      "name": "rmdir",
+      "shortDescription": "Removes empty directories",
+      "longDescription": "rmdir removes empty directories.",
+      "examples": "rmdir /u/myuser/temp",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0009",
+      "name": "cat",
+      "shortDescription": "Displays content",
+      "longDescription": "cat displays the contents of one or more files.",
+      "examples": "cat file.txt",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0010",
+      "name": "head",
+      "shortDescription": "Displays top lines of a file",
+      "longDescription": "head displays the first lines of a file.",
+      "examples": "head -20 file.txt",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0011",
+      "name": "tail",
+      "shortDescription": "Displays bottom lines of a file",
+      "longDescription": "tail displays the last lines of a file and is useful for checking log files.",
+      "examples": "tail -50 app.log",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0012",
+      "name": "grep",
+      "shortDescription": "Searches for text",
+      "longDescription": "grep searches for text patterns within files.",
+      "examples": "grep -i 'error' app.log",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0013",
+      "name": "chmod",
+      "shortDescription": "Changes file permissions",
+      "longDescription": "chmod modifies access permissions for UNIX files and directories.",
+      "examples": "chmod 755 script.sh",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0014",
+      "name": "ps",
+      "shortDescription": "Displays processes",
+      "longDescription": "ps displays running processes in the z/OS UNIX environment.",
+      "examples": "ps -ef",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0015",
+      "name": "kill",
+      "shortDescription": "Sends a signal to a process",
+      "longDescription": "kill sends a signal to a process identified by its PID.",
+      "examples": "kill -TERM 12345678",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0016",
+      "name": "df",
+      "shortDescription": "Displays file system space",
+      "longDescription": "df shows used and available space information on file systems.",
+      "examples": "df -k",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0017",
+      "name": "du",
+      "shortDescription": "Displays disk space usage",
+      "longDescription": "du calculates and displays disk space used by files and directories in z/OS UNIX.",
+      "examples": "du -sk /u/myuser",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0018",
+      "name": "find",
+      "shortDescription": "Searches for files",
+      "longDescription": "find locates files and directories based on name, attributes, or other criteria.",
+      "examples": "find /u/myuser -name '*.log'",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0019",
+      "name": "env",
+      "shortDescription": "Displays environment variables",
+      "longDescription": "env displays the environment variables for the current process.",
+      "examples": "env",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0020",
+      "name": "echo",
+      "shortDescription": "Displays text or variables",
+      "longDescription": "echo prints text or the value of environment variables.",
+      "examples": "echo $HOME",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DFSMS-0001",
+      "name": "IDCAMS",
+      "shortDescription": "Executes VSAM and catalog utilities",
+      "longDescription": "IDCAMS is the DFSMSdfp utility used to manage VSAM, catalogs, and other data management functions.",
+      "examples": "IDCAMS",
+      "category": "DFSMS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DFSMS-0002",
+      "name": "DEFINE CLUSTER",
+      "shortDescription": "Defines a VSAM cluster",
+      "longDescription": "DEFINE CLUSTER creates a VSAM cluster along with its data and index components.",
+      "examples": "DEFINE CLUSTER(NAME(MY.VSAM.CLUSTER) ... )",
+      "category": "DFSMS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DFSMS-0003",
+      "name": "DEFINE ALIAS",
+      "shortDescription": "Defines a catalog alias",
+      "longDescription": "DEFINE ALIAS creates a catalog alias for a specific naming level.",
+      "examples": "DEFINE ALIAS(NAME(MY.ALIAS) RELATE(MY.USERCAT))",
+      "category": "DFSMS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DFSMS-0004",
+      "name": "DELETE",
+      "shortDescription": "Deletes catalog objects",
+      "longDescription": "IDCAMS DELETE removes clusters, cataloged datasets, aliases, or other supported objects.",
+      "examples": "DELETE MY.VSAM.CLUSTER",
+      "category": "DFSMS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DFSMS-0005",
+      "name": "LISTCAT",
+      "shortDescription": "Lists catalog entries",
+      "longDescription": "LISTCAT displays information about catalog entries and VSAM objects.",
+      "examples": "LISTCAT ENT(MY.VSAM.CLUSTER) ALL",
+      "category": "DFSMS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DFSMS-0006",
+      "name": "REPRO",
+      "shortDescription": "Copies data",
+      "longDescription": "REPRO copies or loads records between compatible datasets, especially VSAM.",
+      "examples": "REPRO INFILE(IN1) OUTFILE(OUT1)",
+      "category": "DFSMS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DFSMS-0007",
+      "name": "PRINT",
+      "shortDescription": "Prints dataset content",
+      "longDescription": "PRINT displays or prints dataset records using IDCAMS.",
+      "examples": "PRINT INFILE(IN1)",
+      "category": "DFSMS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DFSMS-0008",
+      "name": "VERIFY",
+      "shortDescription": "Verifies a VSAM cluster",
+      "longDescription": "VERIFY checks and updates control information for a VSAM cluster when applicable.",
+      "examples": "VERIFY DATASET(MY.VSAM.CLUSTER)",
+      "category": "DFSMS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DFSMS-0009",
+      "name": "ALTER",
+      "shortDescription": "Modifies catalog attributes",
+      "longDescription": "ALTER modifies specific attributes of a catalog entry.",
+      "examples": "ALTER MY.DATASET NEWNAME(MY.DATASET.NEW)",
+      "category": "DFSMS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DFSMS-0010",
+      "name": "EXAMINE",
+      "shortDescription": "Checks VSAM structure",
+      "longDescription": "EXAMINE analyzes the structure of a VSAM cluster to detect integrity issues.",
+      "examples": "EXAMINE DATASET(MY.VSAM.CLUSTER)",
+      "category": "DFSMS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DFSMS-0011",
+      "name": "DIAGNOSE",
+      "shortDescription": "Diagnoses a VSAM cluster",
+      "longDescription": "DIAGNOSE performs additional diagnostic checks on VSAM structures.",
+      "examples": "DIAGNOSE DATASET(MY.VSAM.CLUSTER)",
+      "category": "DFSMS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DFSMS-0012",
+      "name": "BLDINDEX",
+      "shortDescription": "Builds an alternate index",
+      "longDescription": "BLDINDEX builds an alternate index for a VSAM cluster when applicable.",
+      "examples": "BLDINDEX INDATASET(MY.VSAM.AIX) OUTDATASET(MY.VSAM.PATH)",
+      "category": "DFSMS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DFSMS-0013",
+      "name": "EXPORT",
+      "shortDescription": "Exports a dataset",
+      "longDescription": "EXPORT prepares VSAM or catalog data to be transported or imported.",
+      "examples": "EXPORT INFILE(MY.VSAM.CLUSTER) OUTFILE(MY.BACKUP)",
+      "category": "DFSMS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DFSMS-0014",
+      "name": "IMPORT",
+      "shortDescription": "Imports a dataset",
+      "longDescription": "IMPORT restores exported data using IDCAMS functions.",
+      "examples": "IMPORT INFILE(MY.BACKUP) OUTDATASET(MY.VSAM.CLUSTER)",
+      "category": "DFSMS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DFSMS-0015",
+      "name": "ALTER USER CATALOG",
+      "shortDescription": "Modifies catalog",
+      "longDescription": "ALTER allows modifying supported attributes of catalog entries and associated objects.",
+      "examples": "ALTER MY.USERCAT ...",
+      "category": "DFSMS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-JES2-0001",
+      "name": "D J,job",
+      "shortDescription": "Displays job information",
+      "longDescription": "The JES2 DISPLAY JOB command displays information about the status and attributes of a job.",
+      "examples": "$DJ,JOB12345",
+      "category": "JES2",
+      "deleted": false
+    },
+    {
+      "id": "CMD-JES2-0002",
+      "name": "C job",
+      "shortDescription": "Cancels a job",
+      "longDescription": "The JES2 CANCEL command requests the cancellation of a job.",
+      "examples": "$C JOB12345",
+      "category": "JES2",
+      "deleted": false
+    },
+    {
+      "id": "CMD-JES2-0003",
+      "name": "H job",
+      "shortDescription": "Holds a job",
+      "longDescription": "The JES2 HOLD command holds a job to prevent it from executing until released.",
+      "examples": "$H JOB12345",
+      "category": "JES2",
+      "deleted": false
+    },
+    {
+      "id": "CMD-JES2-0004",
+      "name": "A job",
+      "shortDescription": "Releases a job",
+      "longDescription": "The JES2 RELEASE command releases a held job.",
+      "examples": "$A JOB12345",
+      "category": "JES2",
+      "deleted": false
+    },
+    {
+      "id": "CMD-JES2-0005",
+      "name": "D A",
+      "shortDescription": "Displays system activity",
+      "longDescription": "DISPLAY A shows JES2 activity information.",
+      "examples": "$DA",
+      "category": "JES2",
+      "deleted": false
+    },
+    {
+      "id": "CMD-JES2-0006",
+      "name": "D R",
+      "shortDescription": "Displays JES2 resources",
+      "longDescription": "DISPLAY R shows JES2 resource information.",
+      "examples": "$DR",
+      "category": "JES2",
+      "deleted": true
+    },
+    {
+      "id": "CMD-JES2-0007",
+      "name": "D Q",
+      "shortDescription": "Displays JES2 queues",
+      "longDescription": "DISPLAY Q shows information about queues and jobs managed by JES2.",
+      "examples": "$DQ",
+      "category": "JES2",
+      "deleted": false
+    },
+    {
+      "id": "CMD-JES2-0008",
+      "name": "D S",
+      "shortDescription": "Displays JES2 status",
+      "longDescription": "DISPLAY S shows JES2 status information.",
+      "examples": "$DS",
+      "category": "JES2",
+      "deleted": true
+    },
+    {
+      "id": "CMD-JES2-0009",
+      "name": "F job",
+      "shortDescription": "Modifies a job",
+      "longDescription": "The JES2 FORCE command allows forcing specific actions on a job depending on its status and authorization.",
+      "examples": "$F JOB12345",
+      "category": "JES2",
+      "deleted": true
+    },
+    {
+      "id": "CMD-JES2-0010",
+      "name": "P JES2",
+      "shortDescription": "Stops JES2",
+      "longDescription": "The JES2 P command initiates JES2 shutdown procedures according to system policy.",
+      "examples": "$PJES2",
+      "category": "JES2",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0001",
+      "name": "SELECT",
+      "shortDescription": "Queries rows from a table",
+      "longDescription": "SELECT retrieves data from one or more tables or views. It lets you choose columns, filter rows with WHERE, and group and sort them. It is advisable to list only the columns you need instead of using *.",
+      "examples": "SELECT CUST_ID, NAME FROM CUSTOMERS WHERE STATE = 'TEXAS'",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0002",
+      "name": "SELECT INTO",
+      "shortDescription": "Reads a single row into variables",
+      "longDescription": "SELECT INTO stores the result of a query in program variables. It accepts only one row: if none is found it returns SQLCODE +100 and, if there is more than one, SQLCODE -811. To read several rows, use a cursor.",
+      "examples": "EXEC SQL SELECT NAME INTO :WS-NAME FROM CUSTOMERS WHERE CUST_ID = :WS-ID END-EXEC",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0003",
+      "name": "INSERT",
+      "shortDescription": "Adds rows to a table",
+      "longDescription": "INSERT adds one row with the given values or several rows from a SELECT. It is advisable to always code the column list. If the unique key already exists, it returns SQLCODE -803.",
+      "examples": "INSERT INTO CUSTOMERS (CUST_ID, NAME) VALUES (100, 'ANN SMITH')",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0004",
+      "name": "UPDATE",
+      "shortDescription": "Modifies existing rows",
+      "longDescription": "UPDATE changes the value of one or more columns in the rows that meet the WHERE condition. If WHERE is omitted, it modifies every row in the table. If no row meets the condition, it returns SQLCODE +100.",
+      "examples": "UPDATE CUSTOMERS SET PHONE = '5550100' WHERE CUST_ID = 100",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0005",
+      "name": "DELETE",
+      "shortDescription": "Deletes rows from a table",
+      "longDescription": "DELETE removes the rows that meet the WHERE condition. If WHERE is omitted, it deletes every row. The changes can be undone with ROLLBACK as long as no COMMIT has been issued.",
+      "examples": "DELETE FROM ORDERS WHERE ORDER_DATE < '2020-01-01'",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0006",
+      "name": "MERGE",
+      "shortDescription": "Updates or inserts as needed",
+      "longDescription": "MERGE compares source data with a table. If the row exists it is updated and, if it does not, it is inserted. It avoids coding the query, the UPDATE, and the INSERT separately.",
+      "examples": "MERGE INTO STOCK S USING (VALUES (10, 5)) AS N(ID, QTY) ON S.ID = N.ID WHEN MATCHED THEN UPDATE SET QTY = S.QTY + N.QTY WHEN NOT MATCHED THEN INSERT (ID, QTY) VALUES (N.ID, N.QTY)",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0007",
+      "name": "TRUNCATE",
+      "shortDescription": "Empties an entire table",
+      "longDescription": "TRUNCATE deletes all rows from a table without removing its definition. It is usually faster than a DELETE without WHERE. With the IMMEDIATE option the deletion is permanent and cannot be undone with ROLLBACK.",
+      "examples": "TRUNCATE TABLE WORK_TMP",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0008",
+      "name": "INNER JOIN",
+      "shortDescription": "Joins matching rows",
+      "longDescription": "INNER JOIN combines two tables and returns only the rows that have a match in both according to the ON condition. Rows without a match do not appear in the result.",
+      "examples": "SELECT C.NAME, O.AMOUNT FROM CUSTOMERS C INNER JOIN ORDERS O ON C.CUST_ID = O.CUST_ID",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0009",
+      "name": "LEFT JOIN",
+      "shortDescription": "Joins keeping the left table",
+      "longDescription": "LEFT JOIN returns all rows from the first table and the matching ones from the second. When there is no match, the columns of the second table are returned as NULL.",
+      "examples": "SELECT C.NAME, O.AMOUNT FROM CUSTOMERS C LEFT JOIN ORDERS O ON C.CUST_ID = O.CUST_ID",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0010",
+      "name": "UNION",
+      "shortDescription": "Combines several queries",
+      "longDescription": "UNION merges into a single result the rows of several SELECT statements with the same number of columns and compatible types. It removes repeated rows. UNION ALL keeps them and is faster.",
+      "examples": "SELECT ID FROM ACTIVE UNION ALL SELECT ID FROM INACTIVE",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0011",
+      "name": "GROUP BY",
+      "shortDescription": "Groups rows to calculate totals",
+      "longDescription": "GROUP BY groups rows with the same values so that functions such as COUNT, SUM, AVG, MIN, or MAX can be applied. SELECT columns that do not use a function must appear in the GROUP BY.",
+      "examples": "SELECT STATE, COUNT(*) FROM CUSTOMERS GROUP BY STATE",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0012",
+      "name": "HAVING",
+      "shortDescription": "Filters groups of rows",
+      "longDescription": "HAVING selects the groups created with GROUP BY according to the result of a function. WHERE filters rows before grouping and HAVING filters groups afterward. It is very useful for finding duplicates.",
+      "examples": "SELECT TAX_ID, COUNT(*) FROM CUSTOMERS GROUP BY TAX_ID HAVING COUNT(*) > 1",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0013",
+      "name": "ORDER BY",
+      "shortDescription": "Sorts the result",
+      "longDescription": "ORDER BY sorts the rows by one or more columns, in ascending (ASC, the default) or descending (DESC) order. Without ORDER BY, DB2 does not guarantee any order in the result.",
+      "examples": "SELECT NAME, BALANCE FROM ACCOUNTS ORDER BY BALANCE DESC",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0014",
+      "name": "DISTINCT",
+      "shortDescription": "Removes repeated rows",
+      "longDescription": "DISTINCT returns only different values in the result of a SELECT. It applies to the combination of all selected columns, not just the first one. It may require a sort and increase resource usage.",
+      "examples": "SELECT DISTINCT STATE FROM CUSTOMERS",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0015",
+      "name": "FETCH FIRST",
+      "shortDescription": "Limits the number of rows",
+      "longDescription": "FETCH FIRST n ROWS ONLY limits the rows returned by the query. It is useful for checking a sample or for getting the highest values together with ORDER BY.",
+      "examples": "SELECT * FROM ORDERS ORDER BY ORDER_DATE DESC FETCH FIRST 10 ROWS ONLY",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0016",
+      "name": "WITH",
+      "shortDescription": "Defines a named temporary query",
+      "longDescription": "WITH creates a common table expression (CTE): a named temporary result used in the same statement. It helps split complex queries into parts that are easier to read.",
+      "examples": "WITH TOTALS AS (SELECT CUST_ID, SUM(AMOUNT) AS TOTAL FROM ORDERS GROUP BY CUST_ID) SELECT * FROM TOTALS WHERE TOTAL > 1000",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0017",
+      "name": "CASE",
+      "shortDescription": "Returns values based on conditions",
+      "longDescription": "CASE evaluates conditions in order and returns the value of the first one that is met. If none is met, it returns the ELSE value or NULL. It can be used in SELECT, UPDATE, and ORDER BY.",
+      "examples": "SELECT NAME, CASE WHEN BALANCE < 0 THEN 'OVERDRAWN' ELSE 'OK' END FROM ACCOUNTS",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0018",
+      "name": "EXISTS",
+      "shortDescription": "Checks for related rows",
+      "longDescription": "EXISTS is true when the subquery returns at least one row. NOT EXISTS lets you find rows with no match in another table and avoids the problems of NOT IN with NULL values.",
+      "examples": "SELECT NAME FROM CUSTOMERS C WHERE NOT EXISTS (SELECT 1 FROM ORDERS O WHERE O.CUST_ID = C.CUST_ID)",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0019",
+      "name": "COALESCE",
+      "shortDescription": "Replaces NULL values",
+      "longDescription": "COALESCE returns the first non-null value in the list. It is used to give a default value to columns that can be NULL and to avoid SQLCODE -305 when the program does not define a null indicator.",
+      "examples": "SELECT NAME, COALESCE(PHONE, 'NO PHONE') FROM CUSTOMERS",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0020",
+      "name": "WITH UR",
+      "shortDescription": "Reads without waiting for locks",
+      "longDescription": "WITH UR runs the query with uncommitted read. It reduces lock waits, but it may return data that another process has not committed yet. It should not be used when exact data is required.",
+      "examples": "SELECT COUNT(*) FROM ORDERS WITH UR",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0021",
+      "name": "DECLARE CURSOR",
+      "shortDescription": "Defines a cursor",
+      "longDescription": "DECLARE CURSOR associates a name with a query so that its rows can be read one by one. It does not run the query: that happens with OPEN. With WITH HOLD the cursor stays open after a COMMIT.",
+      "examples": "EXEC SQL DECLARE C1 CURSOR WITH HOLD FOR SELECT CUST_ID, NAME FROM CUSTOMERS END-EXEC",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0022",
+      "name": "OPEN",
+      "shortDescription": "Opens a cursor",
+      "longDescription": "OPEN prepares the cursor for reading its rows, using the values the program variables have at that moment. If the cursor was already open, it returns SQLCODE -502.",
+      "examples": "EXEC SQL OPEN C1 END-EXEC",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0023",
+      "name": "FETCH",
+      "shortDescription": "Reads the next row of the cursor",
+      "longDescription": "FETCH gets the next row of an open cursor and stores its columns in variables. When there are no rows left it returns SQLCODE +100. If the cursor is not open, it returns SQLCODE -501.",
+      "examples": "EXEC SQL FETCH C1 INTO :WS-ID, :WS-NAME END-EXEC",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0024",
+      "name": "CLOSE",
+      "shortDescription": "Closes a cursor",
+      "longDescription": "CLOSE closes an open cursor and releases its resources. It can then be opened again with OPEN, for example with other values in the variables. If it was not open, it returns SQLCODE -501.",
+      "examples": "EXEC SQL CLOSE C1 END-EXEC",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0025",
+      "name": "COMMIT",
+      "shortDescription": "Confirms the changes",
+      "longDescription": "COMMIT makes the changes of the unit of work permanent and releases most locks. In batch it is advisable to issue it every certain number of records. In CICS, SYNCPOINT is used instead.",
+      "examples": "EXEC SQL COMMIT END-EXEC",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0026",
+      "name": "ROLLBACK",
+      "shortDescription": "Undoes the changes",
+      "longDescription": "ROLLBACK cancels the changes made since the last COMMIT and leaves the data as it was at that point. DB2 does it automatically if the program ends with an ABEND.",
+      "examples": "EXEC SQL ROLLBACK END-EXEC",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0027",
+      "name": "CREATE TABLE",
+      "shortDescription": "Creates a table",
+      "longDescription": "CREATE TABLE defines a new table with its columns, data types, mandatory values, and primary key. In DB2 for z/OS, the database and tablespace are usually specified as well with IN.",
+      "examples": "CREATE TABLE CUSTOMERS (CUST_ID INTEGER NOT NULL, NAME VARCHAR(50) NOT NULL, PRIMARY KEY (CUST_ID))",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0028",
+      "name": "ALTER TABLE",
+      "shortDescription": "Modifies a table",
+      "longDescription": "ALTER TABLE changes the definition of an existing table: it lets you add columns, increase their length, or create constraints. Some changes leave the tablespace pending a REORG.",
+      "examples": "ALTER TABLE CUSTOMERS ADD COLUMN EMAIL VARCHAR(100)",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0029",
+      "name": "CREATE INDEX",
+      "shortDescription": "Creates an index",
+      "longDescription": "CREATE INDEX creates an index on one or more columns to speed up searches. With UNIQUE it prevents repeated values. Too many indexes slow down INSERT, UPDATE, and DELETE.",
+      "examples": "CREATE INDEX IX_CUST_NAME ON CUSTOMERS (NAME)",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0030",
+      "name": "DROP TABLE",
+      "shortDescription": "Removes a table",
+      "longDescription": "DROP TABLE removes the table with all its data, indexes, and permissions, and the views that depend on it. Packages that use it are invalidated. It must be used with great caution.",
+      "examples": "DROP TABLE WORK_TMP",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0031",
+      "name": "GRANT",
+      "shortDescription": "Grants permissions",
+      "longDescription": "GRANT authorizes a user or group to perform operations on an object, such as querying or modifying a table or running a plan. Permissions are removed with REVOKE.",
+      "examples": "GRANT SELECT, UPDATE ON TABLE CUSTOMERS TO USER1",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-SQL-0032",
+      "name": "EXPLAIN",
+      "shortDescription": "Shows the access path",
+      "longDescription": "EXPLAIN stores in PLAN_TABLE how DB2 will access the data of a query: indexes, join order, and sorts. It does not run the query and is used to detect slow accesses.",
+      "examples": "EXPLAIN PLAN SET QUERYNO = 1 FOR SELECT NAME FROM CUSTOMERS WHERE CUST_ID = 100",
+      "category": "SQL",
+      "deleted": false
+    },
+    {
+      "id": "CMD-CICS-0001",
+      "name": "CEMT",
+      "shortDescription": "Displays and changes CICS resources",
+      "longDescription": "CEMT is the CICS master terminal transaction. INQUIRE shows the status of tasks, programs or files and SET changes it. NEWCOPY loads the new version of a program.",
+      "examples": "CEMT INQUIRE TASK\nCEMT SET PROGRAM(PGM001) NEWCOPY\nCEMT SET FILE(CUSTFILE) CLOSED",
+      "category": "CICS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-CICS-0002",
+      "name": "CEDA",
+      "shortDescription": "Defines and installs CICS resources",
+      "longDescription": "CEDA defines, alters and installs resources such as transactions, programs and files while CICS is running. The definitions are stored in the CSD.",
+      "examples": "CEDA DEFINE PROGRAM(PGM001) GROUP(GROUP1)\nCEDA INSTALL GROUP(GROUP1)",
+      "category": "CICS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-CICS-0003",
+      "name": "CECI",
+      "shortDescription": "Runs CICS commands from the screen",
+      "longDescription": "CECI is the command interpreter. It checks the syntax of an EXEC CICS command and actually runs it, without needing a program. CECS only checks the syntax.",
+      "examples": "CECI READ FILE(CUSTFILE) RIDFLD(00001)",
+      "category": "CICS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-CICS-0004",
+      "name": "CEDF",
+      "shortDescription": "Debugs a transaction step by step",
+      "longDescription": "CEDF turns on the execution diagnostic facility (EDF). It stops the transaction before and after each EXEC CICS command so that data can be viewed and changed. It is turned off with CEDF ,OFF.",
+      "examples": "CEDF\nCEDF T001,ON",
+      "category": "CICS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-CICS-0005",
+      "name": "CESN",
+      "shortDescription": "Signs on to CICS",
+      "longDescription": "CESN displays the sign-on screen to enter CICS with a user ID and password. CESF is used to sign off.",
+      "examples": "CESN",
+      "category": "CICS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DB2-0001",
+      "name": "-DISPLAY THREAD",
+      "shortDescription": "Displays DB2 threads",
+      "longDescription": "Shows the connections of programs to DB2 and their status: active, inactive, indoubt or postponed. It is used to see who is working in DB2.",
+      "examples": "-DISPLAY THREAD(*) TYPE(ACTIVE)\n-DIS THD(*)",
+      "category": "DB2",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DB2-0002",
+      "name": "-DISPLAY DATABASE",
+      "shortDescription": "Displays the status of a database",
+      "longDescription": "Shows the status of databases, table spaces and indexes. RESTRICT shows only those with a restriction, such as COPY PENDING or CHECK PENDING.",
+      "examples": "-DISPLAY DATABASE(BD1) SPACENAM(*) RESTRICT\n-DIS DB(BD1) SPACENAM(TS1) LOCKS",
+      "category": "DB2",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DB2-0003",
+      "name": "-START DATABASE",
+      "shortDescription": "Starts a database",
+      "longDescription": "Makes a database, table space or index available. ACCESS states whether reading and writing (RW), only reading (RO) or only utilities (UT) are allowed.",
+      "examples": "-START DATABASE(BD1) SPACENAM(TS1) ACCESS(RW)",
+      "category": "DB2",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DB2-0004",
+      "name": "-TERM UTILITY",
+      "shortDescription": "Terminates a DB2 utility",
+      "longDescription": "Ends a utility and releases its resources. It is used when a utility has failed and will not be restarted. The table space may need to be recovered afterwards.",
+      "examples": "-TERM UTILITY(REORG01)\n-TER UTIL(*)",
+      "category": "DB2",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DB2-0005",
+      "name": "BIND",
+      "shortDescription": "Creates a package or a plan",
+      "longDescription": "BIND PACKAGE takes the DBRM of a program, checks the SQL, chooses the access paths and stores the package. BIND PLAN creates the plan that states which packages are used.",
+      "examples": "DSN SYSTEM(DB2A)\nBIND PACKAGE(COLEC1) MEMBER(PGM001) ACTION(REPLACE) ISOLATION(CS)\nEND",
+      "category": "DB2",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DB2-0006",
+      "name": "REBIND",
+      "shortDescription": "Regenerates a package",
+      "longDescription": "REBIND recalculates the access paths of an existing package without needing the DBRM. It is used after RUNSTATS or when an index is created, if the SQL has not changed.",
+      "examples": "DSN SYSTEM(DB2A)\nREBIND PACKAGE(COLEC1.PGM001)\nEND",
+      "category": "DB2",
+      "deleted": false
+    },
+    {
+      "id": "CMD-JES2-0011",
+      "name": "T job",
+      "shortDescription": "Changes the attributes of a job",
+      "longDescription": "The JES2 $T Job command changes the class, priority or system affinity of a job.",
+      "examples": "$T J12345,CLASS=A\n$T J12345,PRIORITY=10",
+      "category": "JES2",
+      "deleted": false
+    },
+    {
+      "id": "CMD-JES2-0012",
+      "name": "S I",
+      "shortDescription": "Starts initiators",
+      "longDescription": "The JES2 $S I command starts one or more initiators so that they can run jobs. They are stopped with $P I.",
+      "examples": "$S I1\n$S I1-5",
+      "category": "JES2",
+      "deleted": false
+    },
+    {
+      "id": "CMD-JES2-0013",
+      "name": "E job",
+      "shortDescription": "Restarts a job",
+      "longDescription": "The JES2 $E Job command marks a job to go back to the queue and run again when it ends. To interrupt the current execution, follow it with $C.",
+      "examples": "$E J12345\n$C J12345",
+      "category": "JES2",
+      "deleted": false
+    },
+    {
+      "id": "CMD-JES2-0014",
+      "name": "L job",
+      "shortDescription": "Lists the output of a job",
+      "longDescription": "The JES2 $L Job command shows how much output a job has, both held and ready to print. LONG adds the number of records and pages.",
+      "examples": "$L J12345\n$L J12345,LONG",
+      "category": "JES2",
+      "deleted": false
+    },
+    {
+      "id": "CMD-MVS-0001",
+      "name": "D A,L",
+      "shortDescription": "Displays active work",
+      "longDescription": "DISPLAY ACTIVE shows the jobs, started tasks and TSO users that are running. With a name, it gives the details of that one.",
+      "examples": "D A,L\nD A,JOB1",
+      "category": "MVS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-MVS-0002",
+      "name": "D GRS,C",
+      "shortDescription": "Displays resource contention",
+      "longDescription": "DISPLAY GRS,C shows the resources in contention: who holds them and who is waiting. RES queries a specific resource, for example a data set.",
+      "examples": "D GRS,C\nD GRS,RES=(SYSDSN,MY.FILE)",
+      "category": "MVS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-MVS-0003",
+      "name": "V",
+      "shortDescription": "Changes the status of a device",
+      "longDescription": "VARY places a device online (ONLINE) or offline (OFFLINE). With NET it acts on VTAM resources.",
+      "examples": "V 0A80,ONLINE\nV 0A80,OFFLINE\nV NET,ACT,ID=TERM01",
+      "category": "MVS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-MVS-0004",
+      "name": "S",
+      "shortDescription": "Starts a task",
+      "longDescription": "START starts a system task from a procedure stored in a PROCLIB.",
+      "examples": "S MITAREA\nS DB2UTIL,PARM='A'",
+      "category": "MVS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-MVS-0005",
+      "name": "P",
+      "shortDescription": "Stops a task",
+      "longDescription": "STOP asks a started task to end in an orderly way. If it does not respond, CANCEL (C) can be used.",
+      "examples": "P MITAREA",
+      "category": "MVS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-MVS-0006",
+      "name": "F",
+      "shortDescription": "Sends an instruction to a task",
+      "longDescription": "MODIFY passes a text to a running task. Each program decides which instructions it accepts. The example sends a CEMT to CICS from the console.",
+      "examples": "F CICSA,CEMT I TASK\nF MITAREA,REFRESH",
+      "category": "MVS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DFSMS-0016",
+      "name": "DEFINE GDG",
+      "shortDescription": "Creates a GDG base",
+      "longDescription": "DEFINE GENERATIONDATAGROUP creates the base of a generation group in the catalog. LIMIT states how many are kept, and SCRATCH deletes from disk the ones that roll off.",
+      "examples": "DEFINE GDG (NAME(MY.GDG) LIMIT(10) NOEMPTY SCRATCH)",
+      "category": "DFSMS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DFSMS-0017",
+      "name": "DEFINE AIX",
+      "shortDescription": "Creates a VSAM alternate index",
+      "longDescription": "DEFINE ALTERNATEINDEX creates an index to read a VSAM file by a key other than the primary one. It must then be loaded with BLDINDEX and a PATH defined.",
+      "examples": "DEFINE AIX (NAME(MY.CUSTOMER.AIX) -\n  RELATE(MY.CUSTOMER.KSDS) -\n  KEYS(30 5) NONUNIQUEKEY UPGRADE -\n  RECORDSIZE(80 200) CYLINDERS(5 1))",
+      "category": "DFSMS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-DFSMS-0018",
+      "name": "DEFINE PATH",
+      "shortDescription": "Creates the access to an alternate index",
+      "longDescription": "DEFINE PATH creates the name programs use to read a VSAM file through an alternate index. The PATH name is specified in the JCL.",
+      "examples": "DEFINE PATH (NAME(MY.CUSTOMER.PATH) -\n  PATHENTRY(MY.CUSTOMER.AIX))",
+      "category": "DFSMS",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0021",
+      "name": "chown",
+      "shortDescription": "Changes the owner of a file",
+      "longDescription": "Changes the user that owns files and directories and, if specified, also the group. With -R it includes the whole contents of a directory.",
+      "examples": "chown USER01 report.txt\nchown -R USER01:GROUP1 /u/user01/data",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0022",
+      "name": "ln",
+      "shortDescription": "Creates a link to a file",
+      "longDescription": "Creates another name for a file. With -s it creates a symbolic link, which stores the path and can point to a directory.",
+      "examples": "ln -s /u/user01/data /u/user01/link",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0023",
+      "name": "sed",
+      "shortDescription": "Edits text without opening an editor",
+      "longDescription": "Applies changes to a text line by line, such as replacing or deleting, and writes the result to the output. The original file is not changed.",
+      "examples": "sed 's/BEFORE/AFTER/g' input.txt > output.txt\nsed -n '10,20p' input.txt",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0024",
+      "name": "awk",
+      "shortDescription": "Processes files by columns",
+      "longDescription": "Reads a file line by line, splits it into fields ($1, $2...) and runs actions. It is useful for extracting columns, filtering and adding up.",
+      "examples": "awk '{print $1, $3}' data.txt\nawk -F: '{s += $2} END {print s}' data.txt",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0025",
+      "name": "tar",
+      "shortDescription": "Groups files into one",
+      "longDescription": "Stores several files and directories in a single file. Use -c to create it, -t to list its contents and -x to extract it.",
+      "examples": "tar -cf backup.tar data\ntar -tf backup.tar\ntar -xf backup.tar",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-UNIX-0026",
+      "name": "iconv",
+      "shortDescription": "Converts the character set",
+      "longDescription": "Converts a file from one character set to another, for example from EBCDIC to ASCII. -f gives the source and -t the target.",
+      "examples": "iconv -f IBM-1047 -t ISO8859-1 ebcdic.txt > ascii.txt",
+      "category": "UNIX",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0001",
+      "name": "SQLPLUS",
+      "shortDescription": "Opens SQL*Plus",
+      "longDescription": "Starts the Oracle command-line tool. If the password is not typed, it is requested without being displayed. With @ it runs a script.",
+      "examples": "sqlplus user@PROD1\nsqlplus / as sysdba\nsqlplus user@PROD1 @process.sql",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0002",
+      "name": "CONNECT",
+      "shortDescription": "Changes user or database",
+      "longDescription": "Connects as another user or to another database without leaving SQL*Plus. It commits pending changes and closes the previous connection.",
+      "examples": "CONNECT user@PROD1\nCONN / AS SYSDBA",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0003",
+      "name": "DESCRIBE",
+      "shortDescription": "Displays the structure of an object",
+      "longDescription": "Shows the columns of a table or view, with their type and whether they accept nulls. It also shows the parameters of procedures and packages.",
+      "examples": "DESC customers\nDESC pkg_customers",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0004",
+      "name": "@",
+      "shortDescription": "Runs a script",
+      "longDescription": "Runs the statements in a file. The values after the name are received in the script as &1, &2, and so on. START does the same.",
+      "examples": "@process.sql\n@/u01/scripts/add_new.sql 2026 BOSTON",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0005",
+      "name": "/",
+      "shortDescription": "Runs what is in the buffer",
+      "longDescription": "Runs the last SQL statement or PL/SQL block. It is needed to run a PL/SQL block in a script.",
+      "examples": "SELECT * FROM customers\n/",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0006",
+      "name": "SPOOL",
+      "shortDescription": "Saves the output to a file",
+      "longDescription": "Copies everything shown on the screen to a file until SPOOL OFF. With APPEND it adds to the end of an existing file.",
+      "examples": "SPOOL result.txt\nSELECT * FROM customers;\nSPOOL OFF",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0007",
+      "name": "EXECUTE",
+      "shortDescription": "Runs a procedure",
+      "longDescription": "Runs a single PL/SQL statement, usually a procedure call, without writing BEGIN and END.",
+      "examples": "EXEC pkg_customers.add_new('ANN')\nEXEC DBMS_OUTPUT.PUT_LINE('Hello')",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0008",
+      "name": "SHOW ERRORS",
+      "shortDescription": "Displays compilation errors",
+      "longDescription": "Shows the line and text of the errors in the last compiled PL/SQL program, or in the one named.",
+      "examples": "ALTER PACKAGE pkg_customers COMPILE BODY;\nSHOW ERRORS PACKAGE BODY pkg_customers",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0009",
+      "name": "SHOW PARAMETER",
+      "shortDescription": "Displays instance parameters",
+      "longDescription": "Shows the value of the initialization parameters whose name contains the given text.",
+      "examples": "SHOW PARAMETER processes\nSHOW PARAMETER undo",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0010",
+      "name": "SET SERVEROUTPUT",
+      "shortDescription": "Displays PL/SQL messages",
+      "longDescription": "Makes SQL*Plus display what programs write with DBMS_OUTPUT.",
+      "examples": "SET SERVEROUTPUT ON SIZE UNLIMITED",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0011",
+      "name": "SET LINESIZE",
+      "shortDescription": "Adjusts the size of the output",
+      "longDescription": "LINESIZE sets the characters per line and PAGESIZE the lines per page. PAGESIZE 0 removes the headings.",
+      "examples": "SET LINESIZE 200\nSET PAGESIZE 100",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0012",
+      "name": "SET TIMING",
+      "shortDescription": "Displays the execution time",
+      "longDescription": "Shows how long each SQL statement or PL/SQL block takes. It is turned off with OFF.",
+      "examples": "SET TIMING ON",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0013",
+      "name": "SET AUTOTRACE",
+      "shortDescription": "Displays the plan and statistics",
+      "longDescription": "Shows the execution plan and statistics after each statement. TRACEONLY does not show the rows.",
+      "examples": "SET AUTOTRACE ON\nSET AUTOTRACE TRACEONLY EXPLAIN",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0014",
+      "name": "COLUMN",
+      "shortDescription": "Formats a column",
+      "longDescription": "Changes the width, title or format of a column in the SQL*Plus output. It does not change the table.",
+      "examples": "COLUMN name FORMAT A30\nCOL balance FORMAT 999G990D00 HEADING 'Balance'",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0015",
+      "name": "ACCEPT",
+      "shortDescription": "Asks the user for a value",
+      "longDescription": "Reads a value from the keyboard and stores it in a substitution variable. With HIDE, what is typed is not displayed.",
+      "examples": "ACCEPT v_id NUMBER PROMPT 'Customer: '\nSELECT * FROM customers WHERE id = &v_id;",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0016",
+      "name": "DEFINE",
+      "shortDescription": "Defines a substitution variable",
+      "longDescription": "Creates a variable whose value replaces &name in the text. SET DEFINE OFF prevents the & sign from being interpreted.",
+      "examples": "DEFINE v_year = 2026\nSELECT * FROM sales WHERE year = &v_year;",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0017",
+      "name": "VARIABLE",
+      "shortDescription": "Declares a bind variable",
+      "longDescription": "Creates a variable that is used with a colon (:name) in SQL and PL/SQL. PRINT displays its value.",
+      "examples": "VARIABLE v_total NUMBER\nEXEC :v_total := 10\nPRINT v_total",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0018",
+      "name": "WHENEVER SQLERROR",
+      "shortDescription": "Decides what to do on an error",
+      "longDescription": "Makes a script end when a statement fails and return a code to the system. Without it, SQL*Plus continues with the next statement.",
+      "examples": "WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0019",
+      "name": "HOST",
+      "shortDescription": "Runs a system command",
+      "longDescription": "Runs an operating system command without leaving SQL*Plus. On UNIX the ! sign can also be used.",
+      "examples": "HOST ls -l\n!pwd",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0020",
+      "name": "EXPLAIN PLAN",
+      "shortDescription": "Gets the plan of a query",
+      "longDescription": "Works out how Oracle would run a statement, without running it, and stores it in PLAN_TABLE. DBMS_XPLAN displays it.",
+      "examples": "EXPLAIN PLAN FOR SELECT * FROM customers WHERE id = 1;\nSELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0021",
+      "name": "ALTER SESSION",
+      "shortDescription": "Changes session options",
+      "longDescription": "Changes parameters only for the current connection, such as the date format, the default schema or the PDB.",
+      "examples": "ALTER SESSION SET NLS_DATE_FORMAT = 'DD/MM/YYYY HH24:MI:SS';\nALTER SESSION SET CURRENT_SCHEMA = sales;",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0022",
+      "name": "ALTER SYSTEM",
+      "shortDescription": "Changes instance options",
+      "longDescription": "Changes parameters or performs actions that affect the whole instance. SCOPE states whether the change applies to memory, the SPFILE or both.",
+      "examples": "ALTER SYSTEM SET open_cursors = 500;\nALTER SYSTEM SWITCH LOGFILE;",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0023",
+      "name": "ALTER SYSTEM KILL SESSION",
+      "shortDescription": "Ends a session",
+      "longDescription": "Ends a session given its SID and SERIAL#. Uncommitted changes are rolled back and locks are released.",
+      "examples": "SELECT sid, serial#, username FROM v$session;\nALTER SYSTEM KILL SESSION '125,4711' IMMEDIATE;",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0024",
+      "name": "CREATE USER",
+      "shortDescription": "Creates a user",
+      "longDescription": "Creates an account and its schema. To be able to log in, it also needs the CREATE SESSION privilege.",
+      "examples": "CREATE USER user1 IDENTIFIED BY \"password\"\n  DEFAULT TABLESPACE data QUOTA 500M ON data;\nGRANT CREATE SESSION TO user1;",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0025",
+      "name": "ALTER USER",
+      "shortDescription": "Changes a user",
+      "longDescription": "Changes a user's password, quota or tablespace, and locks or unlocks the account.",
+      "examples": "ALTER USER user1 ACCOUNT UNLOCK;\nALTER USER user1 PASSWORD EXPIRE;",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0026",
+      "name": "CREATE SEQUENCE",
+      "shortDescription": "Creates a sequence",
+      "longDescription": "Creates a generator of unique numbers. CACHE keeps several in memory to work faster.",
+      "examples": "CREATE SEQUENCE seq_customers START WITH 1 INCREMENT BY 1 CACHE 20;",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0027",
+      "name": "FLASHBACK TABLE",
+      "shortDescription": "Recovers a table",
+      "longDescription": "Recovers a dropped table from the recycle bin or returns it to an earlier point in time. The second case requires ROW MOVEMENT on the table.",
+      "examples": "FLASHBACK TABLE customers TO BEFORE DROP;\nALTER TABLE customers ENABLE ROW MOVEMENT;\nFLASHBACK TABLE customers TO TIMESTAMP SYSTIMESTAMP - INTERVAL '15' MINUTE;",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0028",
+      "name": "PURGE",
+      "shortDescription": "Empties the recycle bin",
+      "longDescription": "Permanently removes a dropped table, or the whole recycle bin, and frees its space. It can no longer be recovered with FLASHBACK.",
+      "examples": "PURGE TABLE customers;\nPURGE RECYCLEBIN;",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0029",
+      "name": "STARTUP",
+      "shortDescription": "Starts the database",
+      "longDescription": "Starts the instance and opens the database. NOMOUNT or MOUNT stops at an earlier stage, for maintenance tasks.",
+      "examples": "STARTUP\nSTARTUP MOUNT",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0030",
+      "name": "SHUTDOWN",
+      "shortDescription": "Stops the database",
+      "longDescription": "Closes the database and stops the instance. IMMEDIATE rolls back the transactions in progress. ABORT cuts it off without a clean close and requires recovery at startup.",
+      "examples": "SHUTDOWN IMMEDIATE",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0031",
+      "name": "LSNRCTL",
+      "shortDescription": "Controls the listener",
+      "longDescription": "Starts, stops and shows the status of the listener. status shows the registered services.",
+      "examples": "lsnrctl status\nlsnrctl start\nlsnrctl services",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0032",
+      "name": "TNSPING",
+      "shortDescription": "Checks the connection to the listener",
+      "longDescription": "Checks whether a connection name can be resolved and whether the listener responds. It does not check that the database is open.",
+      "examples": "tnsping PROD1 3",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0033",
+      "name": "EXPDP",
+      "shortDescription": "Exports data with Data Pump",
+      "longDescription": "Exports tables, schemas or the whole database to a file on the server. DIRECTORY is an Oracle object that points to a folder.",
+      "examples": "expdp user DIRECTORY=exp_dir DUMPFILE=sales.dmp LOGFILE=sales.log SCHEMAS=sales",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0034",
+      "name": "IMPDP",
+      "shortDescription": "Imports data with Data Pump",
+      "longDescription": "Loads a file created with expdp. REMAP_SCHEMA moves it to another schema and TABLE_EXISTS_ACTION decides what to do if the table already exists.",
+      "examples": "impdp user DIRECTORY=exp_dir DUMPFILE=sales.dmp REMAP_SCHEMA=sales:test TABLE_EXISTS_ACTION=REPLACE",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0035",
+      "name": "SQLLDR",
+      "shortDescription": "Loads text files into tables",
+      "longDescription": "SQL*Loader loads a flat file into a table. The control file describes the fields, and rejected rows go to the BAD file.",
+      "examples": "sqlldr user CONTROL=customers.ctl LOG=customers.log BAD=customers.bad",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0036",
+      "name": "RMAN BACKUP",
+      "shortDescription": "Backs up the database",
+      "longDescription": "Saves the data files and the archived redo logs. LIST BACKUP shows the existing backups.",
+      "examples": "rman target /\nBACKUP DATABASE PLUS ARCHIVELOG;\nLIST BACKUP SUMMARY;",
+      "category": "ORACLE",
+      "deleted": false
+    },
+    {
+      "id": "CMD-ORACLE-0037",
+      "name": "RMAN RESTORE",
+      "shortDescription": "Restores the database",
+      "longDescription": "RESTORE brings the files back from the backup and RECOVER applies the later changes. The database must be in MOUNT state.",
+      "examples": "RESTORE DATABASE;\nRECOVER DATABASE;\nALTER DATABASE OPEN;",
+      "category": "ORACLE",
+      "deleted": false
+    }
+  ]
+}
