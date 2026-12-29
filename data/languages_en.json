@@ -1,5 +1,5 @@
 {
-  "versionDate": "2026-12-27",
+  "versionDate": "2026-12-29",
   "languages": [
     {
       "id": "COBOL",
@@ -12,7 +12,7 @@
         "DFSORT",
         "IDCAMS"
       ],
-      "examples": "IDENTIFICATION DIVISION. \nPROGRAM-ID. PRG01.\nENVIRONMENT DIVISION.\nCONFIGURATION SECTION.\nSOURCE-COMPUTER. IBM-370.\nOBJECT-COMPUTER. IBM-370.\nINPUT-OUTPUT SECTION.\nFILE-CONTROL. \n  SELECT ENTRADA\n  ASSIGN TO ENTRADA\nDATA DIVISION.\nFILE SECTION.\nFD ENTRADA\n   LABEL RECORDS ARE OMITTED.\n01 INFILE-REC PIC X (80).\nWORKING-STORAGE SECTION.\n 01 VARIABLE PIC X (100).\nPROCEDURE DIVISION.\n  DISPLAY 'HELLO WORLD'.",
+      "examples": "IDENTIFICATION DIVISION. \nPROGRAM-ID. PRG01.\nENVIRONMENT DIVISION.\nCONFIGURATION SECTION.\nSOURCE-COMPUTER. IBM-370.\nOBJECT-COMPUTER. IBM-370.\nINPUT-OUTPUT SECTION.\nFILE-CONTROL. \n  SELECT INFILE\n  ASSIGN TO INFILE\nDATA DIVISION.\nFILE SECTION.\nFD INFILE\n   LABEL RECORDS ARE OMITTED.\n01 INFILE-REC PIC X (80).\nWORKING-STORAGE SECTION.\n 01 VARIABLE PIC X (100).\nPROCEDURE DIVISION.\n  DISPLAY 'HELLO WORLD'.",
       "image": "Cobol",
       "deleted": false
     },
@@ -57,7 +57,7 @@
         "COBOL",
         "JCL"
       ],
-      "examples": "EXEC SQL\n   SELECT NOMBRE INTO :WS-NOMBRE\n   FROM CLIENTES\n   WHERE ID = :WS-ID\nEND-EXEC",
+      "examples": "EXEC SQL\n   SELECT NAME INTO :WS-NAME\n   FROM CUSTOMERS\n   WHERE ID = :WS-ID\nEND-EXEC",
       "image": "db2",
       "deleted": false
     },
@@ -100,7 +100,7 @@
         "COBOL",
         "ASSEMBLER"
       ],
-      "examples": "DCL NOMBRE CHAR(20);\nNOMBRE = 'CARLOS';\nPUT SKIP LIST('Hello ', NOMBRE);",
+      "examples": "DCL NAME CHAR(20);\nNAME = 'CARLOS';\nPUT SKIP LIST('Hello ', NAME);",
       "image": "pl1",
       "deleted": false
     },
@@ -220,7 +220,7 @@
         "TSO",
         "ISPF"
       ],
-      "examples": "cd /u/user01\nls -la\ncat archivo.txt\nexport APP_HOME=/u/user01/app",
+      "examples": "cd /u/user01\nls -la\ncat file.txt\nexport APP_HOME=/u/user01/app",
       "image": "unix",
       "deleted": false
     },
@@ -316,7 +316,7 @@
         "JCL",
         "DB2"
       ],
-      "examples": "DEFINE DATA LOCAL\n1 #NOMBRE (A30)\nEND-DEFINE\nINPUT #NOMBRE\nWRITE #NOMBRE\nEND",
+      "examples": "DEFINE DATA LOCAL\n1 #NAME (A30)\nEND-DEFINE\nINPUT #NAME\nWRITE #NAME\nEND",
       "image": "natural",
       "deleted": false
     },

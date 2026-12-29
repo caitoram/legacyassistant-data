@@ -1,12 +1,12 @@
 {
-  "versionDate": "2026-12-27",
+  "versionDate": "2026-12-29",
   "terms": [
     {
       "id": "COBOL-0001",
       "name": "PIC",
       "shortDescription": "Defines the format of a field",
       "longDescription": "The PIC clause specifies the structure, type, and format of a field within the Data Division. It allows defining whether data is numeric, alphanumeric, decimal, signed, padded, or fixed-length. It is essential for ensuring the correct interpretation of data coming from files, screens, or batch processes.",
-      "examples": "01 CAMPO-NUM PIC 9(5).\n01 CAMPO-ALFA PIC X(10).",
+      "examples": "01 FIELD-NUM PIC 9(5).\n01 FIELD-ALPHA PIC X(10).",
       "notes": "The destination format controls how the value is adjusted or converted during a MOVE.",
       "category": "COBOL",
       "deleted": false
@@ -16,7 +16,7 @@
       "name": "COMP",
       "shortDescription": "Binary representation of a field",
       "longDescription": "COMP indicates that a numeric field will be stored in the hardware's native binary format. This reduces storage space and improves performance in arithmetic operations, especially in high-volume systems. Its representation depends on the hardware, requiring special attention during migration processes.",
-      "examples": "01 CONTADOR PIC S9(4) COMP.",
+      "examples": "01 COUNTER PIC S9(4) COMP.",
       "notes": "Ideal for intensive calculations; not suitable for data that must be exported without conversion.",
       "category": "COBOL",
       "deleted": false
@@ -26,7 +26,7 @@
       "name": "COMP-3",
       "shortDescription": "Packed decimal format",
       "longDescription": "COMP-3 stores numbers in packed decimal format, where each digit occupies four bits and the last nibble contains the sign. It is widely used in financial applications because it maintains decimal precision without hardware dependency.",
-      "examples": "01 IMPORTE PIC S9(7)V99 COMP-3.",
+      "examples": "01 AMOUNT PIC S9(7)V99 COMP-3.",
       "notes": "Prevents rounding errors typical of binary representations.",
       "category": "COBOL",
       "deleted": false
@@ -36,7 +36,7 @@
       "name": "WORKING-STORAGE",
       "shortDescription": "Persistent memory during program execution",
       "longDescription": "The WORKING-STORAGE section contains persistent variables throughout program execution. Counters, buffers, flags, and temporary structures are declared here. It is equivalent to static memory in modern programming languages.",
-      "examples": "01 WS-CONTADOR PIC 9(4) VALUE 0.",
+      "examples": "01 WS-COUNTER PIC 9(4) VALUE 0.",
       "notes": "Initial values are assigned when the program starts, not on each PERFORM.",
       "category": "COBOL",
       "deleted": false
@@ -56,7 +56,7 @@
       "name": "PROCEDURE DIVISION",
       "shortDescription": "Program logic",
       "longDescription": "The PROCEDURE DIVISION contains the executable logic of the program: calculations, validations, file reading/writing, and subprogram calls. It is organized into paragraphs and sections to improve clarity.",
-      "examples": "PROCEDURE DIVISION.\n    PERFORM INICIALIZAR.\n    PERFORM PROCESAR-DATOS.",
+      "examples": "PROCEDURE DIVISION.\n    PERFORM INIT-PROGRAM.\n    PERFORM PROCESS-DATA.",
       "notes": "It is the core of the COBOL program.",
       "category": "COBOL",
       "deleted": false
@@ -86,7 +86,7 @@
       "name": "MOVE",
       "shortDescription": "Value assignment",
       "longDescription": "MOVE assigns values between fields, performing implicit conversions according to the PIC attributes of the destination. It can adjust lengths, convert types, and transform formats.",
-      "examples": "MOVE 'ABC' TO CAMPO-ALFA.\nMOVE 123 TO CAMPO-NUM.",
+      "examples": "MOVE 'ABC' TO FIELD-ALPHA.\nMOVE 123 TO FIELD-NUM.",
       "notes": "The destination controls the conversion, not the source.",
       "category": "COBOL",
       "deleted": false
@@ -96,7 +96,7 @@
       "name": "EVALUATE",
       "shortDescription": "Multiple conditional structure",
       "longDescription": "EVALUATE allows testing multiple conditions in a clear and structured manner, similar to a switch-case statement. It enhances readability and avoids nested IF statements.",
-      "examples": "EVALUATE OPCION\n   WHEN 'A' PERFORM ACCION-A\n   WHEN 'B' PERFORM ACCION-B\n   WHEN OTHER PERFORM ERROR.",
+      "examples": "EVALUATE WS-OPTION\n   WHEN 'A' PERFORM ACTION-A\n   WHEN 'B' PERFORM ACTION-B\n   WHEN OTHER PERFORM ERROR-RTN.",
       "notes": "Allows evaluating multiple expressions simultaneously.",
       "category": "COBOL",
       "deleted": false
@@ -106,7 +106,7 @@
       "name": "IF",
       "shortDescription": "Logical condition",
       "longDescription": "IF enables conditional execution of code based on a logical condition. It is the core conditional structure of the language, used to validate data, control flow, and prevent errors.",
-      "examples": "IF WS-VALOR > 0\n   PERFORM PROCESAR.",
+      "examples": "IF WS-VALUE > 0\n   PERFORM PROCESS-RECORD.",
       "notes": "Must be closed with END-IF to avoid ambiguities.",
       "category": "COBOL",
       "deleted": false
@@ -116,7 +116,7 @@
       "name": "CALL",
       "shortDescription": "Invokes a subprogram",
       "longDescription": "CALL allows executing another program and passing parameters to it. It is fundamental for modularity and code reusability in large systems.",
-      "examples": "CALL 'PROG001' USING WS-DATOS.",
+      "examples": "CALL 'PROG001' USING WS-DATA.",
       "notes": "The called program must define parameters in its LINKAGE SECTION.",
       "category": "COBOL",
       "deleted": false
@@ -126,7 +126,7 @@
       "name": "FILE SECTION",
       "shortDescription": "File definitions",
       "longDescription": "The FILE SECTION defines the structure of files that the program will read or write. It includes FD descriptors and record layout structures.",
-      "examples": "FD ARCHIVO-IN.\n01 REG-IN PIC X(80).",
+      "examples": "FD FILE-IN.\n01 REC-IN PIC X(80).",
       "notes": "Must correspond to the operating system or JCL definitions.",
       "category": "COBOL",
       "deleted": false
@@ -136,7 +136,7 @@
       "name": "01 LEVEL",
       "shortDescription": "Top-level data item",
       "longDescription": "Level 01 defines complete data structures, such as records or group items. It represents the highest level in the COBOL data hierarchy.",
-      "examples": "01 CLIENTE.\n   05 NOMBRE PIC X(30).",
+      "examples": "01 CUSTOMER.\n   05 CUSTOMER-NAME PIC X(30).",
       "notes": "Can contain multiple elementary sub-levels.",
       "category": "COBOL",
       "deleted": false
@@ -146,7 +146,7 @@
       "name": "88 LEVEL",
       "shortDescription": "Condition-name values",
       "longDescription": "Level 88 items define symbolic conditions associated with field values, enhancing readability and avoiding explicit comparisons.",
-      "examples": "01 ESTADO PIC X.\n   88 ACTIVO VALUE 'A'.",
+      "examples": "01 WS-STATUS PIC X.\n   88 ACTIVE VALUE 'A'.",
       "notes": "Does not occupy additional memory space.",
       "category": "COBOL",
       "deleted": false
@@ -156,7 +156,7 @@
       "name": "REDEFINES",
       "shortDescription": "Reuses storage with another format",
       "longDescription": "REDEFINES allows interpreting the same memory block in different layout formats. It is useful for complex structures or variable data formats.",
-      "examples": "01 CAMPO-A PIC X(10).\n01 CAMPO-B REDEFINES CAMPO-A PIC 9(10).",
+      "examples": "01 FIELD-A PIC X(10).\n01 FIELD-B REDEFINES FIELD-A PIC 9(10).",
       "notes": "Must be used carefully to prevent data inconsistencies.",
       "category": "COBOL",
       "deleted": false
@@ -166,7 +166,7 @@
       "name": "OCCURS",
       "shortDescription": "Array of elements",
       "longDescription": "OCCURS defines tables or arrays within the Data Division, enabling structured handling of lists of items.",
-      "examples": "01 TABLA.\n   05 ITEM OCCURS 10 TIMES PIC X(5).",
+      "examples": "01 ITEM-TABLE.\n   05 ITEM OCCURS 10 TIMES PIC X(5).",
       "notes": "Can be combined with INDEXED BY for efficient table searching.",
       "category": "COBOL",
       "deleted": false
@@ -176,7 +176,7 @@
       "name": "INITIALIZE",
       "shortDescription": "Initializes variables",
       "longDescription": "INITIALIZE assigns default values to fields according to their data type: spaces for alphanumeric fields and zeros for numeric fields.",
-      "examples": "INITIALIZE WS-REGISTRO.",
+      "examples": "INITIALIZE WS-RECORD.",
       "notes": "Does not affect fields defined with REDEFINES.",
       "category": "COBOL",
       "deleted": false
@@ -186,7 +186,7 @@
       "name": "STRING",
       "shortDescription": "Concatenates strings",
       "longDescription": "STRING joins multiple strings into a destination field, offering control over positioning and delimiters.",
-      "examples": "STRING NOMBRE DELIMITED BY SPACE\n       APELLIDO INTO WS-NOMBRE-COMPLETO.",
+      "examples": "STRING FIRST-NAME DELIMITED BY SPACE\n       LAST-NAME INTO WS-FULL-NAME.",
       "notes": "Must be used carefully to prevent buffer overflow.",
       "category": "COBOL",
       "deleted": false
@@ -196,7 +196,7 @@
       "name": "UNSTRING",
       "shortDescription": "Splits strings",
       "longDescription": "UNSTRING separates a string into multiple target fields based on specified delimiters. Useful for processing variable-format data.",
-      "examples": "UNSTRING WS-FECHA DELIMITED BY '/' INTO DIA MES ANIO.",
+      "examples": "UNSTRING WS-DATE DELIMITED BY '/' INTO WS-DAY WS-MONTH WS-YEAR.",
       "notes": "Can handle multiple delimiters simultaneously.",
       "category": "COBOL",
       "deleted": false
@@ -206,7 +206,7 @@
       "name": "INSPECT",
       "shortDescription": "Analyzes and transforms strings",
       "longDescription": "INSPECT allows counting, replacing, or analyzing characters within a string. It is a powerful tool for data validation and sanitization.",
-      "examples": "INSPECT WS-TEXTO TALLYING CONTADOR FOR ALL 'A'.",
+      "examples": "INSPECT WS-TEXT TALLYING COUNTER FOR ALL 'A'.",
       "notes": "Can be combined with REPLACING for complex string transformations.",
       "category": "COBOL",
       "deleted": false
@@ -216,7 +216,7 @@
       "name": "ACCEPT",
       "shortDescription": "Reads data from the system",
       "longDescription": "ACCEPT retrieves data from system sources, such as current date, time, or user input.",
-      "examples": "ACCEPT WS-FECHA FROM DATE.",
+      "examples": "ACCEPT WS-DATE FROM DATE.",
       "notes": "Not used in CICS; replaced by environment-specific commands.",
       "category": "COBOL",
       "deleted": false
@@ -226,7 +226,7 @@
       "name": "DISPLAY",
       "shortDescription": "Outputs data to console",
       "longDescription": "DISPLAY outputs information to the console or terminal. Useful for debugging or informational messages.",
-      "examples": "DISPLAY 'PROCESO COMPLETADO'.",
+      "examples": "DISPLAY 'PROCESS COMPLETED'.",
       "notes": "In CICS, it is replaced by SEND commands.",
       "category": "COBOL",
       "deleted": false
@@ -236,7 +236,7 @@
       "name": "OPEN INPUT",
       "shortDescription": "Opens file for reading",
       "longDescription": "OPEN INPUT opens a file for sequential or random reading. It is the initial step prior to performing READ operations.",
-      "examples": "OPEN INPUT ARCHIVO-IN.",
+      "examples": "OPEN INPUT FILE-IN.",
       "notes": "Must be closed with CLOSE to release system resources.",
       "category": "COBOL",
       "deleted": false
@@ -246,7 +246,7 @@
       "name": "OPEN OUTPUT",
       "shortDescription": "Opens file for writing",
       "longDescription": "OPEN OUTPUT creates or overwrites a file for writing operations. Used before executing WRITE.",
-      "examples": "OPEN OUTPUT ARCHIVO-OUT.",
+      "examples": "OPEN OUTPUT FILE-OUT.",
       "notes": "If the file already exists, its existing contents may be truncated.",
       "category": "COBOL",
       "deleted": false
@@ -256,7 +256,7 @@
       "name": "END-IF",
       "shortDescription": "End of IF condition",
       "longDescription": "END-IF explicitly terminates an IF block statement. It improves readability and eliminates ambiguity in nested conditions.",
-      "examples": "IF WS-VALOR > 0\n   PERFORM PROCESAR\nEND-IF.",
+      "examples": "IF WS-VALUE > 0\n   PERFORM PROCESS-RECORD\nEND-IF.",
       "notes": "Required standard practice in modern COBOL code.",
       "category": "COBOL",
       "deleted": false
@@ -276,7 +276,7 @@
       "name": "END-EVALUATE",
       "shortDescription": "End of EVALUATE structure",
       "longDescription": "END-EVALUATE marks the end of an EVALUATE statement block. It ensures conditional branching blocks close properly while maintaining program clarity.",
-      "examples": "EVALUATE OPCION\n   WHEN 1 DISPLAY 'UNO'\n   WHEN 2 DISPLAY 'DOS'\nEND-EVALUATE.",
+      "examples": "EVALUATE WS-OPTION\n   WHEN 1 DISPLAY 'ONE'\n   WHEN 2 DISPLAY 'TWO'\nEND-EVALUATE.",
       "notes": "Prevents scoping errors when nesting multiple EVALUATE structures.",
       "category": "COBOL",
       "deleted": false
@@ -286,7 +286,7 @@
       "name": "END-READ",
       "shortDescription": "End of READ operation",
       "longDescription": "END-READ terminates a READ operation block. Used when the READ statement contains inline logic like AT END or NOT AT END clauses.",
-      "examples": "READ ARCHIVO-IN\n    AT END MOVE 'S' TO FIN\nEND-READ.",
+      "examples": "READ FILE-IN\n    AT END MOVE 'Y' TO WS-EOF\nEND-READ.",
       "notes": "Not mandatory if the READ statement lacks conditional clause blocks.",
       "category": "COBOL",
       "deleted": false
@@ -296,7 +296,7 @@
       "name": "END-WRITE",
       "shortDescription": "End of WRITE operation",
       "longDescription": "END-WRITE marks the termination of a WRITE operation block. Used when WRITE includes additional processing logic like page advance controls.",
-      "examples": "WRITE REG-OUT\n    AFTER ADVANCING 1 LINE\nEND-WRITE.",
+      "examples": "WRITE REC-OUT\n    AFTER ADVANCING 1 LINE\nEND-WRITE.",
       "notes": "Primarily used when generating printed files or report outputs.",
       "category": "COBOL",
       "deleted": false
@@ -306,7 +306,7 @@
       "name": "END-CALL",
       "shortDescription": "End of subprogram CALL",
       "longDescription": "END-CALL terminates an inline CALL statement. Allows executing exception logic directly after the subprogram call within the same block.",
-      "examples": "CALL 'PROG001' USING WS-DATOS\n    ON EXCEPTION DISPLAY 'ERROR'\nEND-CALL.",
+      "examples": "CALL 'PROG001' USING WS-DATA\n    ON EXCEPTION DISPLAY 'ERROR'\nEND-CALL.",
       "notes": "Useful for inline error handling and checking return codes.",
       "category": "COBOL",
       "deleted": false
@@ -316,7 +316,7 @@
       "name": "END-STRING",
       "shortDescription": "End of STRING concatenation",
       "longDescription": "END-STRING marks the end of an inline STRING operation. Enables incorporating conditional exception logic directly into concatenation blocks.",
-      "examples": "STRING NOMBRE DELIMITED BY SPACE\n       APELLIDO INTO WS-NOMBRE\nEND-STRING.",
+      "examples": "STRING FIRST-NAME DELIMITED BY SPACE\n       LAST-NAME INTO WS-NAME\nEND-STRING.",
       "notes": "Helps avoid syntax errors when combining multiple fields.",
       "category": "COBOL",
       "deleted": false
@@ -326,7 +326,7 @@
       "name": "END-UNSTRING",
       "shortDescription": "End of UNSTRING operation",
       "longDescription": "END-UNSTRING marks the end of an inline UNSTRING operation block. Used when string parsing logic includes explicit conditional handling.",
-      "examples": "UNSTRING WS-FECHA DELIMITED BY '/' INTO DIA MES ANIO\nEND-UNSTRING.",
+      "examples": "UNSTRING WS-DATE DELIMITED BY '/' INTO WS-DAY WS-MONTH WS-YEAR\nEND-UNSTRING.",
       "notes": "Useful when parsing strings containing complex delimiters.",
       "category": "COBOL",
       "deleted": false
@@ -336,7 +336,7 @@
       "name": "END-INSPECT",
       "shortDescription": "End of INSPECT operation",
       "longDescription": "END-INSPECT marks the end of an inline INSPECT statement block, enabling structured transformations and character counts within a scoped block.",
-      "examples": "INSPECT WS-TEXTO TALLYING CONTADOR FOR ALL 'A'\nEND-INSPECT.",
+      "examples": "INSPECT WS-TEXT TALLYING COUNTER FOR ALL 'A'\nEND-INSPECT.",
       "notes": "Used during complex string manipulation tasks.",
       "category": "COBOL",
       "deleted": false
@@ -346,7 +346,7 @@
       "name": "SEARCH",
       "shortDescription": "Sequential table search",
       "longDescription": "SEARCH executes a sequential search on tables defined with OCCURS. Useful for finding elements in unsorted array structures.",
-      "examples": "SEARCH TABLA\n   AT END DISPLAY 'NO ENCONTRADO'\n   WHEN ITEM(I) = 'X' DISPLAY 'OK'.",
+      "examples": "SEARCH ITEM-TABLE\n   AT END DISPLAY 'NOT FOUND'\n   WHEN ITEM(I) = 'X' DISPLAY 'OK'.",
       "notes": "Requires the table to be defined with OCCURS and INDEXED BY.",
       "category": "COBOL",
       "deleted": false
@@ -356,7 +356,7 @@
       "name": "SEARCH ALL",
       "shortDescription": "Binary table search",
       "longDescription": "SEARCH ALL executes a binary search on a sorted table, proving far more efficient than SEARCH on large datasets.",
-      "examples": "SEARCH ALL TABLA\n   WHEN ITEM(I) = 'X' DISPLAY 'ENCONTRADO'.",
+      "examples": "SEARCH ALL ITEM-TABLE\n   WHEN ITEM(I) = 'X' DISPLAY 'FOUND'.",
       "notes": "The underlying table must be sorted prior to executing SEARCH ALL.",
       "category": "COBOL",
       "deleted": false
@@ -366,7 +366,7 @@
       "name": "SORT",
       "shortDescription": "Sorts dataset records",
       "longDescription": "SORT reorders records from a file or table based on specified key fields. Extremely useful in batch routines requiring pre-sorted input.",
-      "examples": "SORT ARCHIVO-SORT\n   ON ASCENDING KEY CLAVE.",
+      "examples": "SORT FILE-SORT\n   ON ASCENDING KEY SORT-KEY.",
       "notes": "Can be combined with MERGE operations for complex processing pipeline needs.",
       "category": "COBOL",
       "deleted": false
@@ -376,7 +376,7 @@
       "name": "MERGE",
       "shortDescription": "Merges sorted files",
       "longDescription": "MERGE combines multiple pre-sorted files into a single sorted file sequence. Frequently utilized in batch jobs consolidating multi-source data.",
-      "examples": "MERGE ARCHIVO-A ARCHIVO-B\n   ON ASCENDING KEY CLAVE\n   OUTPUT PROCEDURE PROCESAR.",
+      "examples": "MERGE FILE-A FILE-B\n   ON ASCENDING KEY SORT-KEY\n   OUTPUT PROCEDURE PROCESS-RECORD.",
       "notes": "Input files must already be ordered before executing the MERGE.",
       "category": "COBOL",
       "deleted": false
@@ -406,7 +406,7 @@
       "name": "USING",
       "shortDescription": "Defines input parameters",
       "longDescription": "USING specifies parameters passed to a program from a calling module via CALL. Maps variables defined in LINKAGE SECTION with external arguments.",
-      "examples": "PROCEDURE DIVISION USING LK-DATOS.",
+      "examples": "PROCEDURE DIVISION USING LK-DATA.",
       "notes": "Parameter sequence must exactly match the arguments passed in the CALL statement.",
       "category": "COBOL",
       "deleted": false
@@ -416,7 +416,7 @@
       "name": "SET",
       "shortDescription": "Assigns logical values or indexes",
       "longDescription": "SET updates index values or sets level-88 condition flags to TRUE. Useful for managing symbolic conditions and index offsets.",
-      "examples": "SET ACTIVO TO TRUE.\nSET I TO 1.",
+      "examples": "SET ACTIVE TO TRUE.\nSET I TO 1.",
       "notes": "Alters logical flags or internal index values rather than performing string conversion.",
       "category": "COBOL",
       "deleted": false
@@ -426,7 +426,7 @@
       "name": "SUBTRACT",
       "shortDescription": "Subtracts numeric values",
       "longDescription": "SUBTRACT performs subtraction between numeric fields. It can either modify the target value in place or store the result into a specified destination.",
-      "examples": "SUBTRACT 1 FROM CONTADOR.\nSUBTRACT A B FROM C.",
+      "examples": "SUBTRACT 1 FROM COUNTER.\nSUBTRACT A B FROM C.",
       "notes": "Care must be taken to prevent arithmetic underflow or size errors in small fields.",
       "category": "COBOL",
       "deleted": false
@@ -436,7 +436,7 @@
       "name": "IDENTIFICATION DIVISION",
       "shortDescription": "Defines COBOL program identity",
       "longDescription": "The IDENTIFICATION DIVISION specifies program metadata and header information. It contains statements such as PROGRAM-ID, AUTHOR, DATE-WRITTEN, and REMARKS, acting as the declarative entry point for the source module.",
-      "examples": "IDENTIFICATION DIVISION.\nPROGRAM-ID. CALCULO-VENTAS.",
+      "examples": "IDENTIFICATION DIVISION.\nPROGRAM-ID. CALC-SALES.",
       "notes": "Must be the very first division in every COBOL source file.",
       "category": "COBOL",
       "deleted": false
@@ -446,7 +446,7 @@
       "name": "PROGRAM-ID",
       "shortDescription": "Main program name",
       "longDescription": "PROGRAM-ID declares the unique identifier for the COBOL program. This name is referenced during CALL statements and compiler linkage. Must be alphanumeric with no spaces.",
-      "examples": "PROGRAM-ID. FACTURACION.",
+      "examples": "PROGRAM-ID. BILLING.",
       "notes": "The name should match the source module or generated executable name.",
       "category": "COBOL",
       "deleted": false
@@ -466,7 +466,7 @@
       "name": "INPUT-OUTPUT SECTION",
       "shortDescription": "Defines file and device handling",
       "longDescription": "The INPUT-OUTPUT SECTION specifies physical files and external devices used by the program. Contains FILE-CONTROL and I-O-CONTROL clauses describing physical file assignments and organizations.",
-      "examples": "INPUT-OUTPUT SECTION.\nFILE-CONTROL.\n    SELECT ARCHIVO-IN ASSIGN TO 'ENTRADA.DAT'.",
+      "examples": "INPUT-OUTPUT SECTION.\nFILE-CONTROL.\n    SELECT FILE-IN ASSIGN TO 'INPUT.DAT'.",
       "notes": "Must precede the FILE SECTION located in the DATA DIVISION.",
       "category": "COBOL",
       "deleted": false
@@ -476,7 +476,7 @@
       "name": "COMPUTE",
       "shortDescription": "Performs complex arithmetic calculations",
       "longDescription": "COMPUTE allows evaluating multi-operator mathematical expressions in a single statement, including addition, subtraction, multiplication, division, and parenthesized operations.",
-      "examples": "COMPUTE RESULTADO = (A + B) / C.",
+      "examples": "COMPUTE RESULT = (A + B) / C.",
       "notes": "Target variable must be numeric and sized to hold the calculated expression result.",
       "category": "COBOL",
       "deleted": false
@@ -486,7 +486,7 @@
       "name": "ADD",
       "shortDescription": "Adds numeric values",
       "longDescription": "ADD executes addition across numeric fields. It can update target fields directly or output results into a destination field using GIVING, accepting multiple operands.",
-      "examples": "ADD 5 TO CONTADOR.\nADD A B TO TOTAL.",
+      "examples": "ADD 5 TO COUNTER.\nADD A B TO TOTAL.",
       "notes": "Ensure destination field size avoids numeric overflow errors.",
       "category": "COBOL",
       "deleted": false
@@ -496,7 +496,7 @@
       "name": "MULTIPLY",
       "shortDescription": "Multiplies numeric values",
       "longDescription": "MULTIPLY performs multiplication on numeric data fields. Results can update the original field or be stored into a target field. Useful for computing totals and ratios.",
-      "examples": "MULTIPLY PRECIO BY CANTIDAD GIVING IMPORTE.",
+      "examples": "MULTIPLY PRICE BY QUANTITY GIVING AMOUNT.",
       "notes": "Destination size must accommodate maximum potential product value to prevent truncation.",
       "category": "COBOL",
       "deleted": false
@@ -506,7 +506,7 @@
       "name": "DIVIDE",
       "shortDescription": "Divides numeric values",
       "longDescription": "DIVIDE executes division between numeric fields. It supports returning quotients and remainders via the GIVING and REMAINDER clauses.",
-      "examples": "DIVIDE TOTAL BY 10 GIVING PROMEDIO REMAINDER RESTO.",
+      "examples": "DIVIDE TOTAL BY 10 GIVING AVERAGE REMAINDER LEFTOVER.",
       "notes": "Logic must guard against divide-by-zero runtime exceptions.",
       "category": "COBOL",
       "deleted": false
@@ -516,7 +516,7 @@
       "name": "CURRENT-DATE",
       "shortDescription": "Gets current system date and time",
       "longDescription": "CURRENT-DATE returns system timestamp details in YYYYMMDDHHMMSSCC format. Frequently used for auditing, logging, and time-stamped calculations.",
-      "examples": "MOVE FUNCTION CURRENT-DATE TO WS-FECHA-HORA.",
+      "examples": "MOVE FUNCTION CURRENT-DATE TO WS-DATE-TIME.",
       "notes": "Requires an alphanumeric receiver field long enough to contain the complete timestamp string.",
       "category": "COBOL",
       "deleted": false
@@ -526,7 +526,7 @@
       "name": "IF Statement Nesting",
       "shortDescription": "Chained multiple IF structures",
       "longDescription": "Nesting IF statements permits evaluating complex multi-level decision logic. Used when logic requires evaluating dependent conditional trees. Requires careful formatting to maintain readability.",
-      "examples": "IF A > 0\n    IF B = 'S'\n        PERFORM PROCESAR\n    END-IF\nEND-IF.",
+      "examples": "IF A > 0\n    IF B = 'Y'\n        PERFORM PROCESS-RECORD\n    END-IF\nEND-IF.",
       "notes": "Replacing deep nesting with EVALUATE statements is recommended for clarity.",
       "category": "COBOL",
       "deleted": false
@@ -536,7 +536,7 @@
       "name": "PERFORM",
       "shortDescription": "Executes code blocks, paragraphs, or sections as routines",
       "longDescription": "PERFORM invokes paragraphs or sections within the PROCEDURE DIVISION. It serves as the primary mechanism for modular logic and loop control, reducing code duplication and easing maintenance. Can be run simply, as a loop, or with inline parameters.",
-      "examples": "PERFORM INICIALIZAR.\nPERFORM PROCESAR-DATOS UNTIL FIN = 'S'.\nPERFORM VARYING I FROM 1 BY 1 UNTIL I > 10.",
+      "examples": "PERFORM INIT-PROGRAM.\nPERFORM PROCESS-DATA UNTIL WS-EOF = 'Y'.\nPERFORM VARYING I FROM 1 BY 1 UNTIL I > 10.",
       "notes": "The target paragraph or section must exist in the program structure.",
       "category": "COBOL",
       "deleted": false
@@ -556,7 +556,7 @@
       "name": "STOP",
       "shortDescription": "Temporarily pauses execution",
       "longDescription": "STOP pauses program execution at designated points, typically for manual operator control or debugging. Unlike STOP RUN, it does not close the runtime execution state.",
-      "examples": "STOP 'PAUSA DE CONTROL'.",
+      "examples": "STOP 'CONTROL PAUSE'.",
       "notes": "Rarely used in production systems; primarily used during development testing.",
       "category": "COBOL",
       "deleted": false
@@ -566,7 +566,7 @@
       "name": "EXAMINE",
       "shortDescription": "Scans and replaces characters",
       "longDescription": "EXAMINE is a legacy statement used to search and replace character strings. Replaced by INSPECT in modern COBOL, though still encountered in legacy applications.",
-      "examples": "EXAMINE WS-TEXTO FOR 'A' REPLACING 'B'.",
+      "examples": "EXAMINE WS-TEXT FOR 'A' REPLACING 'B'.",
       "notes": "Obsolete; INSPECT is the modern standard replacement.",
       "category": "COBOL",
       "deleted": false
@@ -576,7 +576,7 @@
       "name": "TRANSFORM",
       "shortDescription": "Transforms characters based on a mapping table",
       "longDescription": "TRANSFORM converts character strings according to a user-defined mapping table. Useful for character translation or data normalization tasks.",
-      "examples": "TRANSFORM WS-CADENA FROM TABLA-ORIGEN TO TABLA-DESTINO.",
+      "examples": "TRANSFORM WS-TEXT FROM SOURCE-TABLE TO TARGET-TABLE.",
       "notes": "Transformation source and target lookup tables must be properly defined.",
       "category": "COBOL",
       "deleted": false
@@ -586,7 +586,7 @@
       "name": "COMPILE",
       "shortDescription": "COBOL program compilation process",
       "longDescription": "COMPILE refers to the build process translating COBOL source code into object code or executable modules. Involves syntax parsing, division validation, and target code generation.",
-      "examples": "cobc -x programa.cbl",
+      "examples": "cobc -x program.cbl",
       "notes": "Specific command syntax depends on compiler environment (e.g., IBM, Micro Focus, GnuCOBOL).",
       "category": "COBOL",
       "deleted": false
@@ -596,7 +596,7 @@
       "name": "DEPENDING ON",
       "shortDescription": "Controls variable length in OCCURS clauses",
       "longDescription": "DEPENDING ON defines variable-length arrays within OCCURS clauses. The active element count is dynamically determined at runtime based on a field value.",
-      "examples": "05 ITEMS OCCURS 1 TO 50 DEPENDING ON WS-CANTIDAD PIC X(10).",
+      "examples": "05 ITEMS OCCURS 1 TO 50 DEPENDING ON WS-QUANTITY PIC X(10).",
       "notes": "The control field specified in DEPENDING ON must contain a valid numeric value.",
       "category": "COBOL",
       "deleted": false
@@ -616,7 +616,7 @@
       "name": "FILE-CONTROL",
       "shortDescription": "Controls file assignment mappings",
       "longDescription": "FILE-CONTROL maps logical program file names to external physical devices or files. Includes SELECT, ASSIGN, ORGANIZATION, ACCESS MODE, and FILE STATUS clauses.",
-      "examples": "FILE-CONTROL.\nSELECT ARCHIVO ASSIGN TO 'DATOS.DAT'.",
+      "examples": "FILE-CONTROL.\nSELECT DATA-FILE ASSIGN TO 'DATA.DAT'.",
       "notes": "Must be located in the INPUT-OUTPUT SECTION.",
       "category": "COBOL",
       "deleted": false
@@ -626,7 +626,7 @@
       "name": "ASSIGN",
       "shortDescription": "Binds a logical file to a physical destination",
       "longDescription": "ASSIGN maps a COBOL logical file identifier to an operating system file path, DDNAME, or device.",
-      "examples": "SELECT ARCHIVO ASSIGN TO 'ENTRADA.TXT'.",
+      "examples": "SELECT DATA-FILE ASSIGN TO 'INPUT.TXT'.",
       "notes": "Exact syntax varies across platforms (z/OS, UNIX, Windows).",
       "category": "COBOL",
       "deleted": false
@@ -636,7 +636,7 @@
       "name": "ORGANIZATION",
       "shortDescription": "Defines physical file organization structure",
       "longDescription": "The ORGANIZATION clause specifies record arrangement inside physical files: SEQUENTIAL, RELATIVE, or INDEXED. It dictates permitted file access methods and storage management.",
-      "examples": "SELECT ARCHIVO ASSIGN TO 'DATOS.DAT'\n    ORGANIZATION IS SEQUENTIAL.",
+      "examples": "SELECT DATA-FILE ASSIGN TO 'DATA.DAT'\n    ORGANIZATION IS SEQUENTIAL.",
       "notes": "Must remain consistent with FD definition and access specifications.",
       "category": "COBOL",
       "deleted": false
@@ -646,7 +646,7 @@
       "name": "ACCESS",
       "shortDescription": "Defines file access mode",
       "longDescription": "ACCESS MODE specifies record read/write operations mode: SEQUENTIAL, RANDOM, or DYNAMIC. It controls how the program interacts with file record pointers.",
-      "examples": "SELECT ARCHIVO ASSIGN TO 'DATOS.DAT'\n    ACCESS MODE IS DYNAMIC.",
+      "examples": "SELECT DATA-FILE ASSIGN TO 'DATA.DAT'\n    ACCESS MODE IS DYNAMIC.",
       "notes": "Must align with the specified file ORGANIZATION mode.",
       "category": "COBOL",
       "deleted": false
@@ -666,7 +666,7 @@
       "name": "RECORD KEY",
       "shortDescription": "Primary key for indexed files.",
       "longDescription": "RECORD KEY defines the field that acts as the primary key in indexed files, enabling efficient record lookup.",
-      "examples": "RECORD KEY IS CLAVE-CLIENTE.",
+      "examples": "RECORD KEY IS CUSTOMER-KEY.",
       "notes": "Must be defined in the FILE SECTION with a compatible PIC.",
       "category": "COBOL",
       "deleted": false
@@ -696,7 +696,7 @@
       "name": "FD",
       "shortDescription": "File descriptor in the DATA DIVISION.",
       "longDescription": "FD defines the characteristics of the physical file structure, including record length, format, access mode, and fields. It is essential for READ, WRITE, REWRITE, and DELETE operations.",
-      "examples": "FD ARCHIVO-IN.\n01 REG-IN PIC X(80).",
+      "examples": "FD FILE-IN.\n01 REC-IN PIC X(80).",
       "notes": "Must correspond with the definition in FILE-CONTROL and be associated with a SELECT in the ENVIRONMENT DIVISION.",
       "category": "COBOL",
       "deleted": false
@@ -716,7 +716,7 @@
       "name": "VALUE OF FILE-ID",
       "shortDescription": "Defines the physical file identifier.",
       "longDescription": "VALUE OF FILE-ID specifies the physical filename in the operating system as an alternative to ASSIGN.",
-      "examples": "VALUE OF FILE-ID IS 'CLIENTES.DAT'.",
+      "examples": "VALUE OF FILE-ID IS 'CUSTOMER.DAT'.",
       "notes": "Not all compilers support this clause.",
       "category": "COBOL",
       "deleted": false
@@ -756,7 +756,7 @@
       "name": "DATA RECORD",
       "shortDescription": "Associates logical records to the file.",
       "longDescription": "DATA RECORD specifies the names of the records defined in the FILE SECTION that belong to the file, linking multiple record structures to a single FD.",
-      "examples": "DATA RECORD IS REG-IN.",
+      "examples": "DATA RECORD IS REC-IN.",
       "notes": "Must reference names defined in the FILE SECTION.",
       "category": "COBOL",
       "deleted": false
@@ -786,7 +786,7 @@
       "name": "VALUE",
       "shortDescription": "Defines initial values in file definitions.",
       "longDescription": "VALUE specifies default values for certain file attributes, used in environments where files require initial metadata.",
-      "examples": "VALUE OF FILE-ID IS 'SALIDAS.DAT'.",
+      "examples": "VALUE OF FILE-ID IS 'OUTPUT.DAT'.",
       "notes": "Not all compilers implement this clause.",
       "category": "COBOL",
       "deleted": false
@@ -806,7 +806,7 @@
       "name": "SELECT for sequential files",
       "shortDescription": "Sequential file association.",
       "longDescription": "SELECT defines the logical assignment of a sequential file, indicating its physical path and organization as a first step for file handling in COBOL.",
-      "examples": "SELECT ARCHIVO-IN ASSIGN TO 'ENTRADA.DAT'\n    ORGANIZATION IS SEQUENTIAL.",
+      "examples": "SELECT FILE-IN ASSIGN TO 'INPUT.DAT'\n    ORGANIZATION IS SEQUENTIAL.",
       "notes": "Must be supplemented with an FD in the DATA DIVISION.",
       "category": "COBOL",
       "deleted": false
@@ -816,7 +816,7 @@
       "name": "OPEN",
       "shortDescription": "Opens a file for reading or writing.",
       "longDescription": "OPEN prepares a file for input or output operations. It can open in INPUT, OUTPUT, I-O, or EXTEND mode depending on the required operation.",
-      "examples": "OPEN INPUT ARCHIVO-IN.",
+      "examples": "OPEN INPUT FILE-IN.",
       "notes": "Must be closed with CLOSE to release resources.",
       "category": "COBOL",
       "deleted": false
@@ -826,7 +826,7 @@
       "name": "WRITE",
       "shortDescription": "Writes a record to a file.",
       "longDescription": "WRITE writes a record to a sequential, relative, or indexed file. It can include page advance control for printed files and additional options depending on file organization.",
-      "examples": "WRITE REG-OUT.",
+      "examples": "WRITE REC-OUT.",
       "notes": "The file must be open in OUTPUT, I-O, or EXTEND mode.",
       "category": "COBOL",
       "deleted": false
@@ -836,7 +836,7 @@
       "name": "CLOSE",
       "shortDescription": "Closes a file and releases resources.",
       "longDescription": "CLOSE finalizes access to a file and releases associated resources. It is mandatory to prevent locks, inconsistencies, and ensure data integrity.",
-      "examples": "CLOSE ARCHIVO-IN ARCHIVO-OUT.",
+      "examples": "CLOSE FILE-IN FILE-OUT.",
       "notes": "Must be executed before program termination or changing access modes.",
       "category": "COBOL",
       "deleted": false
@@ -846,7 +846,7 @@
       "name": "READ",
       "shortDescription": "Reads a record from a file.",
       "longDescription": "READ retrieves a record from a sequential, relative, or indexed file. It can include AT END or INVALID KEY clauses to handle special conditions.",
-      "examples": "READ ARCHIVO-IN AT END MOVE 'S' TO FIN.",
+      "examples": "READ FILE-IN AT END MOVE 'Y' TO WS-EOF.",
       "notes": "AT END or INVALID KEY must be handled to prevent read errors.",
       "category": "COBOL",
       "deleted": false
@@ -856,7 +856,7 @@
       "name": "REWRITE",
       "shortDescription": "Replaces an existing record.",
       "longDescription": "REWRITE updates a previously read record in relative or indexed files. It requires the record to have been read first using READ.",
-      "examples": "REWRITE REG-ACTUAL.",
+      "examples": "REWRITE REC-ACTUAL.",
       "notes": "Not available for sequential files.",
       "category": "COBOL",
       "deleted": false
@@ -866,7 +866,7 @@
       "name": "START",
       "shortDescription": "Positions an indexed or relative file.",
       "longDescription": "START positions the file pointer at a specific record based on the key, allowing sequential READ operations to begin from a determined position.",
-      "examples": "START ARCHIVO-IX KEY >= CLAVE-BUSCADA.",
+      "examples": "START FILE-IX KEY >= SEARCH-KEY.",
       "notes": "Only valid for indexed or relative files.",
       "category": "COBOL",
       "deleted": false
@@ -876,7 +876,7 @@
       "name": "DELETE",
       "shortDescription": "Deletes a record from a file.",
       "longDescription": "DELETE removes a record from relative or indexed files. It requires the record to have been previously located via READ.",
-      "examples": "DELETE REG-ACTUAL.",
+      "examples": "DELETE REC-ACTUAL.",
       "notes": "Not available for sequential files.",
       "category": "COBOL",
       "deleted": false
@@ -896,7 +896,7 @@
       "name": "File matching",
       "shortDescription": "Comparison process between files.",
       "longDescription": "File matching consists of comparing records from two or more sorted files to detect matches, differences, or generate consolidations. Common in integration batch processes.",
-      "examples": "PERFORM MATCHING-CLIENTES.",
+      "examples": "PERFORM MATCH-CUSTOMERS.",
       "notes": "Files must be sorted by the same key.",
       "category": "COBOL",
       "deleted": false
@@ -906,7 +906,7 @@
       "name": "Matching",
       "shortDescription": "Sequential comparison of records.",
       "longDescription": "Matching is the technique of traversing sequential files in parallel to compare keys and process matches or discrepancies, used in reconciliations and integration processes.",
-      "examples": "IF CLAVE-A = CLAVE-B PERFORM PROCESAR-MATCH.",
+      "examples": "IF KEY-A = KEY-B PERFORM PROCESS-MATCH.",
       "notes": "Requires end-of-file control on each file.",
       "category": "COBOL",
       "deleted": false
@@ -916,7 +916,7 @@
       "name": "PROGRAM COMMUNICATION",
       "shortDescription": "Data exchange between COBOL modules.",
       "longDescription": "Program communication allows a COBOL module to invoke another and share data structures using CALL, LINKAGE SECTION, and USING, essential for modular and layered architectures.",
-      "examples": "CALL 'MODULO-A' USING WS-DATOS.",
+      "examples": "CALL 'MODULE-A' USING WS-DATA.",
       "notes": "Parameters must match in order and format.",
       "category": "COBOL",
       "deleted": false
@@ -926,7 +926,7 @@
       "name": "Routine",
       "shortDescription": "Reusable code block within the program.",
       "longDescription": "A routine is a paragraph or section inside the PROCEDURE DIVISION that encapsulates specific logic. It is invoked via PERFORM and structures the program into clear functional units.",
-      "examples": "PERFORM CALCULAR-TOTAL.",
+      "examples": "PERFORM CALCULATE-TOTAL.",
       "notes": "Must be clearly identified to facilitate maintenance.",
       "category": "COBOL",
       "deleted": false
@@ -936,7 +936,7 @@
       "name": "ENTRY",
       "shortDescription": "Alternative program entry point.",
       "longDescription": "ENTRY defines additional entry points within a COBOL program, allowing it to be invoked from different contexts or with different parameters. Used in complex modules requiring multiple interfaces.",
-      "examples": "ENTRY 'MODULO-B' USING WS-PARAM.",
+      "examples": "ENTRY 'MODULE-B' USING WS-PARAM.",
       "notes": "Must be located after the PROCEDURE DIVISION.",
       "category": "COBOL",
       "deleted": false
@@ -956,7 +956,7 @@
       "name": "CANCEL",
       "shortDescription": "Unloads a program from memory.",
       "longDescription": "CANCEL removes a program previously loaded via CALL, forcing the next invocation to reload it from the system, used when a module's state needs re-initialization.",
-      "examples": "CANCEL 'MODULO-A'.",
+      "examples": "CANCEL 'MODULE-A'.",
       "notes": "Useful when the program maintains internal state that must be reset.",
       "category": "COBOL",
       "deleted": false
@@ -966,7 +966,7 @@
       "name": "CHAIN",
       "shortDescription": "Transfers control to another program without return.",
       "longDescription": "CHAIN transfers execution to another program, passing parameters without the possibility of returning to the original program, useful in flows where the initial module should not continue.",
-      "examples": "CHAIN 'MODULO-FINAL' USING WS-DATOS.",
+      "examples": "CHAIN 'MODULE-FINAL' USING WS-DATA.",
       "notes": "Not all compilers implement this statement.",
       "category": "COBOL",
       "deleted": false
@@ -1886,7 +1886,7 @@
       "name": "ENQ",
       "shortDescription": "Resource locking",
       "longDescription": "ENQ locks a resource to prevent simultaneous access by other transactions. It is useful for protecting records or files during critical updates.",
-      "examples": "EXEC CICS ENQ RESOURCE('CLIENTE123') END-EXEC",
+      "examples": "EXEC CICS ENQ RESOURCE('CUSTOMER123') END-EXEC",
       "notes": "Must be released with DEQ to avoid prolonged lockouts.",
       "category": "CICS",
       "deleted": false
@@ -1896,7 +1896,7 @@
       "name": "DEQ",
       "shortDescription": "Resource release",
       "longDescription": "DEQ releases a resource previously locked with ENQ, allowing other transactions to access it.",
-      "examples": "EXEC CICS DEQ RESOURCE('CLIENTE123') END-EXEC",
+      "examples": "EXEC CICS DEQ RESOURCE('CUSTOMER123') END-EXEC",
       "notes": "Must always be executed to avoid deadlocks.",
       "category": "CICS",
       "deleted": false
@@ -1926,7 +1926,7 @@
       "name": "FILE CONTROL",
       "shortDescription": "VSAM file access from CICS",
       "longDescription": "FILE CONTROL is the set of CICS commands to access VSAM files. It allows reading, writing, updating, and deleting records transactionally.",
-      "examples": "EXEC CICS READ FILE('CLIENTES') INTO(WS-REG) END-EXEC",
+      "examples": "EXEC CICS READ FILE('CUSTFILE') INTO(WS-REC) END-EXEC",
       "notes": "Requires FILE definition in the CSD.",
       "category": "CICS",
       "deleted": false
@@ -1936,7 +1936,7 @@
       "name": "READ FILE",
       "shortDescription": "VSAM file read",
       "longDescription": "READ FILE allows reading a VSAM record from CICS. It can be performed by key or by position, depending on the file type.",
-      "examples": "EXEC CICS READ FILE('CLIENTES') RIDFLD(WS-CLAVE) INTO(WS-REG) END-EXEC",
+      "examples": "EXEC CICS READ FILE('CUSTFILE') RIDFLD(WS-KEY) INTO(WS-REC) END-EXEC",
       "notes": "NOTFND must be handled for non-existent keys.",
       "category": "CICS",
       "deleted": false
@@ -1946,7 +1946,7 @@
       "name": "WRITE FILE",
       "shortDescription": "VSAM file write",
       "longDescription": "WRITE FILE inserts a new record into a VSAM file. It is transactional and requires SYNCPOINT for confirmation.",
-      "examples": "EXEC CICS WRITE FILE('CLIENTES') FROM(WS-REG) END-EXEC",
+      "examples": "EXEC CICS WRITE FILE('CUSTFILE') FROM(WS-REC) END-EXEC",
       "notes": "May fail if the key already exists.",
       "category": "CICS",
       "deleted": false
@@ -1956,7 +1956,7 @@
       "name": "REWRITE FILE",
       "shortDescription": "VSAM record update",
       "longDescription": "REWRITE FILE updates a record previously read with READ UPDATE. It maintains file integrity and is part of transactional control.",
-      "examples": "EXEC CICS REWRITE FILE('CLIENTES') FROM(WS-REG) END-EXEC",
+      "examples": "EXEC CICS REWRITE FILE('CUSTFILE') FROM(WS-REC) END-EXEC",
       "notes": "Requires a prior READ UPDATE.",
       "category": "CICS",
       "deleted": false
@@ -1966,7 +1966,7 @@
       "name": "DELETE FILE",
       "shortDescription": "Deletes VSAM record",
       "longDescription": "DELETE FILE deletes a VSAM record identified by key. It is useful for data maintenance or administrative processes.",
-      "examples": "EXEC CICS DELETE FILE('CLIENTES') RIDFLD(WS-CLAVE) END-EXEC",
+      "examples": "EXEC CICS DELETE FILE('CUSTFILE') RIDFLD(WS-KEY) END-EXEC",
       "notes": "NOTFND must be handled if the key does not exist.",
       "category": "CICS",
       "deleted": false
@@ -1976,7 +1976,7 @@
       "name": "START",
       "shortDescription": "Starts a deferred transaction",
       "longDescription": "START allows initiating a transaction in the background or deferred, passing optional parameters via COMMAREA. It is useful for asynchronous processes.",
-      "examples": "EXEC CICS START TRANSID('B001') COMMAREA(WS-DATOS) END-EXEC",
+      "examples": "EXEC CICS START TRANSID('B001') COMMAREA(WS-DATA) END-EXEC",
       "notes": "The initiated transaction does not return control to the current program.",
       "category": "CICS",
       "deleted": false
@@ -1986,7 +1986,7 @@
       "name": "SELECT",
       "shortDescription": "Queries data from a table",
       "longDescription": "SELECT is the primary statement to retrieve data from a table or view in DB2. It allows specifying columns, filters, sorting, and aggregate functions. It is the basis of any read operation in SQL.",
-      "examples": "SELECT * FROM CLIENTES WHERE ESTADO = 'A';",
+      "examples": "SELECT * FROM CUSTOMERS WHERE STATUS = 'A';",
       "notes": "Can be combined with JOIN, GROUP BY, HAVING, and ORDER BY.",
       "category": "DB2",
       "deleted": false
@@ -1996,7 +1996,7 @@
       "name": "INSERT",
       "shortDescription": "Inserts a record into a table",
       "longDescription": "INSERT adds new records to a table. It can specify all columns or only some, provided the remaining ones have default values or allow NULL.",
-      "examples": "INSERT INTO CLIENTES (ID, NOMBRE) VALUES (100, 'JUAN');",
+      "examples": "INSERT INTO CUSTOMERS (ID, NAME) VALUES (100, 'JOHN');",
       "notes": "Requires COMMIT to persist changes.",
       "category": "DB2",
       "deleted": false
@@ -2006,7 +2006,7 @@
       "name": "UPDATE",
       "shortDescription": "Updates existing records",
       "longDescription": "UPDATE modifies column values in existing records. It must be used with WHERE to avoid accidentally updating the entire table.",
-      "examples": "UPDATE CLIENTES SET ESTADO = 'I' WHERE ID = 100;",
+      "examples": "UPDATE CUSTOMERS SET STATUS = 'I' WHERE ID = 100;",
       "notes": "Without WHERE, it updates all records.",
       "category": "DB2",
       "deleted": false
@@ -2016,7 +2016,7 @@
       "name": "DELETE",
       "shortDescription": "Deletes records from a table",
       "longDescription": "DELETE removes records from a table based on a condition. It is a transactional operation that requires COMMIT to be confirmed.",
-      "examples": "DELETE FROM CLIENTES WHERE ID = 100;",
+      "examples": "DELETE FROM CUSTOMERS WHERE ID = 100;",
       "notes": "Without WHERE, it deletes all records.",
       "category": "DB2",
       "deleted": false
@@ -2046,7 +2046,7 @@
       "name": "DECLARE CURSOR",
       "shortDescription": "Defines a cursor to traverse results",
       "longDescription": "DECLARE CURSOR defines a cursor that allows traversing row by row the result of a query. It is fundamental in COBOL programs with embedded SQL.",
-      "examples": "DECLARE C1 CURSOR FOR SELECT ID, NOMBRE FROM CLIENTES;",
+      "examples": "DECLARE C1 CURSOR FOR SELECT ID, NAME FROM CUSTOMERS;",
       "notes": "Must be opened with OPEN and closed with CLOSE.",
       "category": "DB2",
       "deleted": false
@@ -2066,7 +2066,7 @@
       "name": "FETCH",
       "shortDescription": "Retrieves rows from a cursor",
       "longDescription": "FETCH retrieves the next row from the cursor and stores it in host variables. It allows traversing sequential results.",
-      "examples": "FETCH C1 INTO :WS-ID, :WS-NOMBRE;",
+      "examples": "FETCH C1 INTO :WS-ID, :WS-NAME;",
       "notes": "SQLCODE = +100 indicates end of data.",
       "category": "DB2",
       "deleted": false
@@ -2086,7 +2086,7 @@
       "name": "WHERE",
       "shortDescription": "Filters records in a query",
       "longDescription": "WHERE allows filtering records based on logical conditions. It is essential for precise and efficient queries.",
-      "examples": "SELECT * FROM CLIENTES WHERE ESTADO = 'A';",
+      "examples": "SELECT * FROM CUSTOMERS WHERE STATUS = 'A';",
       "notes": "Can be combined with AND, OR, and relational operators.",
       "category": "DB2",
       "deleted": false
@@ -2096,7 +2096,7 @@
       "name": "GROUP BY",
       "shortDescription": "Groups results by columns",
       "longDescription": "GROUP BY groups records according to one or more columns, allowing aggregate functions like SUM, COUNT, or AVG to be applied.",
-      "examples": "SELECT ESTADO, COUNT(*) FROM CLIENTES GROUP BY ESTADO;",
+      "examples": "SELECT STATUS, COUNT(*) FROM CUSTOMERS GROUP BY STATUS;",
       "notes": "Non-aggregated columns must appear in GROUP BY.",
       "category": "DB2",
       "deleted": false
@@ -2106,7 +2106,7 @@
       "name": "HAVING",
       "shortDescription": "Filters aggregated groups",
       "longDescription": "HAVING filters results after applying GROUP BY. It allows conditions on aggregates.",
-      "examples": "SELECT ESTADO, COUNT(*) FROM CLIENTES GROUP BY ESTADO HAVING COUNT(*) > 10;",
+      "examples": "SELECT STATUS, COUNT(*) FROM CUSTOMERS GROUP BY STATUS HAVING COUNT(*) > 10;",
       "notes": "WHERE filters rows; HAVING filters groups.",
       "category": "DB2",
       "deleted": false
@@ -2116,7 +2116,7 @@
       "name": "ORDER BY",
       "shortDescription": "Sorts results",
       "longDescription": "ORDER BY sorts the results based on one or more columns, in ascending or descending order.",
-      "examples": "SELECT * FROM CLIENTES ORDER BY NOMBRE ASC;",
+      "examples": "SELECT * FROM CUSTOMERS ORDER BY NAME ASC;",
       "notes": "Can sort by unselected columns.",
       "category": "DB2",
       "deleted": false
@@ -2126,7 +2126,7 @@
       "name": "JOIN",
       "shortDescription": "Joins tables by related columns",
       "longDescription": "JOIN allows combining records from two or more tables based on a defined relationship. It is essential for complex relational queries.",
-      "examples": "SELECT C.NOMBRE, P.SALDO FROM CLIENTES C JOIN CUENTAS P ON C.ID = P.ID_CLIENTE;",
+      "examples": "SELECT C.NAME, P.BALANCE FROM CUSTOMERS C JOIN ACCOUNTS P ON C.ID = P.CUSTOMER_ID;",
       "notes": "JOIN without an explicit type defaults to INNER JOIN.",
       "category": "DB2",
       "deleted": false
@@ -2196,7 +2196,7 @@
       "name": "PRIMARY KEY",
       "shortDescription": "Unique identifier of a table",
       "longDescription": "PRIMARY KEY defines a column or set of columns that uniquely identify each record in a table.",
-      "examples": "PRIMARY KEY (ID_CLIENTE)",
+      "examples": "PRIMARY KEY (CUSTOMER_ID)",
       "notes": "Does not allow NULL values.",
       "category": "DB2",
       "deleted": false
@@ -2206,7 +2206,7 @@
       "name": "FOREIGN KEY",
       "shortDescription": "Key referencing another table",
       "longDescription": "FOREIGN KEY establishes a relationship between tables, guaranteeing referential integrity.",
-      "examples": "FOREIGN KEY (ID_CLIENTE) REFERENCES CLIENTES(ID)",
+      "examples": "FOREIGN KEY (CUSTOMER_ID) REFERENCES CUSTOMERS(ID)",
       "notes": "May require indexes to improve performance.",
       "category": "DB2",
       "deleted": false
@@ -2216,7 +2216,7 @@
       "name": "INDEX",
       "shortDescription": "Structure to speed up queries",
       "longDescription": "An INDEX speeds up searches and sorting by creating optimized structures based on key columns.",
-      "examples": "CREATE INDEX IDX_CLIENTE_NOM ON CLIENTES(NOMBRE);",
+      "examples": "CREATE INDEX IDX_CUSTOMER_NAME ON CUSTOMERS(NAME);",
       "notes": "Too many indexes can affect INSERT/UPDATE performance.",
       "category": "DB2",
       "deleted": false
@@ -2246,7 +2246,7 @@
       "name": "PLAN",
       "shortDescription": "Executable DB2 object",
       "longDescription": "A PLAN is the executable object containing one or more packages. It is used by programs to interact with DB2.",
-      "examples": "BIND PLAN(MIPLAN) PKLIST(MIPACK.*)",
+      "examples": "BIND PLAN(MYPLAN) PKLIST(MYPACK.*)",
       "notes": "In modern environments, PACKAGE is used more than PLAN.",
       "category": "DB2",
       "deleted": false
@@ -2256,7 +2256,7 @@
       "name": "PACKAGE",
       "shortDescription": "Compiled unit of SQL",
       "longDescription": "A PACKAGE contains compiled and optimized SQL code. It is the basic unit of execution in DB2.",
-      "examples": "BIND PACKAGE(MIPACK) MEMBER(PROG1);",
+      "examples": "BIND PACKAGE(MYPACK) MEMBER(PROG1);",
       "notes": "Packages are grouped into plans.",
       "category": "DB2",
       "deleted": false
@@ -2266,7 +2266,7 @@
       "name": "BIND",
       "shortDescription": "Process that generates a package",
       "longDescription": "BIND compiles and optimizes embedded SQL in programs, generating packages or plans according to configuration.",
-      "examples": "BIND PACKAGE(MIPACK) MEMBER(PROG1);",
+      "examples": "BIND PACKAGE(MYPACK) MEMBER(PROG1);",
       "notes": "The BIND determines the access path.",
       "category": "DB2",
       "deleted": false
@@ -2276,7 +2276,7 @@
       "name": "REBIND",
       "shortDescription": "Regenerates an existing package",
       "longDescription": "REBIND recompiles an existing package to update statistics or improve performance.",
-      "examples": "REBIND PACKAGE(MIPACK);",
+      "examples": "REBIND PACKAGE(MYPACK);",
       "notes": "Useful after RUNSTATS or index changes.",
       "category": "DB2",
       "deleted": false
@@ -2296,7 +2296,7 @@
       "name": "REORG",
       "shortDescription": "Reorganizes tables to optimize access",
       "longDescription": "REORG physically reorganizes tables and indexes to improve performance by eliminating fragmentation.",
-      "examples": "REORG TABLE CLIENTES;",
+      "examples": "REORG TABLE CUSTOMERS;",
       "notes": "Recommended after large DELETE operations.",
       "category": "DB2",
       "deleted": false
@@ -2306,7 +2306,7 @@
       "name": "LOAD",
       "shortDescription": "Mass data loading",
       "longDescription": "LOAD allows loading large volumes of data into a table efficiently, avoiding INSERT overhead.",
-      "examples": "LOAD DATA INDDN(INPUT) INTO TABLE CLIENTES;",
+      "examples": "LOAD DATA INDDN(INPUT) INTO TABLE CUSTOMERS;",
       "notes": "May require a subsequent REORG.",
       "category": "DB2",
       "deleted": false
@@ -2316,7 +2316,7 @@
       "name": "UNLOAD",
       "shortDescription": "Mass data extraction",
       "longDescription": "UNLOAD extracts large volumes of data from a table to an external dataset.",
-      "examples": "UNLOAD DATA FROM TABLE CLIENTES;",
+      "examples": "UNLOAD DATA FROM TABLE CUSTOMERS;",
       "notes": "Ideal for migrations or backups.",
       "category": "DB2",
       "deleted": false
@@ -2326,7 +2326,7 @@
       "name": "LOCK",
       "shortDescription": "Resource locking",
       "longDescription": "LOCK controls concurrent access to tables and rows, preventing inconsistencies during updates.",
-      "examples": "SELECT * FROM CLIENTES FOR UPDATE;",
+      "examples": "SELECT * FROM CUSTOMERS FOR UPDATE;",
       "notes": "Excessive locking can cause deadlocks.",
       "category": "DB2",
       "deleted": false
@@ -2346,7 +2346,7 @@
       "name": "ISOLATION LEVEL",
       "shortDescription": "Transaction isolation level",
       "longDescription": "The isolation level determines how a transaction views changes made by other transactions. It controls phenomena such as dirty reads, non-repeatable reads, and phantom reads. DB2 supports various levels that balance consistency and performance.",
-      "examples": "SELECT * FROM CLIENTES WITH RR;",
+      "examples": "SELECT * FROM CUSTOMERS WITH RR;",
       "notes": "Stricter levels reduce concurrency but increase consistency.",
       "category": "DB2",
       "deleted": false
@@ -2356,7 +2356,7 @@
       "name": "WITH UR",
       "shortDescription": "Uncommitted Read",
       "longDescription": "WITH UR allows reading data not yet committed by other transactions. It is the lowest isolation level and offers maximum performance, but it may return inconsistent data.",
-      "examples": "SELECT * FROM CLIENTES WITH UR;",
+      "examples": "SELECT * FROM CUSTOMERS WITH UR;",
       "notes": "Ideal for read-only queries on very large tables.",
       "category": "DB2",
       "deleted": false
@@ -2366,7 +2366,7 @@
       "name": "WITH CS",
       "shortDescription": "Cursor Stability read",
       "longDescription": "WITH CS ensures that data read by the cursor does not change while the row is being processed. It prevents dirty reads but allows non-repeatable reads.",
-      "examples": "SELECT * FROM CLIENTES WITH CS;",
+      "examples": "SELECT * FROM CUSTOMERS WITH CS;",
       "notes": "This is the default level in many installations.",
       "category": "DB2",
       "deleted": false
@@ -2376,7 +2376,7 @@
       "name": "WITH RS",
       "shortDescription": "Repeatable Read",
       "longDescription": "WITH RS ensures that rows read do not change during the transaction. It prevents non-repeatable reads, but allows phantom reads.",
-      "examples": "SELECT * FROM CLIENTES WITH RS;",
+      "examples": "SELECT * FROM CUSTOMERS WITH RS;",
       "notes": "Suitable for processes requiring data stability.",
       "category": "DB2",
       "deleted": false
@@ -2386,7 +2386,7 @@
       "name": "WITH RR",
       "shortDescription": "Serializable Read",
       "longDescription": "WITH RR is the strictest isolation level. It guarantees that data does not change throughout the entire transaction and prevents all concurrency phenomena, including phantom reads.",
-      "examples": "SELECT * FROM CLIENTES WITH RR;",
+      "examples": "SELECT * FROM CUSTOMERS WITH RR;",
       "notes": "Significantly reduces concurrency; use only when necessary.",
       "category": "DB2",
       "deleted": false
@@ -2396,7 +2396,7 @@
       "name": "EXPLAIN",
       "shortDescription": "Generates an SQL execution plan",
       "longDescription": "EXPLAIN retrieves the execution plan that DB2 will use for an SQL statement. It is essential for query optimization and performance analysis.",
-      "examples": "EXPLAIN PLAN FOR SELECT * FROM CLIENTES;",
+      "examples": "EXPLAIN PLAN FOR SELECT * FROM CUSTOMERS;",
       "notes": "Results are stored in special tables within the PLAN_TABLE schema.",
       "category": "DB2",
       "deleted": false
@@ -2426,7 +2426,7 @@
       "name": "HOST VARIABLES",
       "shortDescription": "COBOL variables used in SQL",
       "longDescription": "Host variables are COBOL variables used to send and receive data from embedded SQL statements. They are identified by the ':' prefix in statements.",
-      "examples": "SELECT NOMBRE INTO :WS-NOMBRE FROM CLIENTES WHERE ID = :WS-ID;",
+      "examples": "SELECT NAME INTO :WS-NAME FROM CUSTOMERS WHERE ID = :WS-ID;",
       "notes": "Must be declared in WORKING-STORAGE.",
       "category": "DB2",
       "deleted": false
@@ -2436,7 +2436,7 @@
       "name": "DECLARE TABLE",
       "shortDescription": "Defines a temporary table",
       "longDescription": "DECLARE TABLE allows defining temporary tables within programs to manipulate data without affecting real tables. It is mainly used in dynamic SQL.",
-      "examples": "DECLARE GLOBAL TEMPORARY TABLE SESSION.TMP AS (SELECT * FROM CLIENTES) WITH DATA;",
+      "examples": "DECLARE GLOBAL TEMPORARY TABLE SESSION.TMP AS (SELECT * FROM CUSTOMERS) WITH DATA;",
       "notes": "Temporary tables exist only during the session.",
       "category": "DB2",
       "deleted": false
@@ -2446,7 +2446,7 @@
       "name": "GLOBAL TEMPORARY TABLE",
       "shortDescription": "Session-level temporary table",
       "longDescription": "A GLOBAL TEMPORARY TABLE is a temporary table that exists solely during the user's session. It allows storing intermediate data without affecting permanent tables.",
-      "examples": "DECLARE GLOBAL TEMPORARY TABLE SESSION.TMP_CLIENTES (ID INT, NOMBRE VARCHAR(50));",
+      "examples": "DECLARE GLOBAL TEMPORARY TABLE SESSION.TMP_CUSTOMERS (ID INT, NAME VARCHAR(50));",
       "notes": "Data is automatically deleted when the session ends.",
       "category": "DB2",
       "deleted": false
@@ -2456,7 +2456,7 @@
       "name": "VIEW",
       "shortDescription": "Logical data view",
       "longDescription": "A VIEW is a logical table based on a query. It simplifies data access, hides complexity, and improves security.",
-      "examples": "CREATE VIEW V_CLIENTES_ACTIVOS AS SELECT * FROM CLIENTES WHERE ESTADO = 'A';",
+      "examples": "CREATE VIEW V_ACTIVE_CUSTOMERS AS SELECT * FROM CUSTOMERS WHERE STATUS = 'A';",
       "notes": "Views do not store data; they depend on the base tables.",
       "category": "DB2",
       "deleted": false
@@ -2466,7 +2466,7 @@
       "name": "ALIAS",
       "shortDescription": "Table or view alias",
       "longDescription": "An ALIAS is an alternative name for a table or view. It facilitates access to objects in other schemas or databases.",
-      "examples": "CREATE ALIAS A_CLIENTES FOR DB1.CLIENTES;",
+      "examples": "CREATE ALIAS A_CUSTOMERS FOR DB1.CUSTOMERS;",
       "notes": "Does not affect permissions or structure.",
       "category": "DB2",
       "deleted": false
@@ -2476,7 +2476,7 @@
       "name": "SEQUENCE",
       "shortDescription": "Numeric value generator",
       "longDescription": "A SEQUENCE is an object that generates sequential or incremental numeric values. It is used for primary keys or unique identifiers.",
-      "examples": "CREATE SEQUENCE SEQ_CLIENTE START WITH 1 INCREMENT BY 1;",
+      "examples": "CREATE SEQUENCE SEQ_CUSTOMER START WITH 1 INCREMENT BY 1;",
       "notes": "Can be used with NEXT VALUE FOR in INSERT statements.",
       "category": "DB2",
       "deleted": false
@@ -2576,7 +2576,7 @@
       "name": "ANY",
       "shortDescription": "Function that tests the bits of an array.",
       "longDescription": "ANY goes through an array and returns a bit string with a 1 in each position where any element has a 1. Used with a comparison, it tells whether any element satisfies it.",
-      "examples": "IF ANY(TABLA = 0) THEN PUT SKIP LIST('HAY CEROS');",
+      "examples": "IF ANY(TAB = 0) THEN PUT SKIP LIST('THERE ARE ZEROS');",
       "notes": "The ALL function checks that every element satisfies it.",
       "category": "PL/I",
       "deleted": false
@@ -2626,7 +2626,7 @@
       "name": "ASSERT",
       "shortDescription": "Checks a condition at run time.",
       "longDescription": "The ASSERT statement verifies that an expression is true (TRUE) or false (FALSE), or compares two values (COMPARE). If the check fails, the ASSERTION condition is raised.",
-      "examples": "ASSERT TRUE(N > 0) TEXT('N DEBE SER POSITIVO');",
+      "examples": "ASSERT TRUE(N > 0) TEXT('N MUST BE POSITIVE');",
       "notes": "TEXT adds a message that explains the failure.",
       "category": "PL/I",
       "deleted": false
@@ -2886,7 +2886,7 @@
       "name": "CONDITION",
       "shortDescription": "Programmer-defined condition.",
       "longDescription": "CONDITION declares the name of a condition of your own. It is raised only with SIGNAL and handled with ON CONDITION(name).",
-      "examples": "DECLARE SIN_DATOS CONDITION;\nON CONDITION(SIN_DATOS) CALL AVISAR;\nSIGNAL CONDITION(SIN_DATOS);",
+      "examples": "DECLARE NO_DATA CONDITION;\nON CONDITION(NO_DATA) CALL WARN;\nSIGNAL CONDITION(NO_DATA);",
       "notes": "Language conditions such as ERROR or ENDFILE do not need to be declared.",
       "category": "PL/I",
       "deleted": false
@@ -2946,7 +2946,7 @@
       "name": "CONVERSION",
       "shortDescription": "Condition raised by a data conversion error.",
       "longDescription": "CONVERSION is raised when a character cannot be converted to the requested type, for example a letter in a numeric field. It is handled with an ON-unit.",
-      "examples": "ON CONVERSION BEGIN;\n  PUT SKIP LIST('DATO NO NUMERICO:', ONSOURCE());\nEND;",
+      "examples": "ON CONVERSION BEGIN;\n  PUT SKIP LIST('NON-NUMERIC DATA:', ONSOURCE());\nEND;",
       "notes": "ONSOURCE and ONCHAR show the data that failed.",
       "category": "PL/I",
       "deleted": false
@@ -2956,7 +2956,7 @@
       "name": "COPY",
       "shortDescription": "Function that repeats a string.",
       "longDescription": "COPY(x, n) returns string x repeated n times. There is also a COPY option of GET, which writes the data read to a file.",
-      "examples": "LINEA = COPY('-', 80);",
+      "examples": "LINE = COPY('-', 80);",
       "notes": "To insert source code use %INCLUDE, not COPY.",
       "category": "PL/I",
       "deleted": false
@@ -2966,7 +2966,7 @@
       "name": "COUNT",
       "shortDescription": "Data items transmitted in the last I/O.",
       "longDescription": "COUNT(file) returns how many data items were transmitted by the last GET or PUT on that file.",
-      "examples": "GET FILE(ENTRADA) LIST(A, B, C);\nN = COUNT(ENTRADA);",
+      "examples": "GET FILE(INFILE) LIST(A, B, C);\nN = COUNT(INFILE);",
       "notes": "The file must be open and have the STREAM attribute.",
       "category": "PL/I",
       "deleted": false
@@ -3016,7 +3016,7 @@
       "name": "DATE",
       "shortDescription": "Function that returns the current date.",
       "longDescription": "DATE() returns the system date as six characters, in YYMMDD format.",
-      "examples": "HOY = DATE();",
+      "examples": "TODAY = DATE();",
       "notes": "Use DATETIME to get a four-digit year.",
       "category": "PL/I",
       "deleted": false
@@ -3086,7 +3086,7 @@
       "name": "DELETE",
       "shortDescription": "Deletes a record from a file.",
       "longDescription": "DELETE removes a record from a file opened for UPDATE. KEY says which one; without KEY, the last record read is deleted.",
-      "examples": "DELETE FILE(CLIENTES) KEY(COD_CLIENTE);",
+      "examples": "DELETE FILE(CUSTOMERS) KEY(CUST_CODE);",
       "notes": "It does not delete the whole file.",
       "category": "PL/I",
       "deleted": false
@@ -3106,7 +3106,7 @@
       "name": "DEFINE",
       "shortDescription": "Defines your own data types.",
       "longDescription": "DEFINE creates new types: ALIAS names a set of attributes, STRUCTURE defines a structure, and ORDINAL a list of values.",
-      "examples": "DEFINE ALIAS NOMBRE CHAR(30) VARYING;\nDECLARE CLIENTE TYPE NOMBRE;",
+      "examples": "DEFINE ALIAS NAME CHAR(30) VARYING;\nDECLARE CUSTOMER TYPE NAME;",
       "notes": "Variables are then declared with TYPE.",
       "category": "PL/I",
       "deleted": false
@@ -3196,7 +3196,7 @@
       "name": "ELSE",
       "shortDescription": "Alternative branch of an IF.",
       "longDescription": "ELSE states what is executed when the IF condition is not met.",
-      "examples": "IF X > 0 THEN PUT SKIP LIST('POSITIVO');\nELSE PUT SKIP LIST('NEGATIVO O CERO');",
+      "examples": "IF X > 0 THEN PUT SKIP LIST('POSITIVE');\nELSE PUT SKIP LIST('NEGATIVE OR ZERO');",
       "notes": "For several alternatives, SELECT is usually clearer.",
       "category": "PL/I",
       "deleted": false
@@ -3246,7 +3246,7 @@
       "name": "ENVIRONMENT",
       "shortDescription": "Characteristics of the file.",
       "longDescription": "ENVIRONMENT, abbreviated ENV, gives the data set characteristics in a file declaration, such as the record format or whether it is VSAM.",
-      "examples": "DECLARE CLIENTES FILE RECORD INPUT ENV(VSAM);",
+      "examples": "DECLARE CUSTOMERS FILE RECORD INPUT ENV(VSAM);",
       "notes": "It has nothing to do with system environment variables.",
       "category": "PL/I",
       "deleted": false
@@ -3346,7 +3346,7 @@
       "name": "EXTERNAL",
       "shortDescription": "Name shared between programs.",
       "longDescription": "EXTERNAL, abbreviated EXT, makes a name the same in every external procedure that declares it, so they share the data.",
-      "examples": "DECLARE CONTADOR FIXED BIN(31) EXTERNAL;",
+      "examples": "DECLARE COUNTER FIXED BIN(31) EXTERNAL;",
       "notes": "The opposite is INTERNAL, which limits the name to its block.",
       "category": "PL/I",
       "deleted": false
@@ -3356,7 +3356,7 @@
       "name": "FETCH",
       "shortDescription": "Loads a procedure into storage.",
       "longDescription": "FETCH loads an external module at run time if it is not already in storage. It allows dynamic program calls.",
-      "examples": "FETCH SUBPROG;\nCALL SUBPROG(DATOS);\nRELEASE SUBPROG;",
+      "examples": "FETCH SUBPROG;\nCALL SUBPROG(ITEMS);\nRELEASE SUBPROG;",
       "notes": "It does not read records; READ and GET do that.",
       "category": "PL/I",
       "deleted": false
@@ -3366,7 +3366,7 @@
       "name": "FILE",
       "shortDescription": "Declares a file.",
       "longDescription": "FILE states that the name represents a file. It is completed with attributes such as STREAM or RECORD and INPUT, OUTPUT or UPDATE.",
-      "examples": "DECLARE ENTRADA FILE RECORD INPUT;",
+      "examples": "DECLARE INFILE FILE RECORD INPUT;",
       "notes": "The name usually matches the DD in the JCL.",
       "category": "PL/I",
       "deleted": false
@@ -3385,8 +3385,8 @@
       "id": "PL/I-0094",
       "name": "FIRST",
       "shortDescription": "First value of an ordinal type.",
-      "longDescription": "FIRST(:type:) returns the first value of a type defined with DEFINE ORDINAL. The example shows ROJO.",
-      "examples": "DEFINE ORDINAL COLOR (ROJO, VERDE, AZUL);\nPUT LIST(ORDINALNAME(FIRST(:COLOR:)));",
+      "longDescription": "FIRST(:type:) returns the first value of a type defined with DEFINE ORDINAL. The example shows RED.",
+      "examples": "DEFINE ORDINAL COLOR (RED, GREEN, BLUE);\nPUT LIST(ORDINALNAME(FIRST(:COLOR:)));",
       "notes": "LAST returns the last value.",
       "category": "PL/I",
       "deleted": false
@@ -3426,7 +3426,7 @@
       "name": "FORMAT",
       "shortDescription": "Reusable format list.",
       "longDescription": "The FORMAT statement defines a labelled format list. GET EDIT and PUT EDIT use it through the R(label) item.",
-      "examples": "PUT EDIT(COD, NOMBRE) (R(LIN));\nLIN: FORMAT(SKIP, F(5), X(2), A(30));",
+      "examples": "PUT EDIT(CODE, NAME) (R(LIN));\nLIN: FORMAT(SKIP, F(5), X(2), A(30));",
       "notes": "A is text, F a number and X blanks.",
       "category": "PL/I",
       "deleted": false
@@ -3466,7 +3466,7 @@
       "name": "FROM",
       "shortDescription": "Variable to write from.",
       "longDescription": "FROM names, in WRITE and REWRITE, the variable that holds the record to be written.",
-      "examples": "WRITE FILE(SALIDA) FROM(REGISTRO);",
+      "examples": "WRITE FILE(OUTFILE) FROM(REC);",
       "notes": "READ uses INTO, not FROM.",
       "category": "PL/I",
       "deleted": false
@@ -3516,7 +3516,7 @@
       "name": "IF",
       "shortDescription": "Executes code depending on a condition.",
       "longDescription": "IF evaluates an expression and runs the THEN part if it is true, or the ELSE part if it is false.",
-      "examples": "IF X > 0 THEN PUT SKIP LIST('POSITIVO');",
+      "examples": "IF X > 0 THEN PUT SKIP LIST('POSITIVE');",
       "notes": "Use DO and END to group several statements.",
       "category": "PL/I",
       "deleted": false
@@ -3526,7 +3526,7 @@
       "name": "IN",
       "shortDescription": "Names the area used for allocation.",
       "longDescription": "IN names, in ALLOCATE and FREE, the AREA variable in which a BASED variable is allocated or freed.",
-      "examples": "ALLOCATE NODO IN(ZONA) SET(P);",
+      "examples": "ALLOCATE NODE IN(AREA) SET(P);",
       "notes": "It is not used to check whether a value is in a list.",
       "category": "PL/I",
       "deleted": false
@@ -3556,7 +3556,7 @@
       "name": "INITIAL",
       "shortDescription": "Initial value of a variable.",
       "longDescription": "INITIAL, abbreviated INIT, assigns a value to the variable when its storage is allocated.",
-      "examples": "DECLARE CONTADOR FIXED BIN(31) INITIAL(0);",
+      "examples": "DECLARE COUNTER FIXED BIN(31) INITIAL(0);",
       "notes": "Without INITIAL, an automatic variable starts with unpredictable contents.",
       "category": "PL/I",
       "deleted": false
@@ -3576,7 +3576,7 @@
       "name": "INLINE",
       "shortDescription": "Requests inlining of the code.",
       "longDescription": "INLINE is specified in the OPTIONS of a procedure. It asks the compiler to copy its code where it is called, avoiding the cost of the call.",
-      "examples": "SUMAR: PROCEDURE(A, B) OPTIONS(INLINE);",
+      "examples": "ADDNUMS: PROCEDURE(A, B) OPTIONS(INLINE);",
       "notes": "The opposite is NOINLINE.",
       "category": "PL/I",
       "deleted": false
@@ -3586,7 +3586,7 @@
       "name": "INPUT",
       "shortDescription": "Read-only file.",
       "longDescription": "INPUT is a file attribute. It means that data is only read from the file into the program.",
-      "examples": "OPEN FILE(ENTRADA) INPUT;",
+      "examples": "OPEN FILE(INFILE) INPUT;",
       "notes": "The other modes are OUTPUT and UPDATE.",
       "category": "PL/I",
       "deleted": false
@@ -3706,7 +3706,7 @@
       "name": "LABEL",
       "shortDescription": "Variable that holds a label.",
       "longDescription": "The LABEL attribute declares a variable to which program labels are assigned and that is used in GO TO.",
-      "examples": "DECLARE DESTINO LABEL;\nDESTINO = FIN;\nGO TO DESTINO;",
+      "examples": "DECLARE TARGET LABEL;\nTARGET = FINISH;\nGO TO TARGET;",
       "notes": "An ordinary label is written before the statement, followed by a colon.",
       "category": "PL/I",
       "deleted": false
@@ -3746,7 +3746,7 @@
       "name": "LIKE",
       "shortDescription": "Copies the layout of a structure.",
       "longDescription": "LIKE declares a structure with the same fields and attributes as another one already declared.",
-      "examples": "DECLARE 1 CLIENTE_NUEVO LIKE CLIENTE;",
+      "examples": "DECLARE 1 NEW_CUSTOMER LIKE CUSTOMER;",
       "notes": "It copies the layout, not the values.",
       "category": "PL/I",
       "deleted": false
@@ -3756,7 +3756,7 @@
       "name": "LINKAGE",
       "shortDescription": "Calling convention of a routine.",
       "longDescription": "LINKAGE is specified in OPTIONS and sets the convention used to call the routine, for example SYSTEM.",
-      "examples": "DECLARE RUTINA ENTRY OPTIONS(LINKAGE(SYSTEM));",
+      "examples": "DECLARE ROUTINE ENTRY OPTIONS(LINKAGE(SYSTEM));",
       "notes": "It is not the COBOL LINKAGE SECTION.",
       "category": "PL/I",
       "deleted": false
@@ -3806,7 +3806,7 @@
       "name": "LOOP",
       "shortDescription": "Endless loop of a DO group.",
       "longDescription": "DO LOOP repeats the group indefinitely. You exit with LEAVE, RETURN or GO TO.",
-      "examples": "DO LOOP;\n  CALL LEER;\n  IF FIN THEN LEAVE;\nEND;",
+      "examples": "DO LOOP;\n  CALL READ_NEXT;\n  IF EOF THEN LEAVE;\nEND;",
       "notes": "DO FOREVER is equivalent.",
       "category": "PL/I",
       "deleted": false
@@ -3866,7 +3866,7 @@
       "name": "SUM",
       "shortDescription": "Adds the elements of an array.",
       "longDescription": "SUM(x) returns the sum of all the elements of array x.",
-      "examples": "TOTAL = SUM(IMPORTES);",
+      "examples": "TOTAL = SUM(AMOUNTS);",
       "notes": "It takes a single array, not a list of variables.",
       "category": "PL/I",
       "deleted": false
@@ -3966,7 +3966,7 @@
       "name": "TIME",
       "shortDescription": "Function that returns the current time.",
       "longDescription": "TIME() returns the system time as nine characters, in HHMMSS999 format, where the last three are milliseconds.",
-      "examples": "HORA = TIME();",
+      "examples": "NOW = TIME();",
       "notes": "DATETIME returns the date and time together.",
       "category": "PL/I",
       "deleted": false
@@ -3996,7 +3996,7 @@
       "name": "NAME",
       "shortDescription": "NAME condition and BY NAME assignment.",
       "longDescription": "The NAME condition is raised when GET DATA reads a name that matches no variable. Separately, BY NAME assigns between structures only the fields with the same name.",
-      "examples": "ON NAME(SYSIN) PUT SKIP LIST('NOMBRE DESCONOCIDO');\nDESTINO = ORIGEN, BY NAME;",
+      "examples": "ON NAME(SYSIN) PUT SKIP LIST('UNKNOWN NAME');\nTARGET = SOURCE, BY NAME;",
       "notes": "The NAME condition is always enabled.",
       "category": "PL/I",
       "deleted": false
@@ -4056,7 +4056,7 @@
       "name": "NEW",
       "shortDescription": "Allocates storage for a structure type.",
       "longDescription": "NEW(:type:) allocates storage for a structure defined with DEFINE STRUCTURE and returns a HANDLE to it.",
-      "examples": "P = NEW(:NODO:);",
+      "examples": "P = NEW(:NODE:);",
       "notes": "It does not create objects: PL/I is not an object-oriented language.",
       "category": "PL/I",
       "deleted": false
@@ -4076,7 +4076,7 @@
       "name": "NULL",
       "shortDescription": "Pointer that points to nothing.",
       "longDescription": "NULL() returns the null pointer value. It is used to initialize pointers and to detect the end of a list.",
-      "examples": "IF P = NULL() THEN CALL FIN_LISTA;",
+      "examples": "IF P = NULL() THEN CALL END_LIST;",
       "notes": "It is not the DB2 NULL, which is handled with indicator variables.",
       "category": "PL/I",
       "deleted": false
@@ -4146,7 +4146,7 @@
       "name": "ON",
       "shortDescription": "Defines what to do when a condition occurs.",
       "longDescription": "ON associates an action with a condition, such as ENDFILE, ERROR or ZERODIVIDE. It runs when the condition occurs.",
-      "examples": "ON ENDFILE(ENTRADA) FIN = '1'B;",
+      "examples": "ON ENDFILE(INFILE) EOF = '1'B;",
       "notes": "REVERT cancels the action and SIGNAL raises the condition on purpose.",
       "category": "PL/I",
       "deleted": false
@@ -4156,7 +4156,7 @@
       "name": "OPEN",
       "shortDescription": "Opens a file.",
       "longDescription": "OPEN prepares a file for reading or writing and completes its attributes.",
-      "examples": "OPEN FILE(ENTRADA) INPUT;",
+      "examples": "OPEN FILE(INFILE) INPUT;",
       "notes": "If omitted, the file is opened automatically by the first I/O operation.",
       "category": "PL/I",
       "deleted": false
@@ -4176,7 +4176,7 @@
       "name": "OPTIONS",
       "shortDescription": "Characteristics of a procedure.",
       "longDescription": "OPTIONS states how a procedure or entry is handled. OPTIONS(MAIN) marks the main program; COBOL or ASSEMBLER, the language of the routine.",
-      "examples": "PRINCIPAL: PROCEDURE OPTIONS(MAIN);",
+      "examples": "MAINPGM: PROCEDURE OPTIONS(MAIN);",
       "notes": "Compiler options go elsewhere, in *PROCESS or in PARM.",
       "category": "PL/I",
       "deleted": false
@@ -4196,7 +4196,7 @@
       "name": "ORDER",
       "shortDescription": "Limits compiler optimization.",
       "longDescription": "ORDER is specified on a procedure or BEGIN block. It guarantees that ON-units see up-to-date variable values, at the cost of less optimization.",
-      "examples": "CALCULO: PROCEDURE ORDER;",
+      "examples": "CALC: PROCEDURE ORDER;",
       "notes": "REORDER allows more optimization. ORDER does not sort data.",
       "category": "PL/I",
       "deleted": false
@@ -4216,7 +4216,7 @@
       "name": "OUTPUT",
       "shortDescription": "Write-only file.",
       "longDescription": "OUTPUT is a file attribute. It means that data only goes from the program to the file.",
-      "examples": "OPEN FILE(SALIDA) OUTPUT;",
+      "examples": "OPEN FILE(OUTFILE) OUTPUT;",
       "notes": "The other modes are INPUT and UPDATE.",
       "category": "PL/I",
       "deleted": false
@@ -4306,7 +4306,7 @@
       "name": "POSITION",
       "shortDescription": "Start position of an overlaid variable.",
       "longDescription": "POSITION, abbreviated POS, is used with DEFINED. It states at which character or bit of the base variable the overlaid one starts.",
-      "examples": "DECLARE FECHA CHAR(8),\n  MES CHAR(2) DEFINED(FECHA) POSITION(5);",
+      "examples": "DECLARE RUNDATE CHAR(8),\n  MONTH CHAR(2) DEFINED(RUNDATE) POSITION(5);",
       "notes": "It does not move a file cursor.",
       "category": "PL/I",
       "deleted": false
@@ -4326,7 +4326,7 @@
       "name": "PRECISION",
       "shortDescription": "Number of digits of a numeric item.",
       "longDescription": "Precision states how many digits a number has and how many are decimals. It is written in the declaration, and the PRECISION(x,p,q) function changes it in an expression.",
-      "examples": "DECLARE IMPORTE FIXED DECIMAL PRECISION(9,2);\nX = PRECISION(Y, 5, 2);",
+      "examples": "DECLARE AMOUNT FIXED DECIMAL PRECISION(9,2);\nX = PRECISION(Y, 5, 2);",
       "notes": "Usually just FIXED DEC(9,2) is written.",
       "category": "PL/I",
       "deleted": false
@@ -4356,7 +4356,7 @@
       "name": "PROCEDURE",
       "shortDescription": "Defines a procedure or function.",
       "longDescription": "PROCEDURE, abbreviated PROC, opens a named block that runs when called. With RETURNS it gives back a value and is used as a function.",
-      "examples": "DOBLE: PROCEDURE(N) RETURNS(FIXED BIN(31));\n  DECLARE N FIXED BIN(31);\n  RETURN(N * 2);\nEND DOBLE;",
+      "examples": "DOUBLE: PROCEDURE(N) RETURNS(FIXED BIN(31));\n  DECLARE N FIXED BIN(31);\n  RETURN(N * 2);\nEND DOUBLE;",
       "notes": "The main program has OPTIONS(MAIN).",
       "category": "PL/I",
       "deleted": false
@@ -4396,7 +4396,7 @@
       "name": "PUT SKIP",
       "shortDescription": "Moves to a new line before writing.",
       "longDescription": "PUT SKIP moves to a new line and then writes the data. SKIP(n) moves forward n lines.",
-      "examples": "PUT SKIP(2) LIST('FIN');",
+      "examples": "PUT SKIP(2) LIST('END');",
       "notes": "PUT PAGE moves to a new page.",
       "category": "PL/I",
       "deleted": false
@@ -4436,7 +4436,7 @@
       "name": "READ",
       "shortDescription": "Reads a whole record.",
       "longDescription": "READ reads a record from a RECORD file and places it in the INTO variable. For direct access, KEY states which record.",
-      "examples": "READ FILE(CLIENTES) INTO(REG) KEY(COD);",
+      "examples": "READ FILE(CUSTOMERS) INTO(REC) KEY(CODE);",
       "notes": "End of file is detected with ON ENDFILE.",
       "category": "PL/I",
       "deleted": false
@@ -4446,7 +4446,7 @@
       "name": "READ FILE",
       "shortDescription": "Explicit read from a file.",
       "longDescription": "READ FILE specifies that the read operation is performed on a declared file, allowing precise control over the input flow.",
-      "examples": "READ FILE(ENTRADA) INTO(REGISTRO);",
+      "examples": "READ FILE(INFILE) INTO(REC);",
       "notes": "The file must be open in INPUT mode.",
       "category": "PL/I",
       "deleted": false
@@ -4496,7 +4496,7 @@
       "name": "RECORD",
       "shortDescription": "File processed by records.",
       "longDescription": "RECORD is a file attribute. It means the file is read and written in whole records, without converting the data, using READ, WRITE, REWRITE and DELETE.",
-      "examples": "DECLARE CLIENTES FILE RECORD INPUT;",
+      "examples": "DECLARE CUSTOMERS FILE RECORD INPUT;",
       "notes": "The opposite is STREAM.",
       "category": "PL/I",
       "deleted": false
@@ -4586,7 +4586,7 @@
       "name": "RECURSIVE",
       "shortDescription": "Lets a procedure call itself.",
       "longDescription": "RECURSIVE is specified on PROCEDURE when the routine can be called again before it ends.",
-      "examples": "FACT: PROCEDURE(N) RETURNS(FIXED BIN(31)) RECURSIVE;",
+      "examples": "FACTORIAL: PROCEDURE(N) RETURNS(FIXED BIN(31)) RECURSIVE;",
       "notes": "Each call has its own copy of the automatic variables.",
       "category": "PL/I",
       "deleted": false
@@ -4605,8 +4605,8 @@
       "id": "PL/I-0216",
       "name": "REFER",
       "shortDescription": "Size stored in the structure itself.",
-      "longDescription": "REFER lets a BASED structure contain the field that holds its length or the number of elements of a table. In the example, N stores how many DATO elements there are.",
-      "examples": "DECLARE 1 TABLA BASED(P),\n  2 N FIXED BIN(31),\n  2 DATO(M REFER(N)) CHAR(10);",
+      "longDescription": "REFER lets a BASED structure contain the field that holds its length or the number of elements of a table. In the example, N stores how many ITEM elements there are.",
+      "examples": "DECLARE 1 TAB BASED(P),\n  2 N FIXED BIN(31),\n  2 ITEM(M REFER(N)) CHAR(10);",
       "notes": "When the structure is allocated, M gives the initial size and is copied into N.",
       "category": "PL/I",
       "deleted": false
@@ -4646,7 +4646,7 @@
       "name": "REPEAT",
       "shortDescription": "Repeats a string or advances a loop.",
       "longDescription": "REPEAT(x, n) returns string x repeated n+1 times: the example gives ABABAB. In a DO, REPEAT computes the next value of the control variable.",
-      "examples": "LINEA = REPEAT('AB', 2);\nDO P = CABEZA REPEAT(P->SIG) WHILE(P ^= NULL());",
+      "examples": "LINE = REPEAT('AB', 2);\nDO P = HEAD REPEAT(P->NEXT) WHILE(P ^= NULL());",
       "notes": "COPY(x, n) repeats it exactly n times.",
       "category": "PL/I",
       "deleted": false
@@ -4656,7 +4656,7 @@
       "name": "REPLACE",
       "shortDescription": "Replaces one text inside another.",
       "longDescription": "REPLACE(x, f, t) returns string x with the occurrences of f changed to t.",
-      "examples": "T = REPLACE(T, 'ANTES', 'AHORA');",
+      "examples": "T = REPLACE(T, 'BEFORE', 'AFTER');",
       "notes": "Use TRANSLATE to change individual characters.",
       "category": "PL/I",
       "deleted": false
@@ -4686,7 +4686,7 @@
       "name": "RESIGNAL",
       "shortDescription": "Passes the condition to the previous level.",
       "longDescription": "RESIGNAL ends the ON-unit and lets the same condition be handled by the ON-unit of the previous procedure.",
-      "examples": "ON ERROR BEGIN;\n  CALL REGISTRAR;\n  RESIGNAL;\nEND;",
+      "examples": "ON ERROR BEGIN;\n  CALL LOG_ERROR;\n  RESIGNAL;\nEND;",
       "notes": "It can only be used inside an ON-unit.",
       "category": "PL/I",
       "deleted": false
@@ -4706,7 +4706,7 @@
       "name": "REWRITE",
       "shortDescription": "Updates a record.",
       "longDescription": "REWRITE replaces a record in an UPDATE file. In sequential access it changes the last record read; in direct access KEY states which one.",
-      "examples": "REWRITE FILE(CLIENTES) FROM(REG);",
+      "examples": "REWRITE FILE(CUSTOMERS) FROM(REC);",
       "notes": "In sequential access the record must be read first.",
       "category": "PL/I",
       "deleted": false
@@ -4836,7 +4836,7 @@
       "name": "RIGHT",
       "shortDescription": "Right-justifies a text.",
       "longDescription": "RIGHT(x, n) returns a string of length n with x at the right end and padding on the left.",
-      "examples": "T = RIGHT(NOMBRE, 20);",
+      "examples": "T = RIGHT(NAME, 20);",
       "notes": "An optional third argument gives the padding character.",
       "category": "PL/I",
       "deleted": false
@@ -4846,7 +4846,7 @@
       "name": "LEFT",
       "shortDescription": "Left-justifies a text.",
       "longDescription": "LEFT(x, n) returns a string of length n with x at the left end and padding on the right.",
-      "examples": "T = LEFT(NOMBRE, 20, '.');",
+      "examples": "T = LEFT(NAME, 20, '.');",
       "notes": "An optional third argument gives the padding character.",
       "category": "PL/I",
       "deleted": false
@@ -4906,7 +4906,7 @@
       "name": "SEARCH",
       "shortDescription": "Finds any of several characters.",
       "longDescription": "SEARCH(x, y) returns the first position in x where any character of y appears, or 0 if there is none. The example finds the first digit.",
-      "examples": "P = SEARCH(LINEA, '0123456789');",
+      "examples": "P = SEARCH(LINE, '0123456789');",
       "notes": "Use INDEX to find a whole string.",
       "category": "PL/I",
       "deleted": false
@@ -4916,7 +4916,7 @@
       "name": "SELECT",
       "shortDescription": "Chooses between several alternatives.",
       "longDescription": "SELECT compares an expression with each WHEN and runs the first one that matches. If none matches, OTHERWISE is executed.",
-      "examples": "SELECT (TIPO);\n  WHEN ('A') CALL ALTA;\n  WHEN ('B') CALL BAJA;\n  OTHERWISE CALL ERROR_TIPO;\nEND;",
+      "examples": "SELECT (OPTYPE);\n  WHEN ('A') CALL ADD_ITEM;\n  WHEN ('B') CALL REMOVE_ITEM;\n  OTHERWISE CALL ERROR_TYPE;\nEND;",
       "notes": "Without OTHERWISE, the ERROR condition is raised when nothing matches.",
       "category": "PL/I",
       "deleted": false
@@ -4946,7 +4946,7 @@
       "name": "SET",
       "shortDescription": "Stores the address of the data in a pointer.",
       "longDescription": "SET is used in READ, LOCATE, ALLOCATE and FETCH. It places in a pointer the address of the record or of the storage obtained.",
-      "examples": "READ FILE(CLIENTES) SET(P);",
+      "examples": "READ FILE(CUSTOMERS) SET(P);",
       "notes": "Values are assigned with the = sign, without SET.",
       "category": "PL/I",
       "deleted": false
@@ -5006,7 +5006,7 @@
       "name": "SIZE",
       "shortDescription": "Bytes of a variable and the SIZE condition.",
       "longDescription": "SIZE(x) returns the number of bytes a variable occupies. In addition, the SIZE condition is raised when an assignment loses leading digits.",
-      "examples": "N = SIZE(REGISTRO);\n(SIZE): TOTAL = A * B;",
+      "examples": "N = SIZE(REC);\n(SIZE): TOTAL = A * B;",
       "notes": "The condition is disabled unless the (SIZE): prefix is coded.",
       "category": "PL/I",
       "deleted": false
@@ -5106,7 +5106,7 @@
       "name": "STREAM",
       "shortDescription": "File processed as a character stream.",
       "longDescription": "STREAM is a file attribute. Data is read and written with GET and PUT, which convert it between characters and the type of each variable.",
-      "examples": "DECLARE SALIDA FILE STREAM OUTPUT PRINT;",
+      "examples": "DECLARE OUTFILE FILE STREAM OUTPUT PRINT;",
       "notes": "The opposite is RECORD. STREAM is the default.",
       "category": "PL/I",
       "deleted": false
@@ -5116,7 +5116,7 @@
       "name": "STRING",
       "shortDescription": "Joins the fields of a structure.",
       "longDescription": "STRING(x) returns all the elements of a structure or array as a single string. Separately, the STRING option of GET and PUT reads from or writes to a variable instead of a file.",
-      "examples": "LINEA = STRING(REGISTRO);\nGET STRING(LINEA) EDIT(N) (F(5));",
+      "examples": "LINE = STRING(REC);\nGET STRING(LINE) EDIT(N) (F(5));",
       "notes": "It is not a data type; strings are declared with CHAR.",
       "category": "PL/I",
       "deleted": false
@@ -5126,7 +5126,7 @@
       "name": "VARYING",
       "shortDescription": "Variable-length string.",
       "longDescription": "VARYING, abbreviated VAR, makes the string keep its current length, up to the declared maximum. A two-byte prefix holds that length.",
-      "examples": "DECLARE TEXTO CHAR(100) VARYING;",
+      "examples": "DECLARE TEXT CHAR(100) VARYING;",
       "notes": "It is equivalent to a DB2 VARCHAR.",
       "category": "PL/I",
       "deleted": false
@@ -5136,7 +5136,7 @@
       "name": "STRUCTURE",
       "shortDescription": "Set of fields with levels.",
       "longDescription": "A structure groups fields by means of level numbers. DEFINE STRUCTURE creates a structure type that can be reused.",
-      "examples": "DECLARE 1 CLIENTE,\n  2 CODIGO FIXED DEC(5),\n  2 NOMBRE CHAR(30);",
+      "examples": "DECLARE 1 CUSTOMER,\n  2 CODE FIXED DEC(5),\n  2 NAME CHAR(30);",
       "notes": "In an ordinary declaration the levels are enough; the word STRUCTURE is not written.",
       "category": "PL/I",
       "deleted": false
@@ -5226,7 +5226,7 @@
       "name": "TASK",
       "shortDescription": "Variable that identifies a thread.",
       "longDescription": "The TASK attribute declares a variable with the information of a thread created with ATTACH. It is used to wait for it or cancel it.",
-      "examples": "DECLARE T1 TASK;\nATTACH PROCESO THREAD(T1);",
+      "examples": "DECLARE T1 TASK;\nATTACH WORKER THREAD(T1);",
       "notes": "WAIT THREAD(T1) waits for it to finish.",
       "category": "PL/I",
       "deleted": false
@@ -5256,7 +5256,7 @@
       "name": "THREAD",
       "shortDescription": "Names the thread being handled.",
       "longDescription": "THREAD names the TASK variable associated with a thread. It is used in ATTACH to create it, in WAIT to wait for it, in CANCEL to cancel it and in DETACH to release it.",
-      "examples": "ATTACH PROCESO THREAD(T1);\nWAIT THREAD(T1);",
+      "examples": "ATTACH WORKER THREAD(T1);\nWAIT THREAD(T1);",
       "notes": "It is not a variable attribute.",
       "category": "PL/I",
       "deleted": false
@@ -5326,7 +5326,7 @@
       "name": "TYPE",
       "shortDescription": "Declares with a defined type.",
       "longDescription": "TYPE declares a variable with a type previously created with DEFINE ALIAS, DEFINE STRUCTURE or DEFINE ORDINAL.",
-      "examples": "DEFINE ALIAS NOMBRE CHAR(30) VARYING;\nDECLARE CLIENTE TYPE NOMBRE;",
+      "examples": "DEFINE ALIAS NAME CHAR(30) VARYING;\nDECLARE CUSTOMER TYPE NAME;",
       "notes": "The type must be defined before it is used.",
       "category": "PL/I",
       "deleted": false
@@ -5336,7 +5336,7 @@
       "name": "UNION",
       "shortDescription": "Fields that share storage.",
       "longDescription": "UNION makes the members of a structure occupy the same storage, so the same data can be viewed in different formats.",
-      "examples": "DECLARE 1 DATO UNION,\n  2 NUMERO FIXED BIN(31),\n  2 BYTES CHAR(4);",
+      "examples": "DECLARE 1 ITEM UNION,\n  2 NUMBER FIXED BIN(31),\n  2 BYTES CHAR(4);",
       "notes": "It is equivalent to REDEFINES in COBOL.",
       "category": "PL/I",
       "deleted": false
@@ -5376,7 +5376,7 @@
       "name": "UPDATE",
       "shortDescription": "File for reading and writing.",
       "longDescription": "UPDATE is an attribute of RECORD files. It allows records to be read and also changed or deleted with REWRITE and DELETE.",
-      "examples": "OPEN FILE(CLIENTES) UPDATE;",
+      "examples": "OPEN FILE(CUSTOMERS) UPDATE;",
       "notes": "It is not a statement; REWRITE is the one that changes data.",
       "category": "PL/I",
       "deleted": false
@@ -5416,7 +5416,7 @@
       "name": "VALUE",
       "shortDescription": "Named constant.",
       "longDescription": "VALUE in a declaration defines a named constant. Its value cannot change during execution.",
-      "examples": "DECLARE IVA FIXED DEC(3,2) VALUE(0.21);",
+      "examples": "DECLARE TAX FIXED DEC(3,2) VALUE(0.21);",
       "notes": "Use INITIAL for an initial value that can be changed.",
       "category": "PL/I",
       "deleted": false
@@ -5426,7 +5426,7 @@
       "name": "VARIABLE",
       "shortDescription": "Variable of file, entry or label type.",
       "longDescription": "VARIABLE is used with FILE, ENTRY or LABEL. It states that the name is not a specific file, entry or label, but a variable to which they are assigned.",
-      "examples": "DECLARE F FILE VARIABLE;\nF = ENTRADA;",
+      "examples": "DECLARE F FILE VARIABLE;\nF = INFILE;",
       "notes": "In other declarations it is not needed and is ignored.",
       "category": "PL/I",
       "deleted": false
@@ -5446,7 +5446,7 @@
       "name": "WHEN",
       "shortDescription": "Alternative of a SELECT.",
       "longDescription": "WHEN gives a value or condition inside SELECT and the action to run if it matches. It accepts several values separated by commas.",
-      "examples": "SELECT;\n  WHEN (N < 0) CALL NEGATIVO;\n  OTHERWISE CALL RESTO;\nEND;",
+      "examples": "SELECT;\n  WHEN (N < 0) CALL NEGATIVE;\n  OTHERWISE CALL NOT_NEGATIVE;\nEND;",
       "notes": "Only the first matching WHEN is executed.",
       "category": "PL/I",
       "deleted": false
@@ -5466,7 +5466,7 @@
       "name": "WRITE",
       "shortDescription": "Writes a whole record.",
       "longDescription": "WRITE writes to a RECORD file the contents of the variable named in FROM, without converting the data.",
-      "examples": "WRITE FILE(SALIDA) FROM(REGISTRO);",
+      "examples": "WRITE FILE(OUTFILE) FROM(REC);",
       "notes": "For keyed files, KEYFROM is added.",
       "category": "PL/I",
       "deleted": false
@@ -5486,7 +5486,7 @@
       "name": "DEFINE DATA",
       "shortDescription": "Starts the data definition",
       "longDescription": "Opens the section where variables, parameters, and structures used by the Natural object are declared.",
-      "examples": "DEFINE DATA LOCAL\n1 #NOMBRE (A20)\n1 #IMPORTE (P9.2)\nEND-DEFINE",
+      "examples": "DEFINE DATA LOCAL\n1 #NAME (A20)\n1 #AMOUNT (P9.2)\nEND-DEFINE",
       "notes": "The data section must be closed with END-DEFINE.",
       "category": "NATURAL",
       "deleted": false
@@ -5496,7 +5496,7 @@
       "name": "LOCAL",
       "shortDescription": "Declares local data",
       "longDescription": "Declares variables local to the current Natural object.",
-      "examples": "DEFINE DATA LOCAL\n1 #CONTADOR (I4)\nEND-DEFINE",
+      "examples": "DEFINE DATA LOCAL\n1 #COUNTER (I4)\nEND-DEFINE",
       "notes": "Typically used for work variables.",
       "category": "NATURAL",
       "deleted": false
@@ -5506,7 +5506,7 @@
       "name": "GLOBAL",
       "shortDescription": "Declares global data",
       "longDescription": "Declares global data shared across Natural contexts that use the corresponding global area.",
-      "examples": "DEFINE DATA GLOBAL\n1 #USUARIO (A20)\nEND-DEFINE",
+      "examples": "DEFINE DATA GLOBAL\n1 #USER (A20)\nEND-DEFINE",
       "notes": "Scope depends on the execution context.",
       "category": "NATURAL",
       "deleted": false
@@ -5516,7 +5516,7 @@
       "name": "PARAMETER",
       "shortDescription": "Defines parameters",
       "longDescription": "Declares the interface parameters of a Natural object, such as a subprogram called with CALLNAT.",
-      "examples": "DEFINE DATA PARAMETER\n1 #CLIENTE (A10)\nEND-DEFINE",
+      "examples": "DEFINE DATA PARAMETER\n1 #CUSTOMER (A10)\nEND-DEFINE",
       "notes": "Order and formats must match between caller and called object.",
       "category": "NATURAL",
       "deleted": false
@@ -5536,7 +5536,7 @@
       "name": "A",
       "shortDescription": "Alphanumeric format",
       "longDescription": "Represents alphanumeric data, such as names, codes, and texts.",
-      "examples": "1 #NOMBRE (A30)",
+      "examples": "1 #NAME (A30)",
       "notes": "The length is specified in parentheses.",
       "category": "NATURAL",
       "deleted": false
@@ -5546,7 +5546,7 @@
       "name": "N",
       "shortDescription": "Numeric format",
       "longDescription": "Represents unsigned numeric values according to the Natural format definition.",
-      "examples": "1 #CANTIDAD (N5)",
+      "examples": "1 #QUANTITY (N5)",
       "notes": "Select length and format according to the required range.",
       "category": "NATURAL",
       "deleted": false
@@ -5556,7 +5556,7 @@
       "name": "P",
       "shortDescription": "Packed numeric format",
       "longDescription": "Represents packed numeric values and can specify decimal positions.",
-      "examples": "1 #PRECIO (P7.2)",
+      "examples": "1 #PRICE (P7.2)",
       "notes": "Typically used in business calculations.",
       "category": "NATURAL",
       "deleted": false
@@ -5566,7 +5566,7 @@
       "name": "I",
       "shortDescription": "Integer format",
       "longDescription": "Represents binary integer values.",
-      "examples": "1 #CONTADOR (I4)",
+      "examples": "1 #COUNTER (I4)",
       "notes": "Consider the range supported by the length.",
       "category": "NATURAL",
       "deleted": false
@@ -5576,7 +5576,7 @@
       "name": "L",
       "shortDescription": "Logical format",
       "longDescription": "Represents logical values, true or false.",
-      "examples": "1 #ENCONTRADO (L)\n#ENCONTRADO := TRUE",
+      "examples": "1 #FOUND (L)\n#FOUND := TRUE",
       "notes": "Can be used directly in conditions.",
       "category": "NATURAL",
       "deleted": false
@@ -5586,7 +5586,7 @@
       "name": "DEFINE WORK FILE",
       "shortDescription": "Defines a work file",
       "longDescription": "Configures a work file for input or output operations.",
-      "examples": "DEFINE WORK FILE 1 'salida.txt'",
+      "examples": "DEFINE WORK FILE 1 'output.txt'",
       "notes": "Path and configuration depend on the environment.",
       "category": "NATURAL",
       "deleted": false
@@ -5636,7 +5636,7 @@
       "name": "STORE",
       "shortDescription": "Inserts a record",
       "longDescription": "Creates a new record in the specified data view.",
-      "examples": "STORE EMPLOYEES\n  NAME := 'ANA'\n  DEPARTMENT := 'DEV'\nEND-STORE",
+      "examples": "STORE EMPLOYEES\n  NAME := 'ANN'\n  DEPARTMENT := 'DEV'\nEND-STORE",
       "notes": "Respects mandatory fields and integrity rules.",
       "category": "NATURAL",
       "deleted": false
@@ -5686,7 +5686,7 @@
       "name": "CALLNAT",
       "shortDescription": "Calls a subprogram",
       "longDescription": "Invokes a Natural subprogram and allows parameter exchange.",
-      "examples": "CALLNAT 'SUBPROG' #CLIENTE #TOTAL",
+      "examples": "CALLNAT 'SUBPROG' #CUSTOMER #TOTAL",
       "notes": "Name and parameter interface must match.",
       "category": "NATURAL",
       "deleted": false
@@ -5696,7 +5696,7 @@
       "name": "PERFORM",
       "shortDescription": "Executes a subroutine",
       "longDescription": "Transfers control to a subroutine defined within the same Natural object.",
-      "examples": "PERFORM MOSTRAR-MENSAJE",
+      "examples": "PERFORM SHOW-MESSAGE",
       "notes": "The subroutine is declared with DEFINE SUBROUTINE.",
       "category": "NATURAL",
       "deleted": false
@@ -5706,7 +5706,7 @@
       "name": "DEFINE SUBROUTINE",
       "shortDescription": "Defines a subroutine",
       "longDescription": "Starts the definition of a local routine callable via PERFORM.",
-      "examples": "DEFINE SUBROUTINE MOSTRAR-MENSAJE\n  DISPLAY 'HOLA'\nEND-SUBROUTINE",
+      "examples": "DEFINE SUBROUTINE SHOW-MESSAGE\n  DISPLAY 'HELLO'\nEND-SUBROUTINE",
       "notes": "The name must match the call.",
       "category": "NATURAL",
       "deleted": false
@@ -5736,7 +5736,7 @@
       "name": "IF",
       "shortDescription": "Evaluates a condition",
       "longDescription": "Executes statements based on the result of a logical condition.",
-      "examples": "IF #IMPORTE > 100\n  DISPLAY 'ALTO'\nELSE\n  DISPLAY 'NORMAL'\nEND-IF",
+      "examples": "IF #AMOUNT > 100\n  DISPLAY 'HIGH'\nELSE\n  DISPLAY 'NORMAL'\nEND-IF",
       "notes": "END-IF delimits the conditional block.",
       "category": "NATURAL",
       "deleted": false
@@ -5746,7 +5746,7 @@
       "name": "DECIDE ON FIRST VALUE OF",
       "shortDescription": "Selects an alternative",
       "longDescription": "Compares an expression against alternative values and executes the corresponding branch.",
-      "examples": "DECIDE ON FIRST VALUE OF #OPCION\n  VALUE 'A' DISPLAY 'ALTA'\n  VALUE 'B' DISPLAY 'BAJA'\nEND-DECIDE",
+      "examples": "DECIDE ON FIRST VALUE OF #OPTION\n  VALUE 'A' DISPLAY 'ADD'\n  VALUE 'B' DISPLAY 'REMOVE'\nEND-DECIDE",
       "notes": "Verify syntax supported by the Natural version.",
       "category": "NATURAL",
       "deleted": false
@@ -5766,7 +5766,7 @@
       "name": "REPEAT",
       "shortDescription": "Repeats a block",
       "longDescription": "Repeatedly executes statements until the exit condition is met.",
-      "examples": "REPEAT\n  ADD 1 TO #CONTADOR\nUNTIL #CONTADOR = 5",
+      "examples": "REPEAT\n  ADD 1 TO #COUNTER\nUNTIL #COUNTER = 5",
       "notes": "Ensure that the exit condition can be reached.",
       "category": "NATURAL",
       "deleted": false
@@ -5776,7 +5776,7 @@
       "name": "INPUT",
       "shortDescription": "Requests data",
       "longDescription": "Defines an interactive screen for the user to enter values.",
-      "examples": "INPUT 'Código:' #CODIGO",
+      "examples": "INPUT 'Code:' #CODE",
       "notes": "Display options depend on syntax and environment.",
       "category": "NATURAL",
       "deleted": false
@@ -5786,7 +5786,7 @@
       "name": "DISPLAY",
       "shortDescription": "Displays data",
       "longDescription": "Presents values on screen, often in list or tabular format.",
-      "examples": "DISPLAY 'CLIENTE' #CLIENTE 'TOTAL' #TOTAL",
+      "examples": "DISPLAY 'CUSTOMER' #CUSTOMER 'TOTAL' #TOTAL",
       "notes": "Display depends on output attributes.",
       "category": "NATURAL",
       "deleted": false
@@ -5816,7 +5816,7 @@
       "name": "FETCH RETURN",
       "shortDescription": "Executes another object with return",
       "longDescription": "Transfers control to another Natural object while preserving the corresponding return flow.",
-      "examples": "FETCH RETURN 'CONSULTA'",
+      "examples": "FETCH RETURN 'INQUIRY'",
       "notes": "Useful in navigation between interactive programs.",
       "category": "NATURAL",
       "deleted": false
@@ -5826,7 +5826,7 @@
       "name": "RESET",
       "shortDescription": "Initializes variables",
       "longDescription": "Assigns initial values to the specified variables.",
-      "examples": "RESET #CONTADOR #NOMBRE",
+      "examples": "RESET #COUNTER #NAME",
       "notes": "Check initial values for the formats used.",
       "category": "NATURAL",
       "deleted": false
@@ -5836,7 +5836,7 @@
       "name": "MOVE",
       "shortDescription": "Transfers a value",
       "longDescription": "Assigns a value to a target variable applying Natural conversion rules.",
-      "examples": "MOVE 'ABC' TO #TEXTO",
+      "examples": "MOVE 'ABC' TO #TEXT",
       "notes": "Target format affects padding or conversion.",
       "category": "NATURAL",
       "deleted": false
@@ -5846,7 +5846,7 @@
       "name": "COMPUTE",
       "shortDescription": "Calculates an expression",
       "longDescription": "Evaluates an arithmetic expression and assigns the result to a variable.",
-      "examples": "COMPUTE #TOTAL = #PRECIO * #CANTIDAD",
+      "examples": "COMPUTE #TOTAL = #PRICE * #QUANTITY",
       "notes": "Check precision and target capacity.",
       "category": "NATURAL",
       "deleted": false
@@ -5856,7 +5856,7 @@
       "name": "ADD",
       "shortDescription": "Adds a value",
       "longDescription": "Increments a numeric variable by the specified amount.",
-      "examples": "ADD 1 TO #CONTADOR",
+      "examples": "ADD 1 TO #COUNTER",
       "notes": "Consider field range.",
       "category": "NATURAL",
       "deleted": false
@@ -5866,7 +5866,7 @@
       "name": "SUBTRACT",
       "shortDescription": "Subtracts a value",
       "longDescription": "Subtracts an amount from another according to specified operands.",
-      "examples": "SUBTRACT #DESCUENTO FROM #TOTAL",
+      "examples": "SUBTRACT #DISCOUNT FROM #TOTAL",
       "notes": "Check operand order.",
       "category": "NATURAL",
       "deleted": false
@@ -5876,7 +5876,7 @@
       "name": "EXAMINE",
       "shortDescription": "Examines a string",
       "longDescription": "Searches, counts, or replaces occurrences of characters or strings based on specified options.",
-      "examples": "EXAMINE #TEXTO FOR 'A' GIVING NUMBER #CUENTA",
+      "examples": "EXAMINE #TEXT FOR 'A' GIVING NUMBER #COUNT",
       "notes": "Syntax depends on the required operation.",
       "category": "NATURAL",
       "deleted": false
@@ -5886,7 +5886,7 @@
       "name": "SEPARATE",
       "shortDescription": "Splits a string",
       "longDescription": "Splits an input string into target fields.",
-      "examples": "SEPARATE #LINEA INTO #CAMPO1 #CAMPO2",
+      "examples": "SEPARATE #LINE INTO #FIELD1 #FIELD2",
       "notes": "Ensure target fields have sufficient length.",
       "category": "NATURAL",
       "deleted": false
@@ -5896,7 +5896,7 @@
       "name": "COMPRESS",
       "shortDescription": "Combines values into a string",
       "longDescription": "Concatenates values and literals into an output string.",
-      "examples": "COMPRESS #NOMBRE #APELLIDO INTO #NOMBRE-COMPLETO",
+      "examples": "COMPRESS #NAME #SURNAME INTO #FULL-NAME",
       "notes": "Control target length and separation options.",
       "category": "NATURAL",
       "deleted": false
@@ -5906,7 +5906,7 @@
       "name": "REDEFINE",
       "shortDescription": "Defines an alternative data view",
       "longDescription": "Allows interpreting an already declared storage area through another structure.",
-      "examples": "1 #FECHA-RAW (A8)\n1 REDEFINE #FECHA-RAW\n  2 #ANIO (A4)\n  2 #MES (A2)\n  2 #DIA (A2)",
+      "examples": "1 #DATE-RAW (A8)\n1 REDEFINE #DATE-RAW\n  2 #YEAR (A4)\n  2 #MONTH (A2)\n  2 #DAY (A2)",
       "notes": "Redefined fields share storage.",
       "category": "NATURAL",
       "deleted": false
@@ -5976,7 +5976,7 @@
       "name": "INTEGER",
       "shortDescription": "Declares integer variables",
       "longDescription": "Specifies that a variable or array will store whole numbers with no decimal part. The precision or number of bytes can be adjusted with the KIND parameter.",
-      "examples": "INTEGER :: CONTADOR\nINTEGER(KIND=8) :: CONTADOR_GRANDE",
+      "examples": "INTEGER :: COUNTER\nINTEGER(KIND=8) :: BIG_COUNTER",
       "notes": "By default it usually takes 4 bytes (32 bits) in most modern compilers.",
       "category": "FORTRAN",
       "deleted": false
@@ -5986,7 +5986,7 @@
       "name": "REAL",
       "shortDescription": "Declares floating-point variables",
       "longDescription": "Declares numeric variables with a fractional part or in scientific notation. As with INTEGER, the KIND parameter allows single, double, or quadruple precision to be defined.",
-      "examples": "REAL :: PI = 3.14159\nREAL(KIND=8) :: PRECISION_DOBLE",
+      "examples": "REAL :: PI = 3.14159\nREAL(KIND=8) :: DOUBLE_PREC",
       "notes": "KIND=8 is usually equivalent to the old DOUBLE PRECISION declaration.",
       "category": "FORTRAN",
       "deleted": false
@@ -5996,7 +5996,7 @@
       "name": "CHARACTER",
       "shortDescription": "Declares character strings or text",
       "longDescription": "Defines text fields of fixed or assumed length. The LEN parameter determines the maximum number of characters the variable can hold.",
-      "examples": "CHARACTER(LEN=30) :: NOMBRE\nCHARACTER(LEN=*) :: TEXTO_GENERICO",
+      "examples": "CHARACTER(LEN=30) :: NAME\nCHARACTER(LEN=*) :: ANY_TEXT",
       "notes": "If LEN is not specified, the default length is 1 character.",
       "category": "FORTRAN",
       "deleted": false
@@ -6006,7 +6006,7 @@
       "name": "LOGICAL",
       "shortDescription": "Declares Boolean variables",
       "longDescription": "Defines variables that can only take the logical values .TRUE. or .FALSE. They are mainly used to evaluate conditions and control program flow.",
-      "examples": "LOGICAL :: ES_VALIDO\nES_VALIDO = .TRUE.",
+      "examples": "LOGICAL :: IS_VALID\nIS_VALID = .TRUE.",
       "notes": "Boolean literals in Fortran always have periods at the beginning and end.",
       "category": "FORTRAN",
       "deleted": false
@@ -6016,7 +6016,7 @@
       "name": "DIMENSION",
       "shortDescription": "Specifies the size and shape of arrays",
       "longDescription": "Allows the dimensions of an array (vector, matrix, or multidimensional) to be defined. It can be used as an attribute within the variable declaration or as a separate statement.",
-      "examples": "REAL, DIMENSION(10, 10) :: MATRIZ\nINTEGER :: VECTOR(100)",
+      "examples": "REAL, DIMENSION(10, 10) :: MATRIX\nINTEGER :: VECTOR(100)",
       "notes": "In Fortran, array indexes start at 1 by default, unless otherwise specified.",
       "category": "FORTRAN",
       "deleted": false
@@ -6026,7 +6026,7 @@
       "name": "ALLOCATABLE",
       "shortDescription": "Declares dynamic arrays in memory",
       "longDescription": "Specifies that memory for an array is not allocated at compile time, but dynamically during execution by means of the ALLOCATE statement.",
-      "examples": "REAL, ALLOCATABLE :: DATOS(:)\nALLOCATE(DATOS(100))",
+      "examples": "REAL, ALLOCATABLE :: ITEMS(:)\nALLOCATE(ITEMS(100))",
       "notes": "It helps manage RAM efficiently when the size of the data varies.",
       "category": "FORTRAN",
       "deleted": false
@@ -6036,7 +6036,7 @@
       "name": "IF",
       "shortDescription": "Evaluates logical conditions",
       "longDescription": "Executes blocks of code based on the result of a Boolean expression. It can be written on a single line or as complex blocks with ELSEIF and ELSE.",
-      "examples": "IF (VALOR > 100) THEN\n  PRINT *, 'HIGH'\nELSE\n  PRINT *, 'NORMAL'\nEND IF",
+      "examples": "IF (AMOUNT > 100) THEN\n  PRINT *, 'HIGH'\nELSE\n  PRINT *, 'NORMAL'\nEND IF",
       "notes": "The THEN clause is required when the block structure is used.",
       "category": "FORTRAN",
       "deleted": false
@@ -6056,7 +6056,7 @@
       "name": "SELECT CASE",
       "shortDescription": "Multiple selection based on the value of a scalar",
       "longDescription": "Conditional structure that evaluates an expression and executes the block of code for the matching case. Equivalent to switch/case in other languages.",
-      "examples": "SELECT CASE (OPCION)\n  CASE (1)\n    PRINT *, 'OPTION 1'\n  CASE DEFAULT\n    PRINT *, 'OTHER OPTION'\nEND SELECT",
+      "examples": "SELECT CASE (OPTION)\n  CASE (1)\n    PRINT *, 'OPTION 1'\n  CASE DEFAULT\n    PRINT *, 'OTHER OPTION'\nEND SELECT",
       "notes": "Ranges of values can be evaluated using the syntax CASE (1:5).",
       "category": "FORTRAN",
       "deleted": false
@@ -6066,7 +6066,7 @@
       "name": "SUBROUTINE",
       "shortDescription": "Defines a procedure or subroutine",
       "longDescription": "Modular program unit that performs specific tasks. Unlike FUNCTION, it does not return a value directly in its name; inputs and outputs are handled through arguments.",
-      "examples": "SUBROUTINE CALCULAR(A, B, RES)\n  REAL, INTENT(IN) :: A, B\n  REAL, INTENT(OUT) :: RES\n  RES = A + B\nEND SUBROUTINE CALCULAR",
+      "examples": "SUBROUTINE CALCULATE(A, B, RES)\n  REAL, INTENT(IN) :: A, B\n  REAL, INTENT(OUT) :: RES\n  RES = A + B\nEND SUBROUTINE CALCULATE",
       "notes": "It must be invoked with the CALL statement.",
       "category": "FORTRAN",
       "deleted": false
@@ -6076,7 +6076,7 @@
       "name": "FUNCTION",
       "shortDescription": "Defines an executable block that returns a value",
       "longDescription": "Modular block designed to perform calculations and return a single value assigned to its own name. It is evaluated within numeric or logical expressions.",
-      "examples": "FUNCTION CUADRADO(X) RESULT(RES)\n  REAL, INTENT(IN) :: X\n  REAL :: RES\n  RES = X * X\nEND FUNCTION CUADRADO",
+      "examples": "FUNCTION SQUARE(X) RESULT(RES)\n  REAL, INTENT(IN) :: X\n  REAL :: RES\n  RES = X * X\nEND FUNCTION SQUARE",
       "notes": "Using the RESULT clause to explicitly specify the name of the returned value is recommended.",
       "category": "FORTRAN",
       "deleted": false
@@ -6086,7 +6086,7 @@
       "name": "MODULE",
       "shortDescription": "Encapsulates variables, types, and procedures",
       "longDescription": "Structural unit of modern Fortran that groups data definitions, TYPE structures, and subprograms. It is the basis of modular design and object orientation in the language.",
-      "examples": "MODULE MI_MODULO\n  IMPLICIT NONE\n  REAL, PARAMETER :: PI = 3.14159\nEND MODULE MI_MODULO",
+      "examples": "MODULE MY_MODULE\n  IMPLICIT NONE\n  REAL, PARAMETER :: PI = 3.14159\nEND MODULE MY_MODULE",
       "notes": "Modules must be compiled before the programs or files that use them.",
       "category": "FORTRAN",
       "deleted": false
@@ -6096,7 +6096,7 @@
       "name": "USE",
       "shortDescription": "Imports a module into the current scope",
       "longDescription": "Provides access to the public variables, data types, interfaces, and procedures declared within a specific MODULE.",
-      "examples": "PROGRAM TEST\n  USE MI_MODULO\n  IMPLICIT NONE\n  PRINT *, PI\nEND PROGRAM TEST",
+      "examples": "PROGRAM TEST\n  USE MY_MODULE\n  IMPLICIT NONE\n  PRINT *, PI\nEND PROGRAM TEST",
       "notes": "The USE statement must be placed right at the beginning, before IMPLICIT NONE.",
       "category": "FORTRAN",
       "deleted": false
@@ -6106,7 +6106,7 @@
       "name": "OPEN",
       "shortDescription": "Opens or connects an external file",
       "longDescription": "Associates a physical file on disk with a logical unit number (UNIT) in order to perform read or write operations.",
-      "examples": "OPEN(UNIT=10, FILE='datos.txt', STATUS='OLD', ACTION='READ')",
+      "examples": "OPEN(UNIT=10, FILE='data.txt', STATUS='OLD', ACTION='READ')",
       "notes": "It is advisable to check the result of the open using the IOSTAT parameter.",
       "category": "FORTRAN",
       "deleted": false
@@ -6116,7 +6116,7 @@
       "name": "READ",
       "shortDescription": "Reads data from a file or standard input",
       "longDescription": "Transfers information from an input unit (keyboard or file) to the variables specified in the statement.",
-      "examples": "READ(*, *) VARIABLE\nREAD(UNIT=10, FMT=100) VALOR1, VALOR2",
+      "examples": "READ(*, *) VARIABLE\nREAD(UNIT=10, FMT=100) VALUE1, VALUE2",
       "notes": "The use of asterisks, READ(*, *), indicates reading from standard input with free format.",
       "category": "FORTRAN",
       "deleted": false
@@ -6126,7 +6126,7 @@
       "name": "WRITE",
       "shortDescription": "Writes data to a file or screen",
       "longDescription": "Sends the values of variables or literals to a logical output unit (screen or disk file).",
-      "examples": "WRITE(*, *) 'MESSAGE'\nWRITE(UNIT=10, FMT='(F8.2)') IMPORTE",
+      "examples": "WRITE(*, *) 'MESSAGE'\nWRITE(UNIT=10, FMT='(F8.2)') AMOUNT",
       "notes": "Unlike PRINT, WRITE allows the destination unit to be specified flexibly.",
       "category": "FORTRAN",
       "deleted": false
@@ -6146,7 +6146,7 @@
       "name": "COMMON",
       "shortDescription": "Defines shared memory blocks",
       "longDescription": "Legacy statement used to share variables globally among different program units without passing them as parameters. Obsolete in modern Fortran.",
-      "examples": "COMMON /BLOQUE_DATOS/ X, Y, Z",
+      "examples": "COMMON /DATA_BLOCK/ X, Y, Z",
       "notes": "Its use is not recommended in modern code; it should be replaced by variables within a MODULE.",
       "category": "FORTRAN",
       "deleted": false
@@ -6166,7 +6166,7 @@
       "name": "FORMAT",
       "shortDescription": "Specifies the explicit input/output format",
       "longDescription": "Defines the exact rules for alignment, field width, decimal positions, and layout when reading and writing text or numbers.",
-      "examples": "100 FORMAT(I5, 2X, F10.4)\nWRITE(*, 100) CONTADOR, TOTAL",
+      "examples": "100 FORMAT(I5, 2X, F10.4)\nWRITE(*, 100) COUNTER, TOTAL",
       "notes": "Format editors include I (integer), F (real), A (text), and X (blank space).",
       "category": "FORTRAN",
       "deleted": false
@@ -6196,8 +6196,8 @@
       "name": "TYPE",
       "shortDescription": "Defines derived/structured data types",
       "longDescription": "Allows the programmer to create custom data structures by grouping several variables of different types under a single name. Equivalent to struct in C.",
-      "examples": "TYPE :: EMPLEADO\n  CHARACTER(LEN=50) :: NOMBRE\n  INTEGER :: ID\n  REAL :: SALARIO\nEND TYPE EMPLEADO",
-      "notes": "The components of a structured variable are accessed with the % operator (e.g. MI_EMP%NOMBRE).",
+      "examples": "TYPE :: EMPLOYEE\n  CHARACTER(LEN=50) :: NAME\n  INTEGER :: ID\n  REAL :: SALARY\nEND TYPE EMPLOYEE",
+      "notes": "The components of a structured variable are accessed with the % operator (e.g. MY_EMP%NAME).",
       "category": "FORTRAN",
       "deleted": false
     },
@@ -6216,7 +6216,7 @@
       "name": "INTERFACE",
       "shortDescription": "Defines the interface of a procedure",
       "longDescription": "Specifies the explicit interface block for functions or subroutines, allowing procedure overloading, passing procedures as arguments, or interoperability with C.",
-      "examples": "INTERFACE\n  SUBROUTINE Procesar(x)\n    REAL, INTENT(INOUT) :: x\n  END SUBROUTINE Procesar\nEND INTERFACE",
+      "examples": "INTERFACE\n  SUBROUTINE Process(x)\n    REAL, INTENT(INOUT) :: x\n  END SUBROUTINE Process\nEND INTERFACE",
       "notes": "It is mandatory for procedures with optional arguments or assumed-shape arrays.",
       "category": "FORTRAN",
       "deleted": false
@@ -6226,7 +6226,7 @@
       "name": "ALLOCATE",
       "shortDescription": "Allocates dynamic memory",
       "longDescription": "Reserves memory at run time for arrays or pointers declared with the ALLOCATABLE or POINTER attribute.",
-      "examples": "REAL, ALLOCATABLE :: matriz(:,:)\nALLOCATE(matriz(100, 100), STAT=st)",
+      "examples": "REAL, ALLOCATABLE :: matrix(:,:)\nALLOCATE(matrix(100, 100), STAT=st)",
       "notes": "Using the STAT parameter to capture possible allocation errors is recommended.",
       "category": "FORTRAN",
       "deleted": false
@@ -6236,7 +6236,7 @@
       "name": "DEALLOCATE",
       "shortDescription": "Releases dynamic memory",
       "longDescription": "Releases the memory previously allocated to a dynamic array or pointer with ALLOCATE.",
-      "examples": "IF (ALLOCATED(matriz)) THEN\n  DEALLOCATE(matriz)\nEND IF",
+      "examples": "IF (ALLOCATED(matrix)) THEN\n  DEALLOCATE(matrix)\nEND IF",
       "notes": "It prevents memory leaks by releasing resources that are no longer used.",
       "category": "FORTRAN",
       "deleted": false
@@ -6246,7 +6246,7 @@
       "name": "POINTER",
       "shortDescription": "Declares a variable as a pointer",
       "longDescription": "Specifies that a variable or array will act as a pointer that can point to a target (TARGET) or to dynamic memory.",
-      "examples": "REAL, POINTER :: ptr(:)\nREAL, TARGET :: datos(10)\nptr => datos",
+      "examples": "REAL, POINTER :: ptr(:)\nREAL, TARGET :: items(10)\nptr => items",
       "notes": "Pointers are assigned using the pointer operator =>.",
       "category": "FORTRAN",
       "deleted": false
@@ -6256,7 +6256,7 @@
       "name": "TARGET",
       "shortDescription": "Specifies a target for a pointer",
       "longDescription": "Attribute required for a variable or array to be pointed to by a pointer declared with POINTER.",
-      "examples": "INTEGER, TARGET :: valor\nINTEGER, POINTER :: p\np => valor",
+      "examples": "INTEGER, TARGET :: value\nINTEGER, POINTER :: p\np => value",
       "notes": "Variables without the TARGET attribute cannot be assigned to pointers.",
       "category": "FORTRAN",
       "deleted": false
@@ -6266,7 +6266,7 @@
       "name": "INQUIRE",
       "shortDescription": "Queries properties of files or units",
       "longDescription": "Obtains run-time information about the status of an input/output unit or the properties of a physical file.",
-      "examples": "LOGICAL :: existe\nINQUIRE(FILE='datos.txt', EXIST=existe)",
+      "examples": "LOGICAL :: found\nINQUIRE(FILE='data.txt', EXIST=found)",
       "notes": "It allows you to check whether a file exists before trying to open it with OPEN.",
       "category": "FORTRAN",
       "deleted": false
@@ -6306,7 +6306,7 @@
       "name": "NAMELIST",
       "shortDescription": "Groups variables for I/O operations",
       "longDescription": "Defines a group of variables associated with a name that can be read or written together in named-list format.",
-      "examples": "NAMELIST /CONFIG/ op1, op2, limite\nREAD(UNIT=5, NML=CONFIG)",
+      "examples": "NAMELIST /CONFIG/ op1, op2, limit\nREAD(UNIT=5, NML=CONFIG)",
       "notes": "Widely used for configuration files and parameter initialization.",
       "category": "FORTRAN",
       "deleted": false
@@ -6326,7 +6326,7 @@
       "name": "SIZE",
       "shortDescription": "Obtains the size of an array",
       "longDescription": "Intrinsic function that returns the total number of elements in an array or its size along a specific dimension.",
-      "examples": "INTEGER :: total\ntotal = SIZE(matriz, DIM=1)",
+      "examples": "INTEGER :: total\ntotal = SIZE(matrix, DIM=1)",
       "notes": "If DIM is not specified, it returns the total number of elements.",
       "category": "FORTRAN",
       "deleted": false
@@ -6336,7 +6336,7 @@
       "name": "SHAPE",
       "shortDescription": "Returns the shape of an array",
       "longDescription": "Returns a rank-one vector containing the extent of each dimension of the array passed as an argument.",
-      "examples": "INTEGER :: dims(2)\ndims = SHAPE(matriz)",
+      "examples": "INTEGER :: dims(2)\ndims = SHAPE(matrix)",
       "notes": "The size of the returned vector is equal to the rank of the array.",
       "category": "FORTRAN",
       "deleted": false
@@ -6376,7 +6376,7 @@
       "name": "WHERE",
       "shortDescription": "Conditional operation on arrays",
       "longDescription": "Applies assignment operations only to those elements of an array that meet a given logical condition.",
-      "examples": "WHERE (matriz < 0.0)\n  matriz = 0.0\nELSEWHERE\n  matriz = matriz * 2.0\nEND WHERE",
+      "examples": "WHERE (matrix < 0.0)\n  matrix = 0.0\nELSEWHERE\n  matrix = matrix * 2.0\nEND WHERE",
       "notes": "It allows arrays to be masked without the need for DO loops.",
       "category": "FORTRAN",
       "deleted": false
@@ -6396,7 +6396,7 @@
       "name": "CONTAINS",
       "shortDescription": "Separates internal or module procedures",
       "longDescription": "Delimits the section of the main program, module, or subroutine where internal procedures or functions are defined.",
-      "examples": "MODULE MiModulo\n  IMPLICIT NONE\nCONTAINS\n  SUBROUTINE SubInterna()\n  END SUBROUTINE SubInterna\nEND MODULE MiModulo",
+      "examples": "MODULE MyModule\n  IMPLICIT NONE\nCONTAINS\n  SUBROUTINE InnerSub()\n  END SUBROUTINE InnerSub\nEND MODULE MyModule",
       "notes": "Everything after CONTAINS has access to the data of the containing unit.",
       "category": "FORTRAN",
       "deleted": false
@@ -6406,7 +6406,7 @@
       "name": "OPTIONAL",
       "shortDescription": "Declares an argument as optional",
       "longDescription": "Attribute applied to a dummy argument to indicate that it does not have to be passed when the procedure is called.",
-      "examples": "SUBROUTINE Saludar(msg)\n  CHARACTER(LEN=*), OPTIONAL, INTENT(IN) :: msg\n  IF (PRESENT(msg)) PRINT *, msg\nEND SUBROUTINE Saludar",
+      "examples": "SUBROUTINE Greet(msg)\n  CHARACTER(LEN=*), OPTIONAL, INTENT(IN) :: msg\n  IF (PRESENT(msg)) PRINT *, msg\nEND SUBROUTINE Greet",
       "notes": "Its presence is checked with the intrinsic function PRESENT().",
       "category": "FORTRAN",
       "deleted": false
@@ -6426,7 +6426,7 @@
       "name": "PURE",
       "shortDescription": "Declares a procedure without side effects",
       "longDescription": "Indicates that a function or subroutine does not modify global variables or perform input/output operations, guaranteeing the absence of side effects.",
-      "examples": "PURE REAL FUNCTION Sumar(a, b)\n  REAL, INTENT(IN) :: a, b\n  Sumar = a + b\nEND FUNCTION Sumar",
+      "examples": "PURE REAL FUNCTION AddNums(a, b)\n  REAL, INTENT(IN) :: a, b\n  AddNums = a + b\nEND FUNCTION AddNums",
       "notes": "Key requirement for procedures used within FORALL or DO CONCURRENT constructs.",
       "category": "FORTRAN",
       "deleted": false
@@ -6436,7 +6436,7 @@
       "name": "ELEMENTAL",
       "shortDescription": "Procedure applicable to scalars or arrays",
       "longDescription": "Defines a PURE scalar procedure that can be automatically invoked on arrays element by element.",
-      "examples": "ELEMENTAL REAL FUNCTION Duplicar(x)\n  REAL, INTENT(IN) :: x\n  Duplicar = x * 2.0\nEND FUNCTION Duplicar",
+      "examples": "ELEMENTAL REAL FUNCTION Twice(x)\n  REAL, INTENT(IN) :: x\n  Twice = x * 2.0\nEND FUNCTION Twice",
       "notes": "If an array is passed to it, it returns an array of the same shape with the result applied to each element.",
       "category": "FORTRAN",
       "deleted": false
@@ -6446,7 +6446,7 @@
       "name": "ASSOCIATE",
       "shortDescription": "Creates temporary aliases for expressions or variables",
       "longDescription": "Construct that associates a temporary name with a complex variable, expression, or array section within a block of code.",
-      "examples": "ASSOCIATE (z => datos(i)%valores(j)%x)\n  z = z + 1.0\nEND ASSOCIATE",
+      "examples": "ASSOCIATE (z => items(i)%values(j)%x)\n  z = z + 1.0\nEND ASSOCIATE",
       "notes": "It simplifies code syntax when nested structures are accessed repeatedly.",
       "category": "FORTRAN",
       "deleted": false
@@ -6476,7 +6476,7 @@
       "name": "IMPORT",
       "shortDescription": "Imports symbols into an INTERFACE block",
       "longDescription": "Makes the entities declared in the scope of the containing procedure visible within an explicit interface block.",
-      "examples": "INTERFACE\n  SUBROUTINE Sub(x)\n    IMPORT :: TipoDatos\n    TYPE(TipoDatos) :: x\n  END SUBROUTINE Sub\nEND INTERFACE",
+      "examples": "INTERFACE\n  SUBROUTINE Sub(x)\n    IMPORT :: DataType\n    TYPE(DataType) :: x\n  END SUBROUTINE Sub\nEND INTERFACE",
       "notes": "It avoids having to redefine types or constants within the interface block.",
       "category": "FORTRAN",
       "deleted": false
@@ -6486,7 +6486,7 @@
       "name": "VOLATILE",
       "shortDescription": "Prevents memory storage optimizations",
       "longDescription": "Attribute indicating that the value of a variable can be modified by means external to the program (such as hardware interrupts or other threads of execution).",
-      "examples": "INTEGER, VOLATILE :: estado_hardware",
+      "examples": "INTEGER, VOLATILE :: hardware_status",
       "notes": "It forces the compiler to always read from and write to the actual physical memory location.",
       "category": "FORTRAN",
       "deleted": false
@@ -6496,7 +6496,7 @@
       "name": "VALUE",
       "shortDescription": "Passes arguments by value",
       "longDescription": "Specifies that a dummy argument is passed by value instead of Fortran's usual pass by reference, so that it receives a local copy.",
-      "examples": "SUBROUTINE Procesar(n)\n  INTEGER, VALUE :: n\n  ! Changing n does not affect the original variable\nEND SUBROUTINE Procesar",
+      "examples": "SUBROUTINE Process(n)\n  INTEGER, VALUE :: n\n  ! Changing n does not affect the original variable\nEND SUBROUTINE Process",
       "notes": "Very useful when interoperating with C functions (ISO_C_BINDING).",
       "category": "FORTRAN",
       "deleted": false
@@ -6526,7 +6526,7 @@
       "name": "CLASS",
       "shortDescription": "Declares a polymorphic variable",
       "longDescription": "Allows polymorphic objects to be declared that can hold values of the specified type or of any of its extended derived types (OOP).",
-      "examples": "CLASS(Figura), ALLOCATABLE :: mi_figura",
+      "examples": "CLASS(Shape), ALLOCATABLE :: my_shape",
       "notes": "It is the basis of object-oriented programming in modern Fortran.",
       "category": "FORTRAN",
       "deleted": false
@@ -6536,7 +6536,7 @@
       "name": "EXTENDS",
       "shortDescription": "Inheritance between derived types",
       "longDescription": "Clause used in the definition of a derived type to inherit the components and methods of a base type.",
-      "examples": "TYPE, EXTENDS(Figura) :: Circulo\n  REAL :: radio\nEND TYPE Circulo",
+      "examples": "TYPE, EXTENDS(Shape) :: Circle\n  REAL :: radius\nEND TYPE Circle",
       "notes": "It allows hierarchies of polymorphic types to be built.",
       "category": "FORTRAN",
       "deleted": false
@@ -6546,7 +6546,7 @@
       "name": "SELECT TYPE",
       "shortDescription": "Polymorphic selection structure",
       "longDescription": "Allows execution blocks to be selected according to the actual dynamic type of a polymorphic object declared with CLASS.",
-      "examples": "SELECT TYPE (f => mi_figura)\nTYPE IS (Circulo)\n  PRINT *, f%radio\nCLASS DEFAULT\n  PRINT *, 'Generic shape'\nEND SELECT",
+      "examples": "SELECT TYPE (f => my_shape)\nTYPE IS (Circle)\n  PRINT *, f%radius\nCLASS DEFAULT\n  PRINT *, 'Generic shape'\nEND SELECT",
       "notes": "Equivalent to safe casting or dynamic type inspection.",
       "category": "FORTRAN",
       "deleted": false
@@ -6556,7 +6556,7 @@
       "name": "GENERIC",
       "shortDescription": "Defines generic or overloaded procedures",
       "longDescription": "Specifies a generic interface that groups different functions or subroutines under a single callable name.",
-      "examples": "INTERFACE Limpiar\n  MODULE PROCEDURE LimpiarInt, LimpiarReal\nEND INTERFACE Limpiar",
+      "examples": "INTERFACE Clear\n  MODULE PROCEDURE ClearInt, ClearReal\nEND INTERFACE Clear",
       "notes": "The compiler selects the appropriate procedure according to the types of the arguments.",
       "category": "FORTRAN",
       "deleted": false
@@ -6576,7 +6576,7 @@
       "name": "SUM",
       "shortDescription": "Adds the elements of an array",
       "longDescription": "Intrinsic function that calculates the total sum of the elements of an array or along a specific dimension, optionally under a mask.",
-      "examples": "REAL :: total\ntotal = SUM(valores, MASK=valores > 0.0)",
+      "examples": "REAL :: total\ntotal = SUM(values, MASK=values > 0.0)",
       "notes": "The optional DIM parameter allows summing by rows or columns.",
       "category": "FORTRAN",
       "deleted": false
@@ -6586,7 +6586,7 @@
       "name": "PRODUCT",
       "shortDescription": "Multiplies the elements of an array",
       "longDescription": "Intrinsic function that calculates the total product of the elements of a numeric array.",
-      "examples": "REAL :: resultado\nresultado = PRODUCT(factores)",
+      "examples": "REAL :: result\nresult = PRODUCT(factors)",
       "notes": "It also supports the optional DIM and MASK parameters.",
       "category": "FORTRAN",
       "deleted": false
@@ -6596,7 +6596,7 @@
       "name": "MAXVAL",
       "shortDescription": "Obtains the maximum value of an array",
       "longDescription": "Returns the element with the maximum value within a numeric array.",
-      "examples": "REAL :: maximo\nmaximo = MAXVAL(temperaturas)",
+      "examples": "REAL :: highest\nhighest = MAXVAL(temperatures)",
       "notes": "It can be combined with MASK to evaluate only a subset of elements.",
       "category": "FORTRAN",
       "deleted": false
@@ -6606,7 +6606,7 @@
       "name": "MINVAL",
       "shortDescription": "Obtains the minimum value of an array",
       "longDescription": "Returns the element with the minimum value contained in a numeric array.",
-      "examples": "REAL :: minimo\nminimo = MINVAL(datos)",
+      "examples": "REAL :: lowest\nlowest = MINVAL(items)",
       "notes": "Like MAXVAL, it supports the use of MASK and DIM.",
       "category": "FORTRAN",
       "deleted": false
@@ -6616,7 +6616,7 @@
       "name": "MAXLOC",
       "shortDescription": "Returns the location of the maximum value",
       "longDescription": "Intrinsic function that searches for the maximum value in an array and returns its position indexes.",
-      "examples": "INTEGER :: pos(1)\npos = MAXLOC(lista)",
+      "examples": "INTEGER :: pos(1)\npos = MAXLOC(list)",
       "notes": "It returns a one-dimensional array with the coordinates of the maximum element.",
       "category": "FORTRAN",
       "deleted": false
@@ -6626,7 +6626,7 @@
       "name": "MINLOC",
       "shortDescription": "Returns the location of the minimum value",
       "longDescription": "Intrinsic function that searches for the minimum value in an array and returns the coordinates of its position.",
-      "examples": "INTEGER :: pos(2)\npos = MINLOC(matriz)",
+      "examples": "INTEGER :: pos(2)\npos = MINLOC(matrix)",
       "notes": "Useful for finding pivots or extremes in numerical algorithms.",
       "category": "FORTRAN",
       "deleted": false
@@ -6636,7 +6636,7 @@
       "name": "COUNT",
       "shortDescription": "Counts true elements in a logical array",
       "longDescription": "Returns the number of elements that evaluate to TRUE within a LOGICAL array or mask condition.",
-      "examples": "INTEGER :: aprobados\naprobados = COUNT(notas >= 5.0)",
+      "examples": "INTEGER :: passed\npassed = COUNT(grades >= 5.0)",
       "notes": "Very fast for obtaining statistics on a set of data.",
       "category": "FORTRAN",
       "deleted": false
@@ -6646,7 +6646,7 @@
       "name": "ANY",
       "shortDescription": "Checks whether any element is true",
       "longDescription": "Determines whether at least one value of a logical array is TRUE.",
-      "examples": "IF (ANY(errores)) THEN\n  PRINT *, 'Errors detected'\nEND IF",
+      "examples": "IF (ANY(errors)) THEN\n  PRINT *, 'Errors detected'\nEND IF",
       "notes": "It avoids having to loop through an array manually to check a condition.",
       "category": "FORTRAN",
       "deleted": false
@@ -6656,7 +6656,7 @@
       "name": "ALL",
       "shortDescription": "Checks whether all elements are true",
       "longDescription": "Determines whether all the values of a LOGICAL array or mask evaluate to TRUE.",
-      "examples": "IF (ALL(validados)) THEN\n  PRINT *, 'Process successful'\nEND IF",
+      "examples": "IF (ALL(checks)) THEN\n  PRINT *, 'Process successful'\nEND IF",
       "notes": "It returns TRUE only if the condition is met by all the elements.",
       "category": "FORTRAN",
       "deleted": false
@@ -6666,7 +6666,7 @@
       "name": "PACK",
       "shortDescription": "Packs an array into a vector according to a mask",
       "longDescription": "Selects the elements of an array of any dimension that satisfy a logical mask and packs them into a rank-1 vector.",
-      "examples": "REAL :: v(10)\nv = PACK(matriz, MASK=matriz /= 0.0)",
+      "examples": "REAL :: v(10)\nv = PACK(matrix, MASK=matrix /= 0.0)",
       "notes": "Ideal for filtering data and removing zeros or null values.",
       "category": "FORTRAN",
       "deleted": false
@@ -6676,7 +6676,7 @@
       "name": "UNPACK",
       "shortDescription": "Unpacks a vector into an array according to a mask",
       "longDescription": "Takes the elements of a rank-1 vector and distributes them into the positions of an array where the mask is TRUE.",
-      "examples": "matriz = UNPACK(vector, MASK=mascara, FIELD=matriz_base)",
+      "examples": "matrix = UNPACK(vector, MASK=flags, FIELD=base_matrix)",
       "notes": "Inverse operation of PACK.",
       "category": "FORTRAN",
       "deleted": false
@@ -6706,7 +6706,7 @@
       "name": "COPY",
       "shortDescription": "Includes code from a library.",
       "longDescription": "COPY inserts a library member into the program at compile time. It is used to share record descriptions and routines. REPLACING changes text as it is inserted.",
-      "examples": "COPY CLIENTE.\nCOPY CLIENTE REPLACING ==:PRE:== BY ==WS==.",
+      "examples": "COPY CUSTOMER.\nCOPY CUSTOMER REPLACING ==:PRE:== BY ==WS==.",
       "notes": "The library is specified in the SYSLIB DD of the compile step.",
       "category": "COBOL",
       "deleted": false
@@ -6716,7 +6716,7 @@
       "name": "FILLER",
       "shortDescription": "Field without a name.",
       "longDescription": "FILLER reserves space in a record for data the program does not need to name, such as separators or unused areas.",
-      "examples": "01 WS-LINEA.\n   05 FILLER    PIC X(10) VALUE SPACES.\n   05 WS-NOMBRE PIC X(30).",
+      "examples": "01 WS-LINE.\n   05 FILLER    PIC X(10) VALUE SPACES.\n   05 WS-NAME PIC X(30).",
       "notes": "The word FILLER can be omitted, leaving only the level number.",
       "category": "COBOL",
       "deleted": false
@@ -6726,7 +6726,7 @@
       "name": "LOCAL-STORAGE",
       "shortDescription": "Data created on each call.",
       "longDescription": "LOCAL-STORAGE SECTION defines variables that are allocated and initialized again on each call to the program and freed when it ends.",
-      "examples": "LOCAL-STORAGE SECTION.\n01 LS-CONTADOR PIC 9(4) COMP VALUE 0.",
+      "examples": "LOCAL-STORAGE SECTION.\n01 LS-COUNTER PIC 9(4) COMP VALUE 0.",
       "notes": "In WORKING-STORAGE, values are kept between calls.",
       "category": "COBOL",
       "deleted": false
@@ -6736,7 +6736,7 @@
       "name": "ROUNDED",
       "shortDescription": "Rounds the result of a calculation.",
       "longDescription": "ROUNDED rounds the last digit when the result has more decimals than the receiving field. It is used in COMPUTE, ADD, SUBTRACT, MULTIPLY and DIVIDE.",
-      "examples": "COMPUTE WS-IVA ROUNDED = WS-BASE * 0.21",
+      "examples": "COMPUTE WS-TAX ROUNDED = WS-BASE * 0.21",
       "notes": "Without ROUNDED, the extra decimals are truncated.",
       "category": "COBOL",
       "deleted": false
@@ -6746,7 +6746,7 @@
       "name": "ON SIZE ERROR",
       "shortDescription": "Handles a result that does not fit.",
       "longDescription": "ON SIZE ERROR runs when the result of an operation does not fit in the field or when dividing by zero. In that case the receiving field is not changed.",
-      "examples": "COMPUTE WS-TOTAL = WS-A / WS-B\n   ON SIZE ERROR DISPLAY 'ERROR EN CALCULO'\nEND-COMPUTE",
+      "examples": "COMPUTE WS-TOTAL = WS-A / WS-B\n   ON SIZE ERROR DISPLAY 'CALCULATION ERROR'\nEND-COMPUTE",
       "notes": "Without this phrase, the result may be truncated with no warning.",
       "category": "COBOL",
       "deleted": false
@@ -6756,7 +6756,7 @@
       "name": "INVALID KEY",
       "shortDescription": "Handles a key error.",
       "longDescription": "INVALID KEY runs when READ, WRITE, REWRITE, DELETE or START fails because of the key in indexed or relative files, for example when it does not exist or is a duplicate.",
-      "examples": "READ CLIENTES\n   INVALID KEY DISPLAY 'CLIENTE NO EXISTE'\nEND-READ",
+      "examples": "READ CUSTOMERS\n   INVALID KEY DISPLAY 'CUSTOMER NOT FOUND'\nEND-READ",
       "notes": "FILE STATUS shows the exact reason.",
       "category": "COBOL",
       "deleted": false
@@ -6766,7 +6766,7 @@
       "name": "AT END",
       "shortDescription": "Detects the end of a file.",
       "longDescription": "AT END runs when a sequential READ finds no more records. It is also used in SEARCH when the end of the table is reached.",
-      "examples": "READ ENTRADA\n   AT END MOVE 'S' TO WS-FIN\nEND-READ",
+      "examples": "READ INFILE\n   AT END MOVE 'Y' TO WS-EOF\nEND-READ",
       "notes": "It is equivalent to FILE STATUS 10.",
       "category": "COBOL",
       "deleted": false
@@ -6776,7 +6776,7 @@
       "name": "66 LEVEL",
       "shortDescription": "Groups fields under another name.",
       "longDescription": "Level 66 is used with RENAMES to give an additional name to several consecutive fields of a record.",
-      "examples": "01 WS-FECHA.\n   05 WS-ANO PIC 9(4).\n   05 WS-MES PIC 99.\n   05 WS-DIA PIC 99.\n66 WS-ANO-MES RENAMES WS-ANO THRU WS-MES.",
+      "examples": "01 WS-DATE.\n   05 WS-YEAR PIC 9(4).\n   05 WS-MONTH PIC 99.\n   05 WS-DAY PIC 99.\n66 WS-YEAR-MONTH RENAMES WS-YEAR THRU WS-MONTH.",
       "notes": "It must come immediately after the last entry of the record.",
       "category": "COBOL",
       "deleted": false
@@ -6786,7 +6786,7 @@
       "name": "77 LEVEL",
       "shortDescription": "Independent variable.",
       "longDescription": "Level 77 defines an elementary item that does not belong to any group and cannot be subdivided.",
-      "examples": "77 WS-CONTADOR PIC 9(5) COMP-3 VALUE 0.",
+      "examples": "77 WS-COUNTER PIC 9(5) COMP-3 VALUE 0.",
       "notes": "An elementary 01 level serves the same purpose.",
       "category": "COBOL",
       "deleted": false
@@ -6796,7 +6796,7 @@
       "name": "COMP-5",
       "shortDescription": "Native binary.",
       "longDescription": "COMP-5 stores the number in binary and allows every value that fits in its bytes, without being limited to the digits in the PICTURE.",
-      "examples": "05 WS-LONGITUD PIC S9(9) COMP-5.",
+      "examples": "05 WS-LENGTH PIC S9(9) COMP-5.",
       "notes": "It is useful for data exchanged with C, CICS or system services.",
       "category": "COBOL",
       "deleted": false
@@ -6806,7 +6806,7 @@
       "name": "CONTINUE",
       "shortDescription": "Statement that does nothing.",
       "longDescription": "CONTINUE is written where a statement is required but there is nothing to execute.",
-      "examples": "IF WS-COD = SPACES\n   CONTINUE\nELSE\n   PERFORM PROCESAR\nEND-IF",
+      "examples": "IF WS-CODE = SPACES\n   CONTINUE\nELSE\n   PERFORM PROCESS-RECORD\nEND-IF",
       "notes": "Unlike NEXT SENTENCE, it does not jump to the next period.",
       "category": "COBOL",
       "deleted": false
@@ -6816,7 +6816,7 @@
       "name": "FUNCTION",
       "shortDescription": "Calls an intrinsic function.",
       "longDescription": "FUNCTION uses a function built into COBOL. There are mathematical, text and date functions, such as UPPER-CASE, NUMVAL or INTEGER-OF-DATE.",
-      "examples": "MOVE FUNCTION UPPER-CASE(WS-NOMBRE) TO WS-NOMBRE\nCOMPUTE WS-LARGO = FUNCTION LENGTH(WS-TEXTO)",
+      "examples": "MOVE FUNCTION UPPER-CASE(WS-NAME) TO WS-NAME\nCOMPUTE WS-LENGTH = FUNCTION LENGTH(WS-TEXT)",
       "notes": "The result is temporary and cannot be used as a receiving field.",
       "category": "COBOL",
       "deleted": false
@@ -6826,7 +6826,7 @@
       "name": "JUSTIFIED",
       "shortDescription": "Right-aligns a text.",
       "longDescription": "JUSTIFIED RIGHT, abbreviated JUST, makes a text field be filled from the right when it receives a MOVE.",
-      "examples": "05 WS-TITULO PIC X(20) JUSTIFIED RIGHT.",
+      "examples": "05 WS-TITLE PIC X(20) JUSTIFIED RIGHT.",
       "notes": "It cannot be used with numeric or edited fields.",
       "category": "COBOL",
       "deleted": false
@@ -6836,7 +6836,7 @@
       "name": "DECLARATIVES",
       "shortDescription": "Routines for handling exceptions.",
       "longDescription": "DECLARATIVES groups, at the start of the PROCEDURE DIVISION, the sections that run automatically when an error occurs, for example an I/O error. Each one starts with USE.",
-      "examples": "PROCEDURE DIVISION.\nDECLARATIVES.\nERR-ENT SECTION.\n    USE AFTER ERROR PROCEDURE ON ENTRADA.\nERR-ENT-1.\n    DISPLAY 'ERROR ' WS-STATUS.\nEND DECLARATIVES.",
+      "examples": "PROCEDURE DIVISION.\nDECLARATIVES.\nERR-IN SECTION.\n    USE AFTER ERROR PROCEDURE ON INFILE.\nERR-IN-1.\n    DISPLAY 'ERROR ' WS-STATUS.\nEND DECLARATIVES.",
       "notes": "If they are used, the rest of the division must also be organized in sections.",
       "category": "COBOL",
       "deleted": false
@@ -6856,7 +6856,7 @@
       "name": "GDG",
       "shortDescription": "Generation group of a file.",
       "longDescription": "A GDG keeps several versions of a file under the same name. (0) is the current one, (-1) the previous one and (+1) a new one.",
-      "examples": "//SALIDA DD DSN=MI.GDG(+1),DISP=(NEW,CATLG),\n//          UNIT=SYSDA,SPACE=(TRK,(5,5))\n//ENTRADA DD DSN=MI.GDG(0),DISP=SHR",
+      "examples": "//OUTFILE DD DSN=MY.GDG(+1),DISP=(NEW,CATLG),\n//          UNIT=SYSDA,SPACE=(TRK,(5,5))\n//INFILE DD DSN=MY.GDG(0),DISP=SHR",
       "notes": "The base is created beforehand with DEFINE GDG in IDCAMS.",
       "category": "JCL",
       "deleted": false
@@ -6866,7 +6866,7 @@
       "name": "RESTART",
       "shortDescription": "Restarts the job at a step.",
       "longDescription": "RESTART is specified on the JOB statement to start execution at a particular step. If the step is inside a procedure, it is written as step.procstep.",
-      "examples": "//JOB1 JOB (CTA),'PRUEBA',CLASS=A,RESTART=STEP3\n//JOB2 JOB (CTA),'PRUEBA',CLASS=A,RESTART=STEP2.PASO1",
+      "examples": "//JOB1 JOB (ACCT),'TEST',CLASS=A,RESTART=STEP3\n//JOB2 JOB (ACCT),'TEST',CLASS=A,RESTART=STEP2.PSTEP1",
       "notes": "Check temporary files and GDGs created in the steps that are skipped.",
       "category": "JCL",
       "deleted": false
@@ -6876,7 +6876,7 @@
       "name": "JCLLIB",
       "shortDescription": "Procedure libraries for the job.",
       "longDescription": "JCLLIB names the private libraries searched for PROCs and INCLUDE groups, and their order, before the system libraries.",
-      "examples": "//LIBS JCLLIB ORDER=(MI.PROCLIB,OTRA.PROCLIB)",
+      "examples": "//LIBS JCLLIB ORDER=(MY.PROCLIB,OTHER.PROCLIB)",
       "notes": "It goes after the JOB statement and before the first EXEC.",
       "category": "JCL",
       "deleted": false
@@ -6896,7 +6896,7 @@
       "name": "DUMMY",
       "shortDescription": "Dummy file.",
       "longDescription": "DUMMY makes the DD use no real data set. Whatever is written is discarded, and reading returns end of file.",
-      "examples": "//SALIDA DD DUMMY\n//SYSIN  DD DUMMY",
+      "examples": "//OUTFILE DD DUMMY\n//SYSIN  DD DUMMY",
       "notes": "DSN=NULLFILE has the same effect.",
       "category": "JCL",
       "deleted": false
@@ -6906,7 +6906,7 @@
       "name": "RESP",
       "shortDescription": "Result of a CICS command.",
       "longDescription": "RESP stores the result of the command in a variable. It is compared with DFHRESP(NORMAL), DFHRESP(NOTFND) and other conditions.",
-      "examples": "EXEC CICS READ FILE('CLIENTES') INTO(WS-REG)\n     RIDFLD(WS-COD) RESP(WS-RESP)\nEND-EXEC\nIF WS-RESP = DFHRESP(NOTFND) ...",
+      "examples": "EXEC CICS READ FILE('CUSTFILE') INTO(WS-REC)\n     RIDFLD(WS-CODE) RESP(WS-RESP)\nEND-EXEC\nIF WS-RESP = DFHRESP(NOTFND) ...",
       "notes": "The variable is defined as PIC S9(8) COMP.",
       "category": "CICS",
       "deleted": false
@@ -6926,7 +6926,7 @@
       "name": "CHANNEL",
       "shortDescription": "Set of containers.",
       "longDescription": "A channel groups several containers to pass data between programs or transactions. It is used in LINK, XCTL, START and RETURN TRANSID.",
-      "examples": "EXEC CICS LINK PROGRAM('PGM002')\n     CHANNEL('CANAL1')\nEND-EXEC",
+      "examples": "EXEC CICS LINK PROGRAM('PGM002')\n     CHANNEL('CHANNEL1')\nEND-EXEC",
       "notes": "It avoids the 32 KB limit of the COMMAREA.",
       "category": "CICS",
       "deleted": false
@@ -6936,7 +6936,7 @@
       "name": "CONTAINER",
       "shortDescription": "Named block of data.",
       "longDescription": "A container holds data inside a channel. It is written with PUT CONTAINER and read with GET CONTAINER.",
-      "examples": "EXEC CICS PUT CONTAINER('CLIENTE')\n     CHANNEL('CANAL1') FROM(WS-CLIENTE)\nEND-EXEC\nEXEC CICS GET CONTAINER('CLIENTE')\n     CHANNEL('CANAL1') INTO(WS-CLIENTE)\nEND-EXEC",
+      "examples": "EXEC CICS PUT CONTAINER('CUSTOMER')\n     CHANNEL('CHANNEL1') FROM(WS-CUSTOMER)\nEND-EXEC\nEXEC CICS GET CONTAINER('CUSTOMER')\n     CHANNEL('CHANNEL1') INTO(WS-CUSTOMER)\nEND-EXEC",
       "notes": "A channel can have as many containers as needed.",
       "category": "CICS",
       "deleted": false
@@ -6946,7 +6946,7 @@
       "name": "EXEC CICS ASSIGN",
       "shortDescription": "Gets data about the environment.",
       "longDescription": "ASSIGN returns values from the task environment, such as the user, the CICS region name or the calling program.",
-      "examples": "EXEC CICS ASSIGN USERID(WS-USUARIO)\n     APPLID(WS-APPLID)\nEND-EXEC",
+      "examples": "EXEC CICS ASSIGN USERID(WS-USER)\n     APPLID(WS-APPLID)\nEND-EXEC",
       "notes": "Several values can be requested in the same command.",
       "category": "CICS",
       "deleted": false
@@ -6956,7 +6956,7 @@
       "name": "EXEC CICS STARTBR",
       "shortDescription": "Starts sequential reading of a file.",
       "longDescription": "STARTBR positions the read at a key in order to browse a VSAM file. It returns no record; records are then read with READNEXT or READPREV.",
-      "examples": "EXEC CICS STARTBR FILE('CLIENTES')\n     RIDFLD(WS-COD) GTEQ RESP(WS-RESP)\nEND-EXEC",
+      "examples": "EXEC CICS STARTBR FILE('CUSTFILE')\n     RIDFLD(WS-CODE) GTEQ RESP(WS-RESP)\nEND-EXEC",
       "notes": "The browse is closed with ENDBR.",
       "category": "CICS",
       "deleted": false
@@ -6966,7 +6966,7 @@
       "name": "EXEC CICS READNEXT",
       "shortDescription": "Reads the next record.",
       "longDescription": "READNEXT reads the next record in order in a browse opened with STARTBR and updates the key in RIDFLD.",
-      "examples": "EXEC CICS READNEXT FILE('CLIENTES')\n     INTO(WS-REG) RIDFLD(WS-COD) RESP(WS-RESP)\nEND-EXEC",
+      "examples": "EXEC CICS READNEXT FILE('CUSTFILE')\n     INTO(WS-REC) RIDFLD(WS-CODE) RESP(WS-RESP)\nEND-EXEC",
       "notes": "At the end of the file it returns the ENDFILE condition.",
       "category": "CICS",
       "deleted": false
@@ -6986,7 +6986,7 @@
       "name": "PICTURE",
       "shortDescription": "Character-by-character format of a field.",
       "longDescription": "PICTURE, abbreviated PIC, describes each position of an item: 9 is a digit, X any character, Z a digit without leading zeros and V the assumed decimal point.",
-      "examples": "DECLARE IMPORTE PIC 'ZZZ.ZZ9V,99';\nDECLARE CODIGO PIC '99999';",
+      "examples": "DECLARE AMOUNT PIC 'ZZZ.ZZ9V,99';\nDECLARE CODE PIC '99999';",
       "notes": "It is used to read numeric data in text form and to edit reports.",
       "category": "PL/I",
       "deleted": false
@@ -6996,7 +6996,7 @@
       "name": "SUBSTR",
       "shortDescription": "Extracts part of a string.",
       "longDescription": "SUBSTR(x, start, length) returns a piece of string x. On the left of the equals sign it changes only that part.",
-      "examples": "MES = SUBSTR(FECHA, 5, 2);\nSUBSTR(FECHA, 5, 2) = '12';",
+      "examples": "MONTH = SUBSTR(RUNDATE, 5, 2);\nSUBSTR(RUNDATE, 5, 2) = '12';",
       "notes": "If the length is omitted, it goes to the end of the string.",
       "category": "PL/I",
       "deleted": false
@@ -7016,7 +7016,7 @@
       "name": "ENDFILE",
       "shortDescription": "End-of-file condition.",
       "longDescription": "ENDFILE is raised when a GET or READ tries to read past the last item. It is handled with ON ENDFILE(file).",
-      "examples": "ON ENDFILE(ENTRADA) FIN = '1'B;\nREAD FILE(ENTRADA) INTO(REG);\nDO WHILE(^FIN);\n  READ FILE(ENTRADA) INTO(REG);\nEND;",
+      "examples": "ON ENDFILE(INFILE) EOF = '1'B;\nREAD FILE(INFILE) INTO(REC);\nDO WHILE(^EOF);\n  READ FILE(INFILE) INTO(REC);\nEND;",
       "notes": "If there is no ON-unit, the ERROR condition is raised.",
       "category": "PL/I",
       "deleted": false
@@ -7026,7 +7026,7 @@
       "name": "BEGIN",
       "shortDescription": "Opens a block with its own variables.",
       "longDescription": "BEGIN starts a block that ends with END and can have its own variables. It is widely used in ON-units.",
-      "examples": "BEGIN;\n  DECLARE TABLA(N) CHAR(10);\n  CALL PROCESAR(TABLA);\nEND;",
+      "examples": "BEGIN;\n  DECLARE TAB(N) CHAR(10);\n  CALL PROCESS(TAB);\nEND;",
       "notes": "A DO group only groups statements and does not create a new scope.",
       "category": "PL/I",
       "deleted": false
@@ -7036,7 +7036,7 @@
       "name": "POINTER",
       "shortDescription": "Variable that holds an address.",
       "longDescription": "POINTER, abbreviated PTR, stores the address of an item. Together with BASED it gives access to a storage area with any layout.",
-      "examples": "DECLARE P POINTER;\nDECLARE NODO CHAR(80) BASED(P);\nP = ADDR(BUFFER);",
+      "examples": "DECLARE P POINTER;\nDECLARE NODE CHAR(80) BASED(P);\nP = ADDR(BUFFER);",
       "notes": "NULL() means the pointer points to nothing.",
       "category": "PL/I",
       "deleted": false
@@ -7056,7 +7056,7 @@
       "name": "DBRM",
       "shortDescription": "Module with the SQL statements.",
       "longDescription": "The DBRM contains the SQL statements extracted from the program when it is precompiled or compiled. It is the input to BIND, which creates the package.",
-      "examples": "//DBRMLIB DD DSN=MI.DBRMLIB(PGM001),DISP=SHR",
+      "examples": "//DBRMLIB DD DSN=MY.DBRMLIB(PGM001),DISP=SHR",
       "notes": "If the DBRM and the load module do not come from the same compilation, a -805 or -818 occurs.",
       "category": "DB2",
       "deleted": false
@@ -7066,7 +7066,7 @@
       "name": "NULL",
       "shortDescription": "Absence of a value.",
       "longDescription": "NULL means a column has no value. It is neither zero nor blanks. It is tested with IS NULL or IS NOT NULL, never with the equals sign.",
-      "examples": "SELECT * FROM CLIENTES WHERE FECHA_BAJA IS NULL;\nFETCH C1 INTO :WS-FECHA :IND-FECHA",
+      "examples": "SELECT * FROM CUSTOMERS WHERE END_DATE IS NULL;\nFETCH C1 INTO :WS-DATE :IND-DATE",
       "notes": "The program needs an indicator variable; if it is missing, a -305 occurs.",
       "category": "DB2",
       "deleted": false
@@ -7076,7 +7076,7 @@
       "name": "TRIGGER",
       "shortDescription": "Automatic action on a table.",
       "longDescription": "A trigger runs SQL automatically when a table or view is inserted into, updated or deleted from. It can act before or after the change.",
-      "examples": "CREATE TRIGGER TR_STOCK\n  AFTER INSERT ON PEDIDOS\n  REFERENCING NEW AS N\n  FOR EACH ROW MODE DB2SQL\n  UPDATE STOCK SET CANT = CANT - N.CANT\n   WHERE COD = N.COD",
+      "examples": "CREATE TRIGGER TR_STOCK\n  AFTER INSERT ON ORDERS\n  REFERENCING NEW AS N\n  FOR EACH ROW MODE DB2SQL\n  UPDATE STOCK SET QTY = QTY - N.QTY\n   WHERE CODE = N.CODE",
       "notes": "It runs in the same unit of work as the statement that activates it.",
       "category": "DB2",
       "deleted": false
@@ -7086,7 +7086,7 @@
       "name": "STORED PROCEDURE",
       "shortDescription": "Program stored on the DB2 server.",
       "longDescription": "A stored procedure is a program that runs in DB2 and is called with CALL. It can be written in SQL or in languages such as COBOL.",
-      "examples": "EXEC SQL\n  CALL ALTA_CLIENTE(:WS-COD, :WS-NOMBRE, :WS-RC)\nEND-EXEC",
+      "examples": "EXEC SQL\n  CALL ADD_CUSTOMER(:WS-CODE, :WS-NAME, :WS-RC)\nEND-EXEC",
       "notes": "It reduces network traffic because a single call runs several statements.",
       "category": "DB2",
       "deleted": false
@@ -7096,7 +7096,7 @@
       "name": "PCB",
       "shortDescription": "Program communication block.",
       "longDescription": "The PCB tells the program which database or terminal it can use. After each DL/I call it contains the status code, the level and the segment read.",
-      "examples": "LINKAGE SECTION.\n01 DB-PCB.\n   05 PCB-DBD     PIC X(8).\n   05 PCB-NIVEL   PIC XX.\n   05 PCB-STATUS  PIC XX.",
+      "examples": "LINKAGE SECTION.\n01 DB-PCB.\n   05 PCB-DBD     PIC X(8).\n   05 PCB-LEVEL   PIC XX.\n   05 PCB-STATUS  PIC XX.",
       "notes": "A blank status code means the call was successful.",
       "category": "IMS",
       "deleted": false
@@ -7106,7 +7106,7 @@
       "name": "PSB",
       "shortDescription": "Program specification block.",
       "longDescription": "The PSB describes what a program can use in IMS. It contains one or more PCBs, with their segments and permissions.",
-      "examples": "PCB    TYPE=DB,DBDNAME=CLIDBD,PROCOPT=A,KEYLEN=10\nSENSEG NAME=CLIENTE,PARENT=0\nPSBGEN LANG=COBOL,PSBNAME=PGM001\nEND",
+      "examples": "PCB    TYPE=DB,DBDNAME=CUSTDBD,PROCOPT=A,KEYLEN=10\nSENSEG NAME=CUSTOMER,PARENT=0\nPSBGEN LANG=COBOL,PSBNAME=PGM001\nEND",
       "notes": "It is generated with the PSBGEN utility.",
       "category": "IMS",
       "deleted": false
@@ -7116,7 +7116,7 @@
       "name": "DBD",
       "shortDescription": "Description of an IMS database.",
       "longDescription": "The DBD defines the database: its organization, the segments, their hierarchy and the key fields.",
-      "examples": "DBD   NAME=CLIDBD,ACCESS=(HIDAM,VSAM)\nSEGM  NAME=CLIENTE,PARENT=0,BYTES=80\nFIELD NAME=(CODCLI,SEQ,U),BYTES=5,START=1",
+      "examples": "DBD   NAME=CUSTDBD,ACCESS=(HIDAM,VSAM)\nSEGM  NAME=CUSTOMER,PARENT=0,BYTES=80\nFIELD NAME=(CUSTCODE,SEQ,U),BYTES=5,START=1",
       "notes": "It is generated with the DBDGEN utility.",
       "category": "IMS",
       "deleted": false
@@ -7126,7 +7126,7 @@
       "name": "SSA",
       "shortDescription": "Segment search argument.",
       "longDescription": "The SSA states which segment is wanted. Unqualified, it has only the name; qualified, it adds a field, an operator and a value.",
-      "examples": "Sin calificar:  'CLIENTE  '\nCalificada:     'CLIENTE (CODCLI   =00001)'",
+      "examples": "Unqualified:  'CUSTOMER '\nQualified:    'CUSTOMER(CUSTCODE =00001)'",
       "notes": "The segment name and the field name always take 8 characters.",
       "category": "IMS",
       "deleted": false
@@ -7136,7 +7136,7 @@
       "name": "GU",
       "shortDescription": "Reads a specific segment.",
       "longDescription": "GU (Get Unique) directly reads the segment that satisfies the SSAs and sets the position there for further reading.",
-      "examples": "CALL 'CBLTDLI' USING GU DB-PCB IO-AREA SSA-CLIENTE",
+      "examples": "CALL 'CBLTDLI' USING GU DB-PCB IO-AREA SSA-CUSTOMER",
       "notes": "If it does not exist, status GE is returned.",
       "category": "IMS",
       "deleted": false
@@ -7156,7 +7156,7 @@
       "name": "GNP",
       "shortDescription": "Reads the next segment under the same parent.",
       "longDescription": "GNP (Get Next in Parent) reads only the segments that depend on the parent previously read with GU or GN.",
-      "examples": "CALL 'CBLTDLI' USING GNP DB-PCB IO-AREA SSA-PEDIDO",
+      "examples": "CALL 'CBLTDLI' USING GNP DB-PCB IO-AREA SSA-ORDER",
       "notes": "When there are no more children it returns GE.",
       "category": "IMS",
       "deleted": false
@@ -7166,7 +7166,7 @@
       "name": "GHU",
       "shortDescription": "Reads a segment in order to change it.",
       "longDescription": "GHU (Get Hold Unique) does the same as GU and also holds the segment so that it can be changed with REPL or deleted with DLET.",
-      "examples": "CALL 'CBLTDLI' USING GHU DB-PCB IO-AREA SSA-CLIENTE",
+      "examples": "CALL 'CBLTDLI' USING GHU DB-PCB IO-AREA SSA-CUSTOMER",
       "notes": "GHN and GHNP are the equivalent forms of GN and GNP.",
       "category": "IMS",
       "deleted": false
@@ -7176,7 +7176,7 @@
       "name": "ISRT",
       "shortDescription": "Inserts a segment.",
       "longDescription": "ISRT adds a new segment or loads a database. The SSAs identify the parent, and the last one, unqualified, the segment to insert.",
-      "examples": "CALL 'CBLTDLI' USING ISRT DB-PCB IO-AREA\n     SSA-CLIENTE SSA-PEDIDO-SIN-CALIF",
+      "examples": "CALL 'CBLTDLI' USING ISRT DB-PCB IO-AREA\n     SSA-CUSTOMER SSA-ORDER-UNQUAL",
       "notes": "If it already exists, status II is returned.",
       "category": "IMS",
       "deleted": false
@@ -7186,7 +7186,7 @@
       "name": "REPL",
       "shortDescription": "Changes a segment.",
       "longDescription": "REPL replaces the contents of the segment previously read with a Get Hold call.",
-      "examples": "CALL 'CBLTDLI' USING GHU DB-PCB IO-AREA SSA-CLIENTE\nMOVE WS-NOMBRE TO CLI-NOMBRE\nCALL 'CBLTDLI' USING REPL DB-PCB IO-AREA",
+      "examples": "CALL 'CBLTDLI' USING GHU DB-PCB IO-AREA SSA-CUSTOMER\nMOVE WS-NAME TO CUST-NAME\nCALL 'CBLTDLI' USING REPL DB-PCB IO-AREA",
       "notes": "The key field of the segment cannot be changed.",
       "category": "IMS",
       "deleted": false
@@ -7196,7 +7196,7 @@
       "name": "DLET",
       "shortDescription": "Deletes a segment.",
       "longDescription": "DLET removes the segment previously read with a Get Hold call.",
-      "examples": "CALL 'CBLTDLI' USING GHU DB-PCB IO-AREA SSA-CLIENTE\nCALL 'CBLTDLI' USING DLET DB-PCB IO-AREA",
+      "examples": "CALL 'CBLTDLI' USING GHU DB-PCB IO-AREA SSA-CUSTOMER\nCALL 'CBLTDLI' USING DLET DB-PCB IO-AREA",
       "notes": "All the segments that depend on it are deleted too.",
       "category": "IMS",
       "deleted": false
@@ -7206,7 +7206,7 @@
       "name": "CHKP",
       "shortDescription": "Checkpoint.",
       "longDescription": "CHKP commits the changes made and records a point from which the program can be restarted. The symbolic form also saves data areas.",
-      "examples": "CALL 'CBLTDLI' USING CHKP IO-PCB LONG-IO CHKP-ID\n     LONG-AREA1 AREA1",
+      "examples": "CALL 'CBLTDLI' USING CHKP IO-PCB LEN-IO CHKP-ID\n     LEN-AREA1 AREA1",
       "notes": "After a CHKP, the position in the database is lost.",
       "category": "IMS",
       "deleted": false
@@ -7216,7 +7216,7 @@
       "name": "XRST",
       "shortDescription": "Restart from a checkpoint.",
       "longDescription": "XRST is called at the start of the program. In a normal run it does nothing; in a restart it recovers the areas saved by the symbolic CHKP.",
-      "examples": "CALL 'CBLTDLI' USING XRST IO-PCB LONG-IO WS-REINICIO\n     LONG-AREA1 AREA1",
+      "examples": "CALL 'CBLTDLI' USING XRST IO-PCB LEN-IO WS-RESTART\n     LEN-AREA1 AREA1",
       "notes": "It is required if the symbolic CHKP is used.",
       "category": "IMS",
       "deleted": false
@@ -7226,7 +7226,7 @@
       "name": "SEGMENT",
       "shortDescription": "IMS unit of data.",
       "longDescription": "A segment is the smallest unit read or written in an IMS database. Segments are organized as a tree, with a root segment and its dependents.",
-      "examples": "CLIENTE            (raíz)\n  PEDIDO           (hijo)\n    LINEA          (nieto)\n  DIRECCION        (hijo)",
+      "examples": "CUSTOMER           (root)\n  ORDER            (child)\n    LINE           (grandchild)\n  ADDRESS          (child)",
       "notes": "It is roughly equivalent to a row in a table.",
       "category": "IMS",
       "deleted": false
@@ -7236,7 +7236,7 @@
       "name": "SAY",
       "shortDescription": "Displays a text.",
       "longDescription": "SAY writes a line to the screen. In batch with IKJEFT01, the output goes to SYSTSPRT.",
-      "examples": "SAY 'Hola,' nombre\nSAY 'Total:' a + b",
+      "examples": "SAY 'Hello,' name\nSAY 'Total:' a + b",
       "notes": "Two values separated by a blank are joined with a blank.",
       "category": "REXX",
       "deleted": false
@@ -7246,7 +7246,7 @@
       "name": "PARSE",
       "shortDescription": "Splits a text into variables.",
       "longDescription": "PARSE distributes data among several variables according to a template. The data can come from ARG, PULL, VAR, VALUE or SOURCE.",
-      "examples": "PARSE VAR linea codigo nombre resto\nPARSE UPPER ARG dsn .",
+      "examples": "PARSE VAR line code name rest\nPARSE UPPER ARG dsn .",
       "notes": "UPPER converts it to uppercase first. A period discards that part.",
       "category": "REXX",
       "deleted": false
@@ -7256,7 +7256,7 @@
       "name": "ARG",
       "shortDescription": "Gets the parameters.",
       "longDescription": "ARG stores in variables the arguments received by the program or routine, in uppercase.",
-      "examples": "ARG dsn opcion .\nIF dsn = '' THEN SAY 'Falta el dataset'",
+      "examples": "ARG dsn option .\nIF dsn = '' THEN SAY 'The dataset is missing'",
       "notes": "It is equivalent to PARSE UPPER ARG. Use PARSE ARG to keep lowercase letters.",
       "category": "REXX",
       "deleted": false
@@ -7266,7 +7266,7 @@
       "name": "PULL",
       "shortDescription": "Reads from the queue or keyboard.",
       "longDescription": "PULL takes the first line of the data stack and converts it to uppercase. If the stack is empty, it waits for the user's input.",
-      "examples": "SAY '¿Continuar? (S/N)'\nPULL respuesta",
+      "examples": "SAY 'Continue? (Y/N)'\nPULL answer",
       "notes": "PARSE PULL keeps lowercase letters.",
       "category": "REXX",
       "deleted": false
@@ -7276,7 +7276,7 @@
       "name": "PUSH",
       "shortDescription": "Adds to the front of the queue.",
       "longDescription": "PUSH places a line at the front of the data stack, so it is the first one read by PULL.",
-      "examples": "PUSH 'primero'\nPUSH 'segundo'\nPULL x      /* x = SEGUNDO */",
+      "examples": "PUSH 'first'\nPUSH 'second'\nPULL x      /* x = SECOND */",
       "notes": "The order is LIFO: last in, first out.",
       "category": "REXX",
       "deleted": false
@@ -7286,7 +7286,7 @@
       "name": "QUEUE",
       "shortDescription": "Adds to the end of the queue.",
       "longDescription": "QUEUE places a line at the end of the data stack. Lines are read in the same order in which they were added.",
-      "examples": "QUEUE 'linea 1'\nQUEUE 'linea 2'\n\"EXECIO\" QUEUED() \"DISKW SALIDA (FINIS\"",
+      "examples": "QUEUE 'line 1'\nQUEUE 'line 2'\n\"EXECIO\" QUEUED() \"DISKW OUTFILE (FINIS\"",
       "notes": "The QUEUED() function tells how many lines there are.",
       "category": "REXX",
       "deleted": false
@@ -7306,7 +7306,7 @@
       "name": "IF",
       "shortDescription": "Executes depending on a condition.",
       "longDescription": "IF runs the THEN part when the condition is true and the ELSE part when it is false.",
-      "examples": "IF rc = 0 THEN SAY 'Correcto'\nELSE DO\n  SAY 'Error' rc\n  EXIT 8\nEND",
+      "examples": "IF rc = 0 THEN SAY 'OK'\nELSE DO\n  SAY 'Error' rc\n  EXIT 8\nEND",
       "notes": "Several instructions must be enclosed in DO and END.",
       "category": "REXX",
       "deleted": false
@@ -7316,7 +7316,7 @@
       "name": "SELECT",
       "shortDescription": "Chooses between several options.",
       "longDescription": "SELECT evaluates each WHEN in order and runs the first one that is true. If none is true, it runs OTHERWISE.",
-      "examples": "SELECT\n  WHEN op = 'A' THEN CALL alta\n  WHEN op = 'B' THEN CALL baja\n  OTHERWISE SAY 'Opcion no valida'\nEND",
+      "examples": "SELECT\n  WHEN op = 'A' THEN CALL add\n  WHEN op = 'B' THEN CALL remove\n  OTHERWISE SAY 'Invalid option'\nEND",
       "notes": "If none is true and OTHERWISE is missing, an error occurs.",
       "category": "REXX",
       "deleted": false
@@ -7326,7 +7326,7 @@
       "name": "CALL",
       "shortDescription": "Calls a routine.",
       "longDescription": "CALL runs an internal routine, a function or an external program. The returned value is placed in the RESULT variable.",
-      "examples": "CALL calcular 5, 10\nSAY RESULT\nEXIT\ncalcular: ARG a, b\nRETURN a + b",
+      "examples": "CALL calculate 5, 10\nSAY RESULT\nEXIT\ncalculate: ARG a, b\nRETURN a + b",
       "notes": "CALL ON activates the handling of conditions such as ERROR.",
       "category": "REXX",
       "deleted": false
@@ -7336,7 +7336,7 @@
       "name": "SIGNAL",
       "shortDescription": "Jumps to a label or traps errors.",
       "longDescription": "SIGNAL ON activates the trapping of errors such as SYNTAX, ERROR or NOVALUE, and jumps to the label with that name. SIGNAL label jumps directly.",
-      "examples": "SIGNAL ON SYNTAX\n...\nsyntax:\n  SAY 'Error' rc 'en la linea' SIGL\n  EXIT 12",
+      "examples": "SIGNAL ON SYNTAX\n...\nsyntax:\n  SAY 'Error' rc 'on line' SIGL\n  EXIT 12",
       "notes": "Active loops are ended by the jump.",
       "category": "REXX",
       "deleted": false
@@ -7356,7 +7356,7 @@
       "name": "RETURN",
       "shortDescription": "Returns from a routine.",
       "longDescription": "RETURN ends an internal routine and goes back to the point of the call. It can return a value.",
-      "examples": "SAY doble(4)\nEXIT\ndoble:\n  ARG n\n  RETURN n * 2",
+      "examples": "SAY double(4)\nEXIT\ndouble:\n  ARG n\n  RETURN n * 2",
       "notes": "If no routine is active, it behaves like EXIT.",
       "category": "REXX",
       "deleted": false
@@ -7366,7 +7366,7 @@
       "name": "EXECIO",
       "shortDescription": "Reads and writes files.",
       "longDescription": "EXECIO reads (DISKR) or writes (DISKW) lines of a file allocated to a DD. With STEM the data goes to variables; without it, to the stack.",
-      "examples": "\"ALLOC F(ENTRADA) DA('MI.FICHERO') SHR REUSE\"\n\"EXECIO * DISKR ENTRADA (STEM lin. FINIS\"\nSAY 'Lineas:' lin.0",
+      "examples": "\"ALLOC F(INFILE) DA('MY.FILE') SHR REUSE\"\n\"EXECIO * DISKR INFILE (STEM line. FINIS\"\nSAY 'Lines:' line.0",
       "notes": "FINIS closes the file. With STEM, element 0 holds the number of lines read.",
       "category": "REXX",
       "deleted": false
@@ -7376,7 +7376,7 @@
       "name": "OUTTRAP",
       "shortDescription": "Captures the output of TSO commands.",
       "longDescription": "OUTTRAP stores in variables the lines written by TSO commands instead of displaying them.",
-      "examples": "x = OUTTRAP('sal.')\n\"LISTCAT LEVEL(MI)\"\nx = OUTTRAP('OFF')\nDO i = 1 TO sal.0; SAY sal.i; END",
+      "examples": "x = OUTTRAP('out.')\n\"LISTCAT LEVEL(MY)\"\nx = OUTTRAP('OFF')\nDO i = 1 TO out.0; SAY out.i; END",
       "notes": "It is turned off with OUTTRAP('OFF').",
       "category": "REXX",
       "deleted": false
@@ -7386,7 +7386,7 @@
       "name": "SYSDSN",
       "shortDescription": "Checks whether a data set exists.",
       "longDescription": "SYSDSN returns OK if the data set or member exists and is available. Otherwise it returns a message such as DATASET NOT FOUND.",
-      "examples": "IF SYSDSN(\"'MI.FICHERO'\") = 'OK' THEN SAY 'Existe'\nELSE SAY 'No existe'",
+      "examples": "IF SYSDSN(\"'MY.FILE'\") = 'OK' THEN SAY 'Exists'\nELSE SAY 'Does not exist'",
       "notes": "If the name is not in single quotes, TSO adds the user's prefix.",
       "category": "REXX",
       "deleted": false
@@ -7396,7 +7396,7 @@
       "name": "LISTDSI",
       "shortDescription": "Gets the attributes of a data set.",
       "longDescription": "LISTDSI fills variables such as SYSRECFM, SYSLRECL, SYSBLKSIZE and SYSVOLUME with the data set information.",
-      "examples": "x = LISTDSI(\"'MI.FICHERO'\")\nIF x = 0 THEN SAY SYSRECFM SYSLRECL SYSBLKSIZE",
+      "examples": "x = LISTDSI(\"'MY.FILE'\")\nIF x = 0 THEN SAY SYSRECFM SYSLRECL SYSBLKSIZE",
       "notes": "A result other than 0 means a warning or error; SYSREASON gives the reason.",
       "category": "REXX",
       "deleted": false
@@ -7406,7 +7406,7 @@
       "name": "ADDRESS",
       "shortDescription": "Selects the command environment.",
       "longDescription": "ADDRESS states which environment commands are sent to, such as TSO, ISPEXEC, ISREDIT or MVS. When followed by a command, it affects only that command.",
-      "examples": "ADDRESS TSO \"LISTCAT\"\nADDRESS ISPEXEC \"DISPLAY PANEL(MIPANEL)\"\nADDRESS ISREDIT \"MACRO\"",
+      "examples": "ADDRESS TSO \"LISTCAT\"\nADDRESS ISPEXEC \"DISPLAY PANEL(MYPANEL)\"\nADDRESS ISREDIT \"MACRO\"",
       "notes": "The ADDRESS() function returns the current environment.",
       "category": "REXX",
       "deleted": false
@@ -7416,7 +7416,7 @@
       "name": "TRACE",
       "shortDescription": "Shows execution step by step.",
       "longDescription": "TRACE displays instructions as they are executed. It is used for debugging.",
-      "examples": "TRACE R      /* resultados */\nTRACE I      /* pasos intermedios */\nTRACE O      /* desactivado */",
+      "examples": "TRACE R      /* results */\nTRACE I      /* intermediate steps */\nTRACE O      /* off */",
       "notes": "With a ? prefix, as in TRACE ?R, the program pauses after each instruction.",
       "category": "REXX",
       "deleted": false
@@ -7426,7 +7426,7 @@
       "name": "WORDS",
       "shortDescription": "Counts the words in a text.",
       "longDescription": "WORDS returns the number of blank-separated words in a string.",
-      "examples": "n = WORDS('uno dos tres')   /* 3 */\nDO i = 1 TO WORDS(lista)\n  SAY WORD(lista, i)\nEND",
+      "examples": "n = WORDS('one two three')   /* 3 */\nDO i = 1 TO WORDS(list)\n  SAY WORD(list, i)\nEND",
       "notes": "WORD(text, n) returns word number n.",
       "category": "REXX",
       "deleted": false
